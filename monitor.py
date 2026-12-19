@@ -125,6 +125,7 @@ def main():
 
             # 2. Compy
             url_compy = f"https://compy.pe/buscar?q={q}"
+            print(f"DEBUG {url_knasta} -> titulo: {page.title()} | texto: {page.inner_text('body')[:200]}")
             try:
                 page.goto(url_compy, wait_until="domcontentloaded", timeout=30000)
                 page.wait_for_timeout(4000)
