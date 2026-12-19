@@ -1,24 +1,15 @@
 import json
 import os
 import re
+import urllib.parse
 import requests
-from bs4 import BeautifulSoup
+from playwright.sync_api import sync_playwright
 
-# Credenciales de Telegram (se leen desde variables de entorno por seguridad)
 TELEGRAM_TOKEN = os.getenv("TELEGRAM_TOKEN")
 TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
 
 ARCHIVO_CONFIG = "config.json"
 ARCHIVO_VISTOS = "vistos.json"
-
-HEADERS = {
-    "User-Agent": (
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-        "AppleWebKit/537.36 (KHTML, like Gecko) "
-        "Chrome/124.0.0.0 Safari/537.36"
-    ),
-    "Accept-Language": "es-PE,es;q=0.9",
-}
 
 
 def cargar_json(ruta, defecto):
@@ -45,13 +36,14 @@ def enviar_telegram(mensaje):
         "disable_web_page_preview": False,
     }
     try:
-        requests.post(url, json=payload, timeout=15)
+        r = requests.post(url, json=payload, timeout=15)
+        if r.status_code != 200:
+            print("Error Telegram:", r.text)
     except Exception as e:
         print("Error enviando a Telegram:", e)
 
 
 def limpiar_precio(texto):
-    """Convierte 'S/ 87.90' a float 87.90"""
     if not texto:
         return None
     limpio = re.sub(r"[^\d.]", "", texto.replace(",", ""))
@@ -61,78 +53,37 @@ def limpiar_precio(texto):
         return None
 
 
-def revisar_knasta(keywords_globales):
-    """Consulta búsquedas en Knasta.pe"""
-    resultados = []
-    for kw in keywords_globales:
-        url = f"https://knasta.pe/results?q={requests.utils.quote(kw)}"
-        try:
-            r = requests.get(url, headers=HEADERS, timeout=20)
-            if r.status_code != 200:
-                continue
-            soup = BeautifulSoup(r.text, "html.parser")
-            # Knasta muestra tarjetas de producto con enlaces y precios S/
-            for a in soup.find_all("a", href=True):
-                texto = " ".join(a.get_text(" ", strip=True).split())
-                if "S/" not in texto or len(texto) < 15:
-                    continue
-                href = a["href"]
-                if not href.startswith("http"):
-                    href = "https://knasta.pe" + href
+def extraer_tarjetas(page, fuente, base_url):
+    items = []
+    enlaces = page.eval_on_selector_all(
+        "a[href]",
+        """els => els.map(e => ({
+            href: e.getAttribute('href') || '',
+            text: (e.innerText || '').replace(/\\s+/g, ' ').trim()
+        }))""",
+    )
+    for el in enlaces:
+        texto = el["text"]
+        href = el["href"]
+        if "S/" not in texto or len(texto) < 15:
+            continue
+        if not href.startswith("http"):
+            href = base_url.rstrip("/") + "/" + href.lstrip("/")
 
-                # Extraer precios y % de descuento si aparecen en la tarjeta
-                precios = [limpiar_precio(m) for m in re.findall(r"S/\s*[\d,]+\.?\d*", texto)]
-                precios = [p for p in precios if p]
-                desc_match = re.search(r"-(\d{1,2})%", texto)
-                descuento = int(desc_match.group(1)) if desc_match else 0
+        precios = [limpiar_precio(m) for m in re.findall(r"S/\s*[\d,]+\.?\d*", texto)]
+        precios = [p for p in precios if p]
+        desc_match = re.search(r"-?\s*(\d{1,2})\s*%", texto)
+        descuento = int(desc_match.group(1)) if desc_match else 0
 
-                if precios:
-                    resultados.append({
-                        "fuente": "Knasta",
-                        "titulo": texto[:140],
-                        "precio": min(precios),
-                        "descuento": descuento,
-                        "url": href,
-                    })
-        except Exception as e:
-            print(f"Error consultando Knasta ({kw}):", e)
-    return resultados
-
-
-def revisar_compy(keywords_globales):
-    """Consulta búsquedas en Compy.pe"""
-    resultados = []
-    for kw in keywords_globales:
-        url = f"https://compy.pe/buscar?q={requests.utils.quote(kw)}"
-        try:
-            r = requests.get(url, headers=HEADERS, timeout=20)
-            if r.status_code != 200:
-                continue
-            soup = BeautifulSoup(r.text, "html.parser")
-            for a in soup.find_all("a", href=True):
-                texto = " ".join(a.get_text(" ", strip=True).split())
-                if "S/" not in texto or len(texto) < 15:
-                    continue
-                href = a["href"]
-                if not href.startswith("http"):
-                    href = "https://compy.pe" + href
-
-                precios = [limpiar_precio(m) for m in re.findall(r"S/\s*[\d,]+\.?\d*", texto)]
-                precios = [p for p in precios if p]
-                desc_match = re.search(r"(\d{1,2})%", texto)
-                descuento = int(desc_match.group(1)) if desc_match else 0
-
-                if precios:
-                    resultados.append({
-                        "fuente": "Compy",
-                        "titulo": texto[:140],
-                        "precio": min(precios),
-                        "descuento": descuento,
-                        "url": href,
-                    })
-        except Exception as e:
-            print(f"Error consultando Compy ({kw}):", e)
-    return resultados
+        if precios:
+            items.append({
+                "fuente": fuente,
+                "titulo": texto[:140],
+                "precio": min(precios),
+                "descuento": descuento,
+                "url": href,
+            })
+    return items
 
 
 def main():
@@ -141,14 +92,52 @@ def main():
     desc_min = config.get("descuento_minimo_porcentaje", 25)
     grupos = config.get("productos_clave", [])
 
-    # Reunir todas las palabras clave únicas
-    todas_keywords = []
-    for g in grupos:
-        todas_keywords.extend(g["keywords"])
+    # Tomamos la primera keyword de cada grupo para no demorar demasiado
+    keywords = list({g["keywords"][0] for g in grupos if g.get("keywords")})
+    ofertas = []
 
-    ofertas = revisar_knasta(todas_keywords) + revisar_compy(todas_keywords)
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        context = browser.new_context(
+            user_agent=(
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) "
+                "Chrome/124.0.0.0 Safari/537.36"
+            ),
+            locale="es-PE",
+        )
+        page = context.new_page()
+
+        for kw in keywords:
+            q = urllib.parse.quote(kw)
+
+            # 1. Knasta
+            url_knasta = f"https://knasta.pe/results?q={q}"
+            try:
+                page.goto(url_knasta, wait_until="domcontentloaded", timeout=30000)
+                page.wait_for_timeout(4000)
+                encontrados = extraer_tarjetas(page, "Knasta", "https://knasta.pe")
+                print(f"Knasta ({kw}): {len(encontrados)} tarjetas")
+                ofertas.extend(encontrados)
+            except Exception as e:
+                print(f"Error Knasta ({kw}):", e)
+
+            # 2. Compy
+            url_compy = f"https://compy.pe/buscar?q={q}"
+            try:
+                page.goto(url_compy, wait_until="domcontentloaded", timeout=30000)
+                page.wait_for_timeout(4000)
+                encontrados = extraer_tarjetas(page, "Compy", "https://compy.pe")
+                print(f"Compy ({kw}): {len(encontrados)} tarjetas")
+                ofertas.extend(encontrados)
+            except Exception as e:
+                print(f"Error Compy ({kw}):", e)
+
+        browser.close()
+
     print(f"Total de ofertas leídas: {len(ofertas)}")
     nuevos_vistos = set(vistos)
+    enviadas = 0
 
     for item in ofertas:
         clave_unica = f"{item['fuente']}|{item['url']}|{item['precio']}"
@@ -171,8 +160,10 @@ def main():
                 )
                 enviar_telegram(msg)
                 nuevos_vistos.add(clave_unica)
+                enviadas += 1
                 break
 
+    print(f"Alertas enviadas a Telegram: {enviadas}")
     guardar_json(ARCHIVO_VISTOS, list(nuevos_vistos)[-500:])
 
 
