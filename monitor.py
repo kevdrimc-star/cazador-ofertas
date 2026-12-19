@@ -116,6 +116,7 @@ def main():
             try:
                 page.goto(url_knasta, wait_until="domcontentloaded", timeout=30000)
                 page.wait_for_timeout(4000)
+                print(f"DEBUG {url_knasta} -> titulo: {page.title()} | texto: {page.inner_text('body')[:200]}")
                 encontrados = extraer_tarjetas(page, "Knasta", "https://knasta.pe")
                 print(f"Knasta ({kw}): {len(encontrados)} tarjetas")
                 ofertas.extend(encontrados)
