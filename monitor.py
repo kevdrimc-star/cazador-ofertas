@@ -55,27 +55,36 @@ def limpiar_precio(texto):
 
 def extraer_tarjetas(page, fuente, base_url):
     items = []
-    enlaces = page.eval_on_selector_all(
-        "a[href]",
-        """els => els.map(e => ({
-            href: e.getAttribute('href') || '',
-            text: (e.innerText || '').replace(/\\s+/g, ' ').trim()
-        }))""",
+    # Busca tarjetas (div, article, li) que contengan un precio en S/ y un enlace
+    tarjetas = page.eval_on_selector_all(
+        "article, div, li",
+        """els => els.map(e => {
+            const txt = (e.innerText || '').replace(/\\s+/g, ' ').trim();
+            const a = e.querySelector('a[href]');
+            return {
+                text: txt,
+                href: a ? (a.getAttribute('href') || '') : '',
+                hasSoles: /S\\/\\s*[\\d,]+/.test(txt)
+            };
+        }).filter(x => x.hasSoles && x.href && x.text.length >= 20 && x.text.length <= 350)"""
     )
-    for el in enlaces:
+
+    urls_vistas = set()
+    for el in tarjetas:
         texto = el["text"]
         href = el["href"]
-        if "S/" not in texto or len(texto) < 15:
-            continue
         if not href.startswith("http"):
             href = base_url.rstrip("/") + "/" + href.lstrip("/")
+        if href in urls_vistas:
+            continue
 
         precios = [limpiar_precio(m) for m in re.findall(r"S/\s*[\d,]+\.?\d*", texto)]
-        precios = [p for p in precios if p]
+        precios = [p for p in precios if p and p > 0]
         desc_match = re.search(r"-?\s*(\d{1,2})\s*%", texto)
         descuento = int(desc_match.group(1)) if desc_match else 0
 
         if precios:
+            urls_vistas.add(href)
             items.append({
                 "fuente": fuente,
                 "titulo": texto[:140],
