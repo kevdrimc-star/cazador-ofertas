@@ -147,6 +147,7 @@ def main():
         todas_keywords.extend(g["keywords"])
 
     ofertas = revisar_knasta(todas_keywords) + revisar_compy(todas_keywords)
+    print(f"Total de ofertas leídas: {len(ofertas)}")
     nuevos_vistos = set(vistos)
 
     for item in ofertas:
