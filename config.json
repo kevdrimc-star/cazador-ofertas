@@ -1,0 +1,20 @@
+{
+  "descuento_minimo_porcentaje": 25,
+  "productos_clave": [
+    {
+      "nombre": "Bloqueador solar",
+      "keywords": ["bloqueador", "protector solar", "fotoprotector"],
+      "precio_maximo": 80.0
+    },
+    {
+      "nombre": "Desodorante",
+      "keywords": ["desodorante", "antitranspirante"],
+      "precio_maximo": 25.0
+    },
+    {
+      "nombre": "Tecnología",
+      "keywords": ["audifonos", "teclado", "mouse", "ssd", "monitor"],
+      "precio_maximo": 350.0
+    }
+  ]
+}
