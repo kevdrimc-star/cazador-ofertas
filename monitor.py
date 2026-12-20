@@ -225,24 +225,24 @@ def buscar_vtex(tienda, dominio, keyword):
     except Exception as e:
         print(f"Error {tienda} ({keyword}):", e)
     return items
-
-
 def extraer_tarjetas(page, fuente, base_url):
     items = []
+    page.evaluate("window.scrollBy(0, 1200)")
+    page.wait_for_timeout(1500)
     tarjetas = page.eval_on_selector_all(
-     "article, div, li",
-     """els => els.map(e => {
-         const txt = (e.innerText || '').replace(/\\s+/g, ' ').trim();
-         const a = e.querySelector('a[href]');
-         const img = e.querySelector('img');
-         return {
-             text: txt,
-             href: a ? (a.getAttribute('href') || '') : '',
-             img: img ? (img.getAttribute('src') || img.getAttribute('data-src') || '') : '',
-             hasSoles: /S\\/\\s*[\\d,]+/.test(txt)
-         };
-     }).filter(x => x.hasSoles && x.href && x.text.length >= 20 && x.text.length <= 350)"""
- )
+        "article, div, li",
+        """els => els.map(e => {
+            const txt = (e.innerText || '').replace(/\\s+/g, ' ').trim();
+            const a = e.querySelector('a[href]');
+            const img = e.querySelector('img');
+            return {
+                text: txt,
+                href: a ? (a.getAttribute('href') || '') : '',
+                img: img ? (img.currentSrc || img.getAttribute('src') || img.getAttribute('data-src') || '') : '',
+                hasSoles: /S\\/\\s*[\\d,]+/.test(txt)
+            };
+        }).filter(x => x.hasSoles && x.href && x.text.length >= 20 && x.text.length <= 350)"""
+        )
     urls_vistas = set()
     for el in tarjetas:
         texto = el["text"]
@@ -251,6 +251,7 @@ def extraer_tarjetas(page, fuente, base_url):
             href = base_url.rstrip("/") + "/" + href.lstrip("/")
         if href in urls_vistas:
             continue
+        urls_vistas.add(href)
 
         texto_limpio = re.sub(
             r"(baj[oó]|ahorro).*?(habitual|anterior|real)?",
