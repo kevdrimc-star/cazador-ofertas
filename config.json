@@ -12,14 +12,9 @@
       "precio_maximo": 100
     },
     {
-      "nombre": "Tecnología",
-      "keywords": ["audifonos", "ssd", "monitor"],
-      "precio_maximo": 350.0
-    },
-    {
       "nombre": "Zapatillas",
       "keywords": ["zapatillas", "zapatillas urbanas"],
-      "precio_maximo": 100
+      "precio_maximo": 250
     }
   ]
 }
