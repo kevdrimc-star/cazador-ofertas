@@ -302,6 +302,8 @@ def main():
     # 1. Tiendas directas rápidas (sin navegador)
     for kw in todas_kw:
         ofertas.extend(buscar_vtex("Plaza Vea", "www.plazavea.com.pe", kw))
+        ofertas.extend(buscar_vtex("Oechsle", "www.oechsle.pe", kw))
+        ofertas.extend(buscar_vtex("Bata", "www.bata.pe", kw))
 
     # 2. Knasta y Compy con Playwright
     with sync_playwright() as p:
@@ -319,6 +321,9 @@ def main():
              ("Compy", f"https://compy.pe/galeria?search={q}&pagesize=24&page=1&sort=search&view=list", "https://compy.pe"),
              ("Tottus", f"https://tottus.falabella.com.pe/tottus-pe/search?Ntt={q}", "https://tottus.falabella.com.pe"),
              ("Saga Falabella", f"https://www.falabella.com.pe/falabella-pe/search?Ntt={q}", "https://www.falabella.com.pe"),
+             ("Adidas", f"https://www.adidas.pe/search?q={q}", "https://www.adidas.pe"),
+             ("Puma", f"https://pe.puma.com/search?q={q}", "https://pe.puma.com"),
+             ("Triathlon", f"https://www.triathlon.com.pe/catalogsearch/result/?q={q}", "https://www.triathlon.com.pe"),
          ]:
                 try:
                     page.goto(url, wait_until="domcontentloaded", timeout=30000)
