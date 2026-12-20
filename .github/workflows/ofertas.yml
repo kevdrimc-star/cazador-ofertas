@@ -2,7 +2,8 @@ name: Monitor de Ofertas 24/7
 
 on:
   schedule:
-    - cron: '*/30 * * * *'
+    # Cada 1 hora entre 12:00 UTC (7am Perú) y 04:00 UTC (11pm Perú) para ahorrar minutos
+    - cron: '0 0-4,12-23 * * *'
   workflow_dispatch:
 
 permissions:
@@ -16,17 +17,28 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+
+      - name: Caché de Playwright (ahorra tiempo y minutos)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
+
       - name: Instalar dependencias
         run: |
           pip install -r requirements.txt
           playwright install chromium
           playwright install-deps chromium
+
       - name: Ejecutar monitor
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
         run: python monitor.py
+
       - name: Guardar historial y ofertas para la web
         run: |
           git config user.name "github-actions[bot]"
