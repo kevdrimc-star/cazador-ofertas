@@ -55,7 +55,6 @@ def limpiar_precio(texto):
 
 def extraer_tarjetas(page, fuente, base_url):
     items = []
-    # Busca tarjetas (div, article, li) que contengan un precio en S/ y un enlace
     tarjetas = page.eval_on_selector_all(
         "article, div, li",
         """els => els.map(e => {
@@ -78,10 +77,15 @@ def extraer_tarjetas(page, fuente, base_url):
         if href in urls_vistas:
             continue
 
-       # Quitamos las frases de "S/ X bajo su precio habitual" o "Ahorro real" antes de leer precios
-texto_limpio = re.sub(r"S/\s*[\d,.]+\s*bajo su precio habitual", "", texto, flags=re.IGNORECASE)
-precios = [limpiar_precio(m) for m in re.findall(r"S/\s*[\d,]+\.?\d*", texto_limpio)]
-precios = [p for p in precios if p and p > 0]
+        # Quitamos las frases de "S/ X bajo su precio habitual" antes de leer precios
+        texto_limpio = re.sub(
+            r"S/\s*[\d,.]+\s*bajo su precio habitual",
+            "",
+            texto,
+            flags=re.IGNORECASE,
+        )
+        precios = [limpiar_precio(m) for m in re.findall(r"S/\s*[\d,]+\.?\d*", texto_limpio)]
+        precios = [p for p in precios if p and p > 0]
         desc_match = re.search(r"-?\s*(\d{1,2})\s*%", texto)
         descuento = int(desc_match.group(1)) if desc_match else 0
 
@@ -103,7 +107,6 @@ def main():
     desc_min = config.get("descuento_minimo_porcentaje", 25)
     grupos = config.get("productos_clave", [])
 
-    # Tomamos la primera keyword de cada grupo para no demorar demasiado
     keywords = list({g["keywords"][0] for g in grupos if g.get("keywords")})
     ofertas = []
 
@@ -122,27 +125,27 @@ def main():
         for kw in keywords:
             q = urllib.parse.quote(kw)
 
-# 1. Knasta
-url_knasta = f"https://knasta.pe/results?q={q}"
-try:
-    page.goto(url_knasta, wait_until="domcontentloaded", timeout=30000)
-    page.wait_for_timeout(4000)
-    encontrados = extraer_tarjetas(page, "Knasta", "https://knasta.pe")
-    print(f"Knasta ({kw}): {len(encontrados)} tarjetas")
-    ofertas.extend(encontrados)
-except Exception as e:
-    print(f"Error Knasta ({kw}):", e)
+            # 1. Knasta
+            url_knasta = f"https://knasta.pe/results?q={q}"
+            try:
+                page.goto(url_knasta, wait_until="domcontentloaded", timeout=30000)
+                page.wait_for_timeout(4000)
+                encontrados = extraer_tarjetas(page, "Knasta", "https://knasta.pe")
+                print(f"Knasta ({kw}): {len(encontrados)} tarjetas")
+                ofertas.extend(encontrados)
+            except Exception as e:
+                print(f"Error Knasta ({kw}):", e)
 
-# 2. Compy
-url_compy = f"https://compy.pe/buscar?q={q}"
-try:
-    page.goto(url_compy, wait_until="domcontentloaded", timeout=30000)
-    page.wait_for_timeout(4000)
-    encontrados = extraer_tarjetas(page, "Compy", "https://compy.pe")
-    print(f"Compy ({kw}): {len(encontrados)} tarjetas")
-    ofertas.extend(encontrados)
-except Exception as e:
-    print(f"Error Compy ({kw}):", e)
+            # 2. Compy
+            url_compy = f"https://compy.pe/buscar?q={q}"
+            try:
+                page.goto(url_compy, wait_until="domcontentloaded", timeout=30000)
+                page.wait_for_timeout(4000)
+                encontrados = extraer_tarjetas(page, "Compy", "https://compy.pe")
+                print(f"Compy ({kw}): {len(encontrados)} tarjetas")
+                ofertas.extend(encontrados)
+            except Exception as e:
+                print(f"Error Compy ({kw}):", e)
 
         browser.close()
 
