@@ -313,8 +313,8 @@ def main():
         page = context.new_page()
 
         for kw in todas_kw:
-            q = urllib.parse.quote(kw)
-           for fuente, url, base in [
+         q = urllib.parse.quote(kw)
+         for fuente, url, base in [
              ("Knasta", f"https://knasta.pe/results?q={q}", "https://knasta.pe"),
              ("Compy", f"https://compy.pe/galeria?search={q}&pagesize=24&page=1&sort=search&view=list", "https://compy.pe"),
              ("Tottus", f"https://tottus.falabella.com.pe/tottus-pe/search?Ntt={q}", "https://tottus.falabella.com.pe"),
