@@ -54,6 +54,7 @@
         <option value="precio_asc">Menor precio</option>
       </select>
       <button id="btnFavs" class="fav-tab">⭐ Solo Favoritos</button>
+      <button id="btnGangas" class="fav-tab">🔥 Gangas 70%+</button>
     </div>
     <div class="grid" id="grid"></div>
   </div>
@@ -180,7 +181,6 @@
     });
     ['buscar','categoria','fuente','descMin','precioMax','orden'].forEach(id => document.getElementById(id).addEventListener('input', render));
     cargar();
-    <button id="btnGangas" class="fav-tab">🔥 Gangas 70%+</button>
   </script>
 </body>
 </html>
