@@ -112,14 +112,9 @@ def es_precio_tarjeta(texto):
 
 
 def cumple_regla_oferta(precio, descuento):
-    """Reglas:
-    - Super ganga (>= 60%): siempre avisa sin importar el precio.
-    - Precio <= S/ 80 y >= 30%: avisa.
-    - Precio > S/ 80 y >= 50%: avisa.
-    """
-    if descuento >= 60:
+    if descuento >= 70:  # Super gangas tipo 90% en cualquier categoría
         return True
-    if precio <= 80.0 and descuento >= 30:
+    if precio <= 80.0 and descuento >= 20:
         return True
     if precio > 80.0 and descuento >= 50:
         return True
@@ -304,6 +299,19 @@ def main():
     todas_kw = todas_kw[:6]
 
     ofertas = []
+    # Super Gangas >= 70% en cualquier categoría (sin importar la keyword)
+     if item["descuento"] >= 70 and not any(kw.lower() in titulo_lower for g in grupos for kw in g["keywords"]):
+         item_ganga = {**item, "categoria": "🔥 Super Ganga (70%+)"}
+         ultimo = vistos.get(item["url"])
+         if ultimo is None or item["precio"] <= ultimo - 5.0:
+             ofertas_guardadas.insert(0, item_ganga)
+             enviar_telegram(
+                 f"<b>🚨 SUPER GANGA -{item['descuento']}% en {item['fuente'].upper()}</b>\n"
+                 f"{item['titulo']}\n<b>Precio:</b> S/ {item['precio']:.2f}\n"
+                 f"<a href='{item['url']}'>Ver producto</a>",
+                 item.get("imagen"),
+             )
+             vistos[item["url"]] = item["precio"]
 
     # 1. Tiendas directas rápidas (sin navegador)
     for kw in todas_kw:
@@ -320,9 +328,11 @@ def main():
 
         for kw in todas_kw:
             q = urllib.parse.quote(kw)
-            for fuente, url, base in [
+           for fuente, url, base in [
              ("Knasta", f"https://knasta.pe/results?q={q}", "https://knasta.pe"),
              ("Compy", f"https://compy.pe/galeria?search={q}&pagesize=24&page=1&sort=search&view=list", "https://compy.pe"),
+             ("Tottus", f"https://tottus.falabella.com.pe/tottus-pe/search?Ntt={q}", "https://tottus.falabella.com.pe"),
+             ("Saga Falabella", f"https://www.falabella.com.pe/falabella-pe/search?Ntt={q}", "https://www.falabella.com.pe"),
          ]:
                 try:
                     page.goto(url, wait_until="domcontentloaded", timeout=30000)
