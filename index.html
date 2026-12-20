@@ -38,11 +38,14 @@
       <input type="text" id="buscar" placeholder="Buscar producto..." />
       <select id="categoria"><option value="">Todas las categorías</option></select>
       <select id="fuente">
-        <option value="">Todas las tiendas</option>
-        <option value="Knasta">Knasta</option>
-        <option value="Compy">Compy</option>
-        <option value="Plaza Vea">Plaza Vea</option>
-      </select>
+     <option value="">Todas las tiendas</option>
+     <option value="Knasta">Knasta</option>
+     <option value="Compy">Compy</option>
+     <option value="Plaza Vea">Plaza Vea</option>
+     <option value="Promart">Promart</option>
+     <option value="Tottus">Tottus</option>
+     <option value="Saga Falabella">Saga Falabella</option>
+   </select>
       <input type="number" id="descMin" placeholder="% Desc. mín." min="0" max="99" style="width:110px" />
       <input type="number" id="precioMax" placeholder="Precio máx." min="0" style="width:115px" />
       <select id="orden">
@@ -177,6 +180,7 @@
     });
     ['buscar','categoria','fuente','descMin','precioMax','orden'].forEach(id => document.getElementById(id).addEventListener('input', render));
     cargar();
+    <button id="btnGangas" class="fav-tab">🔥 Gangas 70%+</button>
   </script>
 </body>
 </html>
