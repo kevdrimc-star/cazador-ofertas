@@ -178,16 +178,16 @@
       const o = window._filtradas[idx];
       if (o) _origFav(o.url);
     };
-
     document.getElementById('btnFavs').addEventListener('click', (e) => {
       soloFavs = !soloFavs;
       e.target.classList.toggle('active', soloFavs);
+      render();
+    });
     document.getElementById('btnGangas').addEventListener('click', (e) => {
-   soloGangas = !soloGangas;
-   e.target.classList.toggle('active', soloGangas);
-   render();
- });
-    ['buscar','categoria','fuente','descMin','precioMax','orden'].forEach(id => document.getElementById(id).addEventListener('input', render));
+      soloGangas = !soloGangas;
+      e.target.classList.toggle('active', soloGangas);
+      render();
+    });
     cargar();
   </script>
 </body>
