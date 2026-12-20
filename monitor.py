@@ -382,7 +382,7 @@ def main():
                     f"<b>Descuento:</b> {item['descuento']}% (Máx hist: S/ {precio_max_hist:.2f})\n"
                     f"<a href='{item['url']}'>Ver producto</a>"
                 )
-                enviar_telegram(msg)
+                enviar_telegram(msg, item.get("imagen"))
                 vistos[item["url"]] = item["precio"]
                 alertas_nuevas.append(item_registro)
             break
