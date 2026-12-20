@@ -65,7 +65,7 @@
   <script>
     let todas = [], historial = {}, soloFavs = false, chartObj = null;
     const getFavs = () => JSON.parse(localStorage.getItem('favoritos_ofertas') || '[]');
-    const toggleFav = (url) => {
+    let toggleFav = (url) => {
       let f = getFavs();
       f = f.includes(url) ? f.filter(x => x !== url) : [...f, url];
       localStorage.setItem('favoritos_ofertas', JSON.stringify(f));
