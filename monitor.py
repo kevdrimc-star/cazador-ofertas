@@ -290,7 +290,6 @@ def main():
     # 1. Tiendas directas rápidas (sin navegador)
     for kw in todas_kw:
         ofertas.extend(buscar_vtex("Plaza Vea", "[www.plazavea.com](https://www.plazavea.com).pe", kw))
-        ofertas.extend(buscar_vtex("Promart", "www.promart.pe", kw))
 
     # 2. Knasta y Compy con Playwright
     with sync_playwright() as p:
@@ -352,8 +351,8 @@ def main():
                 or item["precio"] <= ultimo_precio_alertado * 0.95
             )
 
-            if baja_real:
-                ofertas_guardadas.insert(0, item_registro)
+            if baja_real and item["descuento"] >= 20:
+    ofertas_guardadas.insert(0, item_registro)
 
             if baja_real and cumple_regla_oferta(item["precio"], item["descuento"]):
                 etiqueta_tj = " 💳(Posible precio tarjeta)" if item["solo_tarjeta"] else ""
