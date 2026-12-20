@@ -3,81 +3,157 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cazador de Ofertas - Perú</title>
+  <title>Cazador de Ofertas Pro - Perú</title>
+  <script src="[https://cdn.jsdelivr.net/npm/chart.js](https://cdn.jsdelivr.net/npm/chart.js)"></script>
   <style>
     body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 20px; }
-    .container { max-width: 1100px; margin: 0 auto; }
-    h1 { margin-bottom: 6px; }
-    .sub { color: #94a3b8; margin-bottom: 20px; }
-    .filtros { display: flex; flex-wrap: wrap; gap: 10px; background: #1e293b; padding: 14px; border-radius: 12px; margin-bottom: 20px; }
-    input, select { padding: 8px 12px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: #f8fafc; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+    .container { max-width: 1150px; margin: 0 auto; }
+    h1 { margin-bottom: 4px; }
+    .sub { color: #94a3b8; margin-bottom: 18px; }
+    .filtros { display: flex; flex-wrap: wrap; gap: 10px; background: #1e293b; padding: 14px; border-radius: 12px; margin-bottom: 20px; align-items: center; }
+    input, select, button { padding: 8px 12px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: #f8fafc; cursor: pointer; }
+    button.fav-tab.active { background: #eab308; color: #0f172a; font-weight: bold; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
     .card { background: #1e293b; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid #334155; }
-    .badge { display: inline-block; font-size: 12px; padding: 3px 8px; border-radius: 99px; background: #22c55e22; color: #4ade80; margin-right: 6px; }
+    .badge { display: inline-block; font-size: 11px; padding: 3px 8px; border-radius: 99px; background: #22c55e22; color: #4ade80; margin-right: 4px; margin-bottom: 4px; }
     .fuente { background: #3b82f622; color: #60a5fa; }
-    .titulo { font-size: 14px; margin: 10px 0; line-height: 1.4; }
+    .tarjeta { background: #a855f722; color: #c084fc; }
+    .combo { background: #f9731622; color: #fb923c; }
+    .titulo { font-size: 14px; margin: 8px 0; line-height: 1.4; }
     .precio { font-size: 20px; font-weight: bold; color: #38bdf8; }
     .hist { font-size: 12px; color: #94a3b8; margin: 4px 0 10px; }
-    a.btn { text-align: center; background: #2563eb; color: #fff; text-decoration: none; padding: 8px; border-radius: 8px; font-weight: 600; }
+    .acciones { display: flex; gap: 6px; }
+    a.btn { flex: 1; text-align: center; background: #2563eb; color: #fff; text-decoration: none; padding: 8px; border-radius: 8px; font-weight: 600; font-size: 13px; }
+    .btn-sec { background: #334155; font-size: 13px; padding: 8px 10px; border-radius: 8px; border: none; color: #fff; }
+    #modal { display: none; position: fixed; inset: 0; background: #000a; align-items: center; justify-content: center; padding: 20px; }
+    #modalBox { background: #1e293b; padding: 20px; border-radius: 14px; max-width: 600px; width: 100%; border: 1px solid #475569; }
   </style>
 </head>
 <body>
   <div class="container">
-    <h1>🔥 Cazador de Ofertas (Knasta &amp; Compy)</h1>
-    <p class="sub" id="estado">Cargando ofertas...</p>
+    <h1>🔥 Cazador de Ofertas Pro</h1>
+    <p class="sub" id="estado">Cargando ofertas e historial...</p>
     <div class="filtros">
       <input type="text" id="buscar" placeholder="Buscar producto..." />
       <select id="categoria"><option value="">Todas las categorías</option></select>
-      <select id="fuente"><option value="">Todas las tiendas</option><option value="Knasta">Knasta</option><option value="Compy">Compy</option></select>
-      <input type="number" id="descMin" placeholder="% Desc. mín." min="0" max="99" style="width:120px" />
-      <input type="number" id="precioMax" placeholder="Precio máx. (S/)" min="0" style="width:140px" />
+      <select id="fuente">
+        <option value="">Todas las tiendas</option>
+        <option value="Knasta">Knasta</option>
+        <option value="Compy">Compy</option>
+        <option value="Plaza Vea">Plaza Vea</option>
+        <option value="Promart">Promart</option>
+      </select>
+      <input type="number" id="descMin" placeholder="% Desc. mín." min="0" max="99" style="width:110px" />
+      <input type="number" id="precioMax" placeholder="Precio máx." min="0" style="width:115px" />
+      <select id="orden">
+        <option value="reciente">Más reciente</option>
+        <option value="desc">Mayor descuento</option>
+        <option value="precio_asc">Menor precio</option>
+      </select>
+      <button id="btnFavs" class="fav-tab">⭐ Solo Favoritos</button>
     </div>
     <div class="grid" id="grid"></div>
   </div>
+
+  <div id="modal" onclick="if(event.target.id==='modal') this.style.display='none'">
+    <div id="modalBox">
+      <h3 id="modalTitulo" style="margin-top:0">Historial de precios</h3>
+      <canvas id="grafico" height="160"></canvas>
+    </div>
+  </div>
+
   <script>
-    let todas = [];
+    let todas = [], historial = {}, soloFavs = false, chartObj = null;
+    const getFavs = () => JSON.parse(localStorage.getItem('favoritos_ofertas') || '[]');
+    const toggleFav = (url) => {
+      let f = getFavs();
+      f = f.includes(url) ? f.filter(x => x !== url) : [...f, url];
+      localStorage.setItem('favoritos_ofertas', JSON.stringify(f));
+      render();
+    };
+
     async function cargar() {
       try {
-        const res = await fetch('ofertas.json?t=' + Date.now());
-        todas = await res.json();
+        const [rO, rH] = await Promise.all([
+          fetch('ofertas.json?t=' + Date.now()),
+          fetch('historial.json?t=' + Date.now()).catch(() => ({ json: async () => ({}) }))
+        ]);
+        todas = await rO.json();
+        historial = await rH.json();
         const cats = [...new Set(todas.map(o => o.categoria).filter(Boolean))];
         const sel = document.getElementById('categoria');
         cats.forEach(c => { const opt = document.createElement('option'); opt.value = c; opt.textContent = c; sel.appendChild(opt); });
         render();
       } catch (e) {
-        document.getElementById('estado').textContent = 'Aún no hay ofertas.json. Ejecuta el workflow primero.';
+        document.getElementById('estado').textContent = 'Ejecuta el workflow para generar ofertas.json';
       }
     }
+
+    function verHistorial(url, titulo) {
+      const puntos = historial[url] || [];
+      document.getElementById('modalTitulo').textContent = titulo.slice(0, 60);
+      document.getElementById('modal').style.display = 'flex';
+      if (chartObj) chartObj.destroy();
+      chartObj = new Chart(document.getElementById('grafico'), {
+        type: 'line',
+        data: {
+          labels: puntos.map(p => p.fecha),
+          datasets: [{ label: 'Precio (S/)', data: puntos.map(p => p.precio), borderColor: '#38bdf8', backgroundColor: '#38bdf822', fill: true, tension: 0.25 }]
+        },
+        options: { plugins: { legend: { labels: { color: '#f8fafc' } } }, scales: { x: { ticks: { color: '#94a3b8' } }, y: { ticks: { color: '#94a3b8' } } } }
+      });
+    }
+
     function render() {
       const q = document.getElementById('buscar').value.toLowerCase();
       const cat = document.getElementById('categoria').value;
       const fue = document.getElementById('fuente').value;
       const dMin = Number(document.getElementById('descMin').value || 0);
       const pMax = Number(document.getElementById('precioMax').value || 999999);
-      const filtradas = todas.filter(o =>
+      const ord = document.getElementById('orden').value;
+      const favs = getFavs();
+
+      let filtradas = todas.filter(o =>
         (!q || (o.titulo || '').toLowerCase().includes(q)) &&
         (!cat || o.categoria === cat) &&
         (!fue || o.fuente === fue) &&
         (Number(o.descuento || 0) >= dMin) &&
-        (Number(o.precio || 0) <= pMax)
+        (Number(o.precio || 0) <= pMax) &&
+        (!soloFavs || favs.includes(o.url))
       );
+
+      if (ord === 'desc') filtradas.sort((a, b) => (b.descuento || 0) - (a.descuento || 0));
+      if (ord === 'precio_asc') filtradas.sort((a, b) => (a.precio || 0) - (b.precio || 0));
+
       document.getElementById('estado').textContent = `Mostrando ${filtradas.length} de ${todas.length} ofertas`;
       document.getElementById('grid').innerHTML = filtradas.map(o => `
         <div class="card">
           <div>
             <span class="badge fuente">${o.fuente}</span>
             <span class="badge">-${o.descuento || 0}%</span>
+            ${o.es_combo ? '<span class="badge combo">Combo</span>' : ''}
+            ${o.solo_tarjeta ? '<span class="badge tarjeta">💳 Tarjeta</span>' : ''}
             <div class="titulo">${o.titulo}</div>
           </div>
           <div>
             <div class="precio">S/ ${Number(o.precio).toFixed(2)}</div>
-            <div class="hist">Categoría: ${o.categoria || '-'} · Máx hist: S/ ${Number(o.precio_max_hist || o.precio).toFixed(2)}</div>
-            <a class="btn" href="${o.url}" target="_blank" rel="noopener">Ver producto</a>
+            <div class="hist">${o.categoria || '-'} · Máx: S/ ${Number(o.precio_max_hist || o.precio).toFixed(2)}</div>
+            <div class="acciones">
+              <a class="btn" href="${o.url}" target="_blank" rel="noopener">Ver oferta</a>
+              <button class="btn-sec" onclick='verHistorial(${JSON.stringify(o.url)}, ${JSON.stringify(o.titulo)})'>📈</button>
+              <button class="btn-sec" onclick='toggleFav(${JSON.stringify(o.url)})'>${favs.includes(o.url) ? '⭐' : '☆'}</button>
+            </div>
           </div>
         </div>
       `).join('');
     }
-    ['buscar','categoria','fuente','descMin','precioMax'].forEach(id => document.getElementById(id).addEventListener('input', render));
+
+    document.getElementById('btnFavs').addEventListener('click', (e) => {
+      soloFavs = !soloFavs;
+      e.target.classList.toggle('active', soloFavs);
+      render();
+    });
+    ['buscar','categoria','fuente','descMin','precioMax','orden'].forEach(id => document.getElementById(id).addEventListener('input', render));
     cargar();
   </script>
 </body>
