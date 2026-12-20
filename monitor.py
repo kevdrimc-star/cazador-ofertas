@@ -78,8 +78,10 @@ def extraer_tarjetas(page, fuente, base_url):
         if href in urls_vistas:
             continue
 
-        precios = [limpiar_precio(m) for m in re.findall(r"S/\s*[\d,]+\.?\d*", texto)]
-        precios = [p for p in precios if p and p > 0]
+       # Quitamos las frases de "S/ X bajo su precio habitual" o "Ahorro real" antes de leer precios
+texto_limpio = re.sub(r"S/\s*[\d,.]+\s*bajo su precio habitual", "", texto, flags=re.IGNORECASE)
+precios = [limpiar_precio(m) for m in re.findall(r"S/\s*[\d,]+\.?\d*", texto_limpio)]
+precios = [p for p in precios if p and p > 0]
         desc_match = re.search(r"-?\s*(\d{1,2})\s*%", texto)
         descuento = int(desc_match.group(1)) if desc_match else 0
 
@@ -120,29 +122,27 @@ def main():
         for kw in keywords:
             q = urllib.parse.quote(kw)
 
-            # 1. Knasta
-            url_knasta = f"https://knasta.pe/results?q={q}"
-            try:
-                page.goto(url_knasta, wait_until="domcontentloaded", timeout=30000)
-                page.wait_for_timeout(4000)
-                print(f"DEBUG {url_knasta} -> titulo: {page.title()} | texto: {page.inner_text('body')[:200]}")
-                encontrados = extraer_tarjetas(page, "Knasta", "https://knasta.pe")
-                print(f"Knasta ({kw}): {len(encontrados)} tarjetas")
-                ofertas.extend(encontrados)
-            except Exception as e:
-                print(f"Error Knasta ({kw}):", e)
+# 1. Knasta
+url_knasta = f"https://knasta.pe/results?q={q}"
+try:
+    page.goto(url_knasta, wait_until="domcontentloaded", timeout=30000)
+    page.wait_for_timeout(4000)
+    encontrados = extraer_tarjetas(page, "Knasta", "https://knasta.pe")
+    print(f"Knasta ({kw}): {len(encontrados)} tarjetas")
+    ofertas.extend(encontrados)
+except Exception as e:
+    print(f"Error Knasta ({kw}):", e)
 
-            # 2. Compy
-            url_compy = f"https://compy.pe/buscar?q={q}"
-            print(f"DEBUG {url_knasta} -> titulo: {page.title()} | texto: {page.inner_text('body')[:200]}")
-            try:
-                page.goto(url_compy, wait_until="domcontentloaded", timeout=30000)
-                page.wait_for_timeout(4000)
-                encontrados = extraer_tarjetas(page, "Compy", "https://compy.pe")
-                print(f"Compy ({kw}): {len(encontrados)} tarjetas")
-                ofertas.extend(encontrados)
-            except Exception as e:
-                print(f"Error Compy ({kw}):", e)
+# 2. Compy
+url_compy = f"https://compy.pe/buscar?q={q}"
+try:
+    page.goto(url_compy, wait_until="domcontentloaded", timeout=30000)
+    page.wait_for_timeout(4000)
+    encontrados = extraer_tarjetas(page, "Compy", "https://compy.pe")
+    print(f"Compy ({kw}): {len(encontrados)} tarjetas")
+    ofertas.extend(encontrados)
+except Exception as e:
+    print(f"Error Compy ({kw}):", e)
 
         browser.close()
 
