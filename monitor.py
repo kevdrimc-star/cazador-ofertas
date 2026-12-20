@@ -77,9 +77,9 @@ def extraer_tarjetas(page, fuente, base_url):
         if href in urls_vistas:
             continue
 
-        # Quitamos las frases de "S/ X bajo su precio habitual" antes de leer precios
+        # Quitamos frases de ahorro antes de leer precios
         texto_limpio = re.sub(
-            r"S/\s*[\d,.]+\s*bajo su precio habitual",
+            r"(baj[oó]|ahorro).*?(habitual|anterior|real)?",
             "",
             texto,
             flags=re.IGNORECASE,
@@ -94,7 +94,7 @@ def extraer_tarjetas(page, fuente, base_url):
             items.append({
                 "fuente": fuente,
                 "titulo": texto[:140],
-                "precio": min(precios),
+                "precio": precios[0],  # <-- El PRIMER precio es siempre el real
                 "descuento": descuento,
                 "url": href,
             })
