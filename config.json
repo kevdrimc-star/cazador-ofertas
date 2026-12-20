@@ -1,11 +1,13 @@
 {
-  "descuento_minimo_porcentaje": 25,
+  "descuento_minimo_porcentaje": 20,
   "productos_clave": [
     {
       "nombre": "Bloqueador solar",
-      "keywords": ["bloqueador", "protector solar", "fotoprotector"],
-      "precio_maximo": 80.0
-    },
+      "keywords": ["bloqueador solar", "protector solar"],
+      "precio_maximo": 80
+    }
+  ]
+}
     {
       "nombre": "Desodorante",
       "keywords": ["desodorante", "antitranspirante"],
