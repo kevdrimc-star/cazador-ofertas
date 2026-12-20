@@ -2,6 +2,7 @@ import json
 import os
 import re
 import urllib.parse
+from datetime import datetime
 import requests
 from playwright.sync_api import sync_playwright
 
@@ -10,6 +11,7 @@ TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
 
 ARCHIVO_CONFIG = "config.json"
 ARCHIVO_VISTOS = "vistos.json"
+ARCHIVO_OFERTAS = "ofertas.json"
 
 
 def cargar_json(ruta, defecto):
@@ -53,6 +55,18 @@ def limpiar_precio(texto):
         return None
 
 
+def cumple_regla_oferta(precio, descuento):
+    """Regla del usuario:
+    - Precio <= S/ 80  -> descuento >= 30%
+    - Precio > S/ 80   -> descuento >= 50%
+    """
+    if precio <= 80.0 and descuento >= 30:
+        return True
+    if precio > 80.0 and descuento >= 50:
+        return True
+    return False
+
+
 def extraer_tarjetas(page, fuente, base_url):
     items = []
     tarjetas = page.eval_on_selector_all(
@@ -94,9 +108,10 @@ def extraer_tarjetas(page, fuente, base_url):
             items.append({
                 "fuente": fuente,
                 "titulo": texto[:140],
-                "precio": precios[0],  # <-- El PRIMER precio es siempre el real
+                "precio": precios[0],
                 "descuento": descuento,
                 "url": href,
+                "fecha": datetime.now().strftime("%Y-%m-%d %H:%M"),
             })
     return items
 
@@ -104,7 +119,6 @@ def extraer_tarjetas(page, fuente, base_url):
 def main():
     config = cargar_json(ARCHIVO_CONFIG, {})
     vistos = set(cargar_json(ARCHIVO_VISTOS, []))
-    desc_min = config.get("descuento_minimo_porcentaje", 25)
     grupos = config.get("productos_clave", [])
 
     keywords = list({g["keywords"][0] for g in grupos if g.get("keywords")})
@@ -151,20 +165,24 @@ def main():
 
     print(f"Total de ofertas leídas: {len(ofertas)}")
     nuevos_vistos = set(vistos)
+    ofertas_guardadas = cargar_json(ARCHIVO_OFERTAS, [])
     enviadas = 0
 
     for item in ofertas:
-        clave_unica = f"{item['fuente']}|{item['url']}|{item['precio']}"
-        if clave_unica in vistos:
-            continue
-
         titulo_lower = item["titulo"].lower()
         for g in grupos:
             coincide_kw = any(kw.lower() in titulo_lower for kw in g["keywords"])
-            cumple_precio = item["precio"] <= g.get("precio_maximo", 999999)
-            cumple_desc = item["descuento"] >= desc_min
+            if not coincide_kw:
+                continue
 
-            if coincide_kw and (cumple_precio or cumple_desc):
+            # Guardamos en ofertas.json para tu futura página web con filtros
+            item_registro = {**item, "categoria": g["nombre"]}
+            clave_unica = f"{item['fuente']}|{item['url']}|{item['precio']}"
+            if clave_unica not in vistos:
+                ofertas_guardadas.insert(0, item_registro)
+
+            # Enviamos a Telegram SOLO si cumple tu regla de % y precio
+            if clave_unica not in vistos and cumple_regla_oferta(item["precio"], item["descuento"]):
                 msg = (
                     f"<b>🔥 OFERTA EN {item['fuente'].upper()} ({g['nombre']})</b>\n"
                     f"{item['titulo']}\n"
@@ -175,10 +193,11 @@ def main():
                 enviar_telegram(msg)
                 nuevos_vistos.add(clave_unica)
                 enviadas += 1
-                break
+            break
 
     print(f"Alertas enviadas a Telegram: {enviadas}")
     guardar_json(ARCHIVO_VISTOS, list(nuevos_vistos)[-500:])
+    guardar_json(ARCHIVO_OFERTAS, ofertas_guardadas[:300])
 
 
 if __name__ == "__main__":
