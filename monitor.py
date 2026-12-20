@@ -293,7 +293,7 @@ def main():
 
     # 1. Tiendas directas rápidas (sin navegador)
     for kw in todas_kw:
-        ofertas.extend(buscar_vtex("Plaza Vea", "[www.plazavea.com](https://www.plazavea.com).pe", kw))
+        ofertas.extend(buscar_vtex("Plaza Vea", "www.plazavea.com.pe", kw))
 
     # 2. Knasta y Compy con Playwright
     with sync_playwright() as p:
@@ -307,9 +307,9 @@ def main():
         for kw in todas_kw:
             q = urllib.parse.quote(kw)
             for fuente, url, base in [
-                ("Knasta", f"[https://knasta.pe/results?q=](https://knasta.pe/results?q=){q}", "[https://knasta.pe](https://knasta.pe)"),
-                ("Compy", f"[https://compy.pe/galeria?search=](https://compy.pe/galeria?search=){q}&pagesize=24&page=1&sort=search&view=list", "[https://compy.pe](https://compy.pe)"),
-            ]:
+             ("Knasta", f"https://knasta.pe/results?q={q}", "https://knasta.pe"),
+             ("Compy", f"https://compy.pe/galeria?search={q}&pagesize=24&page=1&sort=search&view=list", "https://compy.pe"),
+         ]:
                 try:
                     page.goto(url, wait_until="domcontentloaded", timeout=30000)
                     page.wait_for_timeout(3500)
