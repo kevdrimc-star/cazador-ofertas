@@ -202,14 +202,18 @@ def buscar_vtex(tienda, dominio, keyword):
                 continue
             descuento = round((1 - precio / precio_lista) * 100) if precio_lista > precio else 0
             items.append({
-                "fuente": tienda,
-                "titulo": nombre[:140],
-                "precio": precio,
-                "precio_tarjeta": None,
-                "solo_tarjeta": False,
-                "descuento": max(0, descuento),
-                "url": link,
-                "fecha": datetime.now().strftime("%Y-%m-%d %H:%M"),
+                imgs = skus[0].get("images", [])
+         imagen_url = imgs[0].get("imageUrl", "") if imgs else ""
+         items.append({
+             "fuente": tienda,
+             "titulo": nombre[:140],
+             "precio": precio,
+             "precio_tarjeta": None,
+             "solo_tarjeta": False,
+             "descuento": max(0, descuento),
+             "url": link,
+             "imagen": imagen_url,
+             "fecha": datetime.now().strftime("%Y-%m-%d %H:%M"),
             })
         print(f"{tienda} ({keyword}): {len(items)} productos vía API")
     except Exception as e:
@@ -220,17 +224,19 @@ def buscar_vtex(tienda, dominio, keyword):
 def extraer_tarjetas(page, fuente, base_url):
     items = []
     tarjetas = page.eval_on_selector_all(
-        "article, div, li",
-        """els => els.map(e => {
-            const txt = (e.innerText || '').replace(/\\s+/g, ' ').trim();
-            const a = e.querySelector('a[href]');
-            return {
-                text: txt,
-                href: a ? (a.getAttribute('href') || '') : '',
-                hasSoles: /S\\/\\s*[\\d,]+/.test(txt)
-            };
-        }).filter(x => x.hasSoles && x.href && x.text.length >= 20 && x.text.length <= 350)"""
-    )
+     "article, div, li",
+     """els => els.map(e => {
+         const txt = (e.innerText || '').replace(/\\s+/g, ' ').trim();
+         const a = e.querySelector('a[href]');
+         const img = e.querySelector('img');
+         return {
+             text: txt,
+             href: a ? (a.getAttribute('href') || '') : '',
+             img: img ? (img.getAttribute('src') || img.getAttribute('data-src') || '') : '',
+             hasSoles: /S\\/\\s*[\\d,]+/.test(txt)
+         };
+     }).filter(x => x.hasSoles && x.href && x.text.length >= 20 && x.text.length <= 350)"""
+ )
     urls_vistas = set()
     for el in tarjetas:
         texto = el["text"]
@@ -255,6 +261,7 @@ def extraer_tarjetas(page, fuente, base_url):
             urls_vistas.add(href)
             solo_tj = es_precio_tarjeta(texto)
             items.append({
+                "imagen": el["img"],
                 "fuente": fuente,
                 "titulo": texto[:140],
                 "precio": precios[0],
@@ -352,7 +359,7 @@ def main():
             )
 
             if baja_real and item["descuento"] >= 20:
-    ofertas_guardadas.insert(0, item_registro)
+                ofertas_guardadas.insert(0, item_registro)
 
             if baja_real and cumple_regla_oferta(item["precio"], item["descuento"]):
                 etiqueta_tj = " 💳(Posible precio tarjeta)" if item["solo_tarjeta"] else ""
