@@ -137,7 +137,7 @@ def main():
                 print(f"Error Knasta ({kw}):", e)
 
             # 2. Compy
-            url_compy = f"https://compy.pe/buscar?q={q}"
+            url_compy = f"https://compy.pe/galeria?search={q}&pagesize=24&page=1&sort=search&view=list"
             try:
                 page.goto(url_compy, wait_until="domcontentloaded", timeout=30000)
                 page.wait_for_timeout(4000)
