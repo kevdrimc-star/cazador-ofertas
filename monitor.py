@@ -202,9 +202,6 @@ def buscar_vtex(tienda, dominio, keyword):
                 continue
             descuento = round((1 - precio / precio_lista) * 100) if precio_lista > precio else 0
             items.append({
-                imgs = skus[0].get("images", [])
-         imagen_url = imgs[0].get("imageUrl", "") if imgs else ""
-         items.append({
              "fuente": tienda,
              "titulo": nombre[:140],
              "precio": precio,
@@ -214,7 +211,7 @@ def buscar_vtex(tienda, dominio, keyword):
              "url": link,
              "imagen": imagen_url,
              "fecha": datetime.now().strftime("%Y-%m-%d %H:%M"),
-            })
+         })
         print(f"{tienda} ({keyword}): {len(items)} productos vía API")
     except Exception as e:
         print(f"Error {tienda} ({keyword}):", e)
