@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cazador de Ofertas - Perú</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 20px; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    h1 { margin-bottom: 6px; }
+    .sub { color: #94a3b8; margin-bottom: 20px; }
+    .filtros { display: flex; flex-wrap: wrap; gap: 10px; background: #1e293b; padding: 14px; border-radius: 12px; margin-bottom: 20px; }
+    input, select { padding: 8px 12px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: #f8fafc; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+    .card { background: #1e293b; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid #334155; }
+    .badge { display: inline-block; font-size: 12px; padding: 3px 8px; border-radius: 99px; background: #22c55e22; color: #4ade80; margin-right: 6px; }
+    .fuente { background: #3b82f622; color: #60a5fa; }
+    .titulo { font-size: 14px; margin: 10px 0; line-height: 1.4; }
+    .precio { font-size: 20px; font-weight: bold; color: #38bdf8; }
+    .hist { font-size: 12px; color: #94a3b8; margin: 4px 0 10px; }
+    a.btn { text-align: center; background: #2563eb; color: #fff; text-decoration: none; padding: 8px; border-radius: 8px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🔥 Cazador de Ofertas (Knasta &amp; Compy)</h1>
+    <p class="sub" id="estado">Cargando ofertas...</p>
+    <div class="filtros">
+      <input type="text" id="buscar" placeholder="Buscar producto..." />
+      <select id="categoria"><option value="">Todas las categorías</option></select>
+      <select id="fuente"><option value="">Todas las tiendas</option><option value="Knasta">Knasta</option><option value="Compy">Compy</option></select>
+      <input type="number" id="descMin" placeholder="% Desc. mín." min="0" max="99" style="width:120px" />
+      <input type="number" id="precioMax" placeholder="Precio máx. (S/)" min="0" style="width:140px" />
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+  <script>
+    let todas = [];
+    async function cargar() {
+      try {
+        const res = await fetch('ofertas.json?t=' + Date.now());
+        todas = await res.json();
+        const cats = [...new Set(todas.map(o => o.categoria).filter(Boolean))];
+        const sel = document.getElementById('categoria');
+        cats.forEach(c => { const opt = document.createElement('option'); opt.value = c; opt.textContent = c; sel.appendChild(opt); });
+        render();
+      } catch (e) {
+        document.getElementById('estado').textContent = 'Aún no hay ofertas.json. Ejecuta el workflow primero.';
+      }
+    }
+    function render() {
+      const q = document.getElementById('buscar').value.toLowerCase();
+      const cat = document.getElementById('categoria').value;
+      const fue = document.getElementById('fuente').value;
+      const dMin = Number(document.getElementById('descMin').value || 0);
+      const pMax = Number(document.getElementById('precioMax').value || 999999);
+      const filtradas = todas.filter(o =>
+        (!q || (o.titulo || '').toLowerCase().includes(q)) &&
+        (!cat || o.categoria === cat) &&
+        (!fue || o.fuente === fue) &&
+        (Number(o.descuento || 0) >= dMin) &&
+        (Number(o.precio || 0) <= pMax)
+      );
+      document.getElementById('estado').textContent = `Mostrando ${filtradas.length} de ${todas.length} ofertas`;
+      document.getElementById('grid').innerHTML = filtradas.map(o => `
+        <div class="card">
+          <div>
+            <span class="badge fuente">${o.fuente}</span>
+            <span class="badge">-${o.descuento || 0}%</span>
+            <div class="titulo">${o.titulo}</div>
+          </div>
+          <div>
+            <div class="precio">S/ ${Number(o.precio).toFixed(2)}</div>
+            <div class="hist">Categoría: ${o.categoria || '-'} · Máx hist: S/ ${Number(o.precio_max_hist || o.precio).toFixed(2)}</div>
+            <a class="btn" href="${o.url}" target="_blank" rel="noopener">Ver producto</a>
+          </div>
+        </div>
+      `).join('');
+    }
+    ['buscar','categoria','fuente','descMin','precioMax'].forEach(id => document.getElementById(id).addEventListener('input', render));
+    cargar();
+  </script>
+</body>
+</html>
