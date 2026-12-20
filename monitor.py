@@ -44,21 +44,33 @@ def guardar_json(ruta, datos):
         json.dump(datos, f, ensure_ascii=False, indent=2)
 
 
-def enviar_telegram(mensaje):
+def enviar_telegram(mensaje, imagen_url=None):
     if not TELEGRAM_TOKEN or not TELEGRAM_CHAT_ID:
         print("[ALERTA LOCAL]", mensaje)
         return
     try:
-        requests.post(
-            f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage",
-            json={
-                "chat_id": TELEGRAM_CHAT_ID,
-                "text": mensaje,
-                "parse_mode": "HTML",
-                "disable_web_page_preview": False,
-            },
-            timeout=15,
-        )
+        if imagen_url and imagen_url.startswith("http"):
+            requests.post(
+                f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendPhoto",
+                json={
+                    "chat_id": TELEGRAM_CHAT_ID,
+                    "photo": imagen_url,
+                    "caption": mensaje,
+                    "parse_mode": "HTML",
+                },
+                timeout=15,
+            )
+        else:
+            requests.post(
+                f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage",
+                json={
+                    "chat_id": TELEGRAM_CHAT_ID,
+                    "text": mensaje,
+                    "parse_mode": "HTML",
+                    "disable_web_page_preview": False,
+                },
+                timeout=15,
+            )
     except Exception as e:
         print("Error enviando a Telegram:", e)
 
