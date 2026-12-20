@@ -72,7 +72,7 @@
   </div>
 
   <script>
-    let todas = [], historial = {}, soloFavs = false, chartObj = null;
+    let todas = [], historial = {}, soloFavs = false, soloGangas = false, chartObj = null;
     const getFavs = () => JSON.parse(localStorage.getItem('favoritos_ofertas') || '[]');
     let toggleFav = (url) => {
       let f = getFavs();
