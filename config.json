@@ -4,17 +4,21 @@
     {
       "nombre": "Bloqueador solar",
       "keywords": ["bloqueador solar", "protector solar"],
-      "precio_maximo": 80
+      "precio_maximo": 150
     },
     {
       "nombre": "Desodorante",
       "keywords": ["desodorante", "antitranspirante"],
-      "precio_maximo": 25.0
+      "precio_maximo": 100
     },
     {
       "nombre": "Tecnología",
-      "keywords": ["audifonos", "teclado", "mouse", "ssd", "monitor"],
+      "keywords": ["audifonos", "ssd", "monitor"],
       "precio_maximo": 350.0
+      {
+      "nombre": "Zapatillas",
+      "keywords": ["zapatillas", "zapatillas urbanas"],
+      "precio_maximo": 100
     }
   ]
 }
