@@ -134,9 +134,9 @@
         (!fue || o.fuente === fue) &&
         (Number(o.descuento || 0) >= dMin) &&
         (Number(o.precio || 0) <= pMax) &&
-        (!soloFavs || favs.includes(o.url))
-      );
-
+        (!soloFavs || favs.includes(o.url)) &&
+     (!soloGangas || Number(o.descuento || 0) >= 70)
+   );
       if (ord === 'desc') filtradas.sort((a, b) => (b.descuento || 0) - (a.descuento || 0));
       if (ord === 'precio_asc') filtradas.sort((a, b) => (a.precio || 0) - (b.precio || 0));
 
@@ -182,8 +182,11 @@
     document.getElementById('btnFavs').addEventListener('click', (e) => {
       soloFavs = !soloFavs;
       e.target.classList.toggle('active', soloFavs);
-      render();
-    });
+    document.getElementById('btnGangas').addEventListener('click', (e) => {
+   soloGangas = !soloGangas;
+   e.target.classList.toggle('active', soloGangas);
+   render();
+ });
     ['buscar','categoria','fuente','descMin','precioMax','orden'].forEach(id => document.getElementById(id).addEventListener('input', render));
     cargar();
   </script>
