@@ -1,17 +1,35 @@
 import json
 import os
 import re
+import smtplib
 import urllib.parse
 from datetime import datetime
+from email.mime.text import MIMEText
 import requests
 from playwright.sync_api import sync_playwright
 
 TELEGRAM_TOKEN = os.getenv("TELEGRAM_TOKEN")
 TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+GMAIL_USER = os.getenv("GMAIL_USER")
+GMAIL_APP_PASSWORD = os.getenv("GMAIL_APP_PASSWORD")
 
 ARCHIVO_CONFIG = "config.json"
 ARCHIVO_VISTOS = "vistos.json"
 ARCHIVO_OFERTAS = "ofertas.json"
+ARCHIVO_HISTORIAL = "historial.json"
+ARCHIVO_OFFSET = "telegram_offset.txt"
+
+HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+    ),
+    "Accept-Language": "es-PE,es;q=0.9",
+}
+
+PALABRAS_COMBO = ["combo", "pack", "set ", "2x1", "3x2", "dúo", "duo", "kit ", "x2", "x3"]
+PALABRAS_TARJETA = ["tarjeta", "oh!", "cmr", "ripley", "cencosud", "interbank", "bbva", "bcp"]
 
 
 def cargar_json(ruta, defecto):
@@ -30,19 +48,35 @@ def enviar_telegram(mensaje):
     if not TELEGRAM_TOKEN or not TELEGRAM_CHAT_ID:
         print("[ALERTA LOCAL]", mensaje)
         return
-    url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
-    payload = {
-        "chat_id": TELEGRAM_CHAT_ID,
-        "text": mensaje,
-        "parse_mode": "HTML",
-        "disable_web_page_preview": False,
-    }
     try:
-        r = requests.post(url, json=payload, timeout=15)
-        if r.status_code != 200:
-            print("Error Telegram:", r.text)
+        requests.post(
+            f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage",
+            json={
+                "chat_id": TELEGRAM_CHAT_ID,
+                "text": mensaje,
+                "parse_mode": "HTML",
+                "disable_web_page_preview": False,
+            },
+            timeout=15,
+        )
     except Exception as e:
         print("Error enviando a Telegram:", e)
+
+
+def enviar_gmail(asunto, cuerpo_html):
+    if not GMAIL_USER or not GMAIL_APP_PASSWORD:
+        return
+    try:
+        msg = MIMEText(cuerpo_html, "html", "utf-8")
+        msg["Subject"] = asunto
+        msg["From"] = GMAIL_USER
+        msg["To"] = GMAIL_USER
+        with smtplib.SMTP_SSL("smtp.gmail.com", 465) as s:
+            s.login(GMAIL_USER, GMAIL_APP_PASSWORD)
+            s.sendmail(GMAIL_USER, [GMAIL_USER], msg.as_string())
+        print("Resumen enviado por Gmail.")
+    except Exception as e:
+        print("Error enviando Gmail:", e)
 
 
 def limpiar_precio(texto):
@@ -55,16 +89,132 @@ def limpiar_precio(texto):
         return None
 
 
+def es_combo(titulo):
+    t = titulo.lower()
+    return any(p in t for p in PALABRAS_COMBO)
+
+
+def es_precio_tarjeta(texto):
+    t = texto.lower()
+    return any(p in t for p in PALABRAS_TARJETA)
+
+
 def cumple_regla_oferta(precio, descuento):
-    """Regla del usuario:
-    - Precio <= S/ 80  -> descuento >= 30%
-    - Precio > S/ 80   -> descuento >= 50%
+    """Reglas:
+    - Super ganga (>= 60%): siempre avisa sin importar el precio.
+    - Precio <= S/ 80 y >= 30%: avisa.
+    - Precio > S/ 80 y >= 50%: avisa.
     """
+    if descuento >= 60:
+        return True
     if precio <= 80.0 and descuento >= 30:
         return True
     if precio > 80.0 and descuento >= 50:
         return True
     return False
+
+
+def procesar_comandos_gemini():
+    """Lee mensajes nuevos en Telegram para actualizar config.json o responder consultas."""
+    if not TELEGRAM_TOKEN or not TELEGRAM_CHAT_ID or not GEMINI_API_KEY:
+        return
+
+    offset = 0
+    if os.path.exists(ARCHIVO_OFFSET):
+        try:
+            offset = int(open(ARCHIVO_OFFSET).read().strip() or "0")
+        except ValueError:
+            offset = 0
+
+    try:
+        r = requests.get(
+            f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/getUpdates",
+            params={"offset": offset, "timeout": 5},
+            timeout=15,
+        )
+        updates = r.json().get("result", [])
+    except Exception as e:
+        print("Error leyendo updates de Telegram:", e)
+        return
+
+    mensajes = []
+    nuevo_offset = offset
+    for u in updates:
+        nuevo_offset = max(nuevo_offset, u["update_id"] + 1)
+        msg = u.get("message", {})
+        if str(msg.get("chat", {}).get("id")) == str(TELEGRAM_CHAT_ID) and msg.get("text"):
+            txt = msg["text"].strip()
+            if txt.lower() not in ["/start", "hola"]:
+                mensajes.append(txt)
+
+    with open(ARCHIVO_OFFSET, "w") as f:
+        f.write(str(nuevo_offset))
+
+    if not mensajes:
+        return
+
+    config_actual = cargar_json(ARCHIVO_CONFIG, {"descuento_minimo_porcentaje": 30, "productos_clave": []})
+    ofertas_guardadas = cargar_json(ARCHIVO_OFERTAS, [])[:15]
+    solicitud = " | ".join(mensajes)
+
+    try:
+        from google import genai
+        client = genai.Client(api_key=GEMINI_API_KEY)
+        prompt = f"""Eres el asistente de un bot cazador de ofertas en Perú.
+Configuración actual: {json.dumps(config_actual, ensure_ascii=False)}
+Últimas 15 ofertas guardadas: {json.dumps(ofertas_guardadas, ensure_ascii=False)}
+
+Mensaje del usuario en Telegram: "{solicitud}"
+
+Si el usuario pide CAMBIAR productos, categorías, keywords o precios máximos, devuelve:
+{{"accion": "config", "config": <nuevo_config_json>, "respuesta": "<confirmación breve>"}}
+Si el usuario hace una PREGUNTA (ej. qué bloqueador está más barato), devuelve:
+{{"accion": "chat", "respuesta": "<respuesta breve y útil>"}}
+
+Devuelve ÚNICAMENTE JSON válido sin markdown."""
+        resp = client.models.generate_content(model="gemini-2.5-flash", contents=prompt)
+        data = json.loads(resp.text.strip().removeprefix("```json").removeprefix("```").removesuffix("```").strip())
+        if data.get("accion") == "config" and data.get("config"):
+            guardar_json(ARCHIVO_CONFIG, data["config"])
+        enviar_telegram(f"🤖 {data.get('respuesta', 'Listo.')}")
+    except Exception as e:
+        print("Error Gemini comandos:", e)
+
+
+def buscar_vtex(tienda, dominio, keyword):
+    """Consulta la API pública interna de tiendas VTEX (Plaza Vea, Promart) sin Playwright."""
+    items = []
+    url = f"https://{dominio}/api/catalog_system/pub/products/search/{urllib.parse.quote(keyword)}?_from=0&_to=11"
+    try:
+        r = requests.get(url, headers=HEADERS, timeout=15)
+        if r.status_code not in (200, 206):
+            return items
+        for prod in r.json():
+            nombre = prod.get("productName", "")
+            link = prod.get("link", "")
+            skus = prod.get("items", [])
+            if not skus:
+                continue
+            oferta = skus[0].get("sellers", [{}])[0].get("commertialOffer", {})
+            precio = float(oferta.get("Price") or 0)
+            precio_lista = float(oferta.get("ListPrice") or precio)
+            if precio <= 0:
+                continue
+            descuento = round((1 - precio / precio_lista) * 100) if precio_lista > precio else 0
+            items.append({
+                "fuente": tienda,
+                "titulo": nombre[:140],
+                "precio": precio,
+                "precio_tarjeta": None,
+                "solo_tarjeta": False,
+                "descuento": max(0, descuento),
+                "url": link,
+                "fecha": datetime.now().strftime("%Y-%m-%d %H:%M"),
+            })
+        print(f"{tienda} ({keyword}): {len(items)} productos vía API")
+    except Exception as e:
+        print(f"Error {tienda} ({keyword}):", e)
+    return items
 
 
 def extraer_tarjetas(page, fuente, base_url):
@@ -81,7 +231,6 @@ def extraer_tarjetas(page, fuente, base_url):
             };
         }).filter(x => x.hasSoles && x.href && x.text.length >= 20 && x.text.length <= 350)"""
     )
-
     urls_vistas = set()
     for el in tarjetas:
         texto = el["text"]
@@ -91,7 +240,6 @@ def extraer_tarjetas(page, fuente, base_url):
         if href in urls_vistas:
             continue
 
-        # Quitamos frases de ahorro antes de leer precios
         texto_limpio = re.sub(
             r"(baj[oó]|ahorro).*?(habitual|anterior|real)?",
             "",
@@ -105,10 +253,13 @@ def extraer_tarjetas(page, fuente, base_url):
 
         if precios:
             urls_vistas.add(href)
+            solo_tj = es_precio_tarjeta(texto)
             items.append({
                 "fuente": fuente,
                 "titulo": texto[:140],
                 "precio": precios[0],
+                "precio_tarjeta": precios[0] if solo_tj else None,
+                "solo_tarjeta": solo_tj,
                 "descuento": descuento,
                 "url": href,
                 "fecha": datetime.now().strftime("%Y-%m-%d %H:%M"),
@@ -117,87 +268,121 @@ def extraer_tarjetas(page, fuente, base_url):
 
 
 def main():
+    procesar_comandos_gemini()
+
     config = cargar_json(ARCHIVO_CONFIG, {})
-    vistos = set(cargar_json(ARCHIVO_VISTOS, []))
+    vistos = cargar_json(ARCHIVO_VISTOS, {})
+    if isinstance(vistos, list):  # compatibilidad con versión anterior
+        vistos = {}
+    historial = cargar_json(ARCHIVO_HISTORIAL, {})
     grupos = config.get("productos_clave", [])
 
-    keywords = list({g["keywords"][0] for g in grupos if g.get("keywords")})
+    # Reunimos todas las keywords únicas (hasta 6 para no demorar)
+    todas_kw = []
+    for g in grupos:
+        for kw in g.get("keywords", [])[:2]:
+            if kw not in todas_kw:
+                todas_kw.append(kw)
+    todas_kw = todas_kw[:6]
+
     ofertas = []
 
+    # 1. Tiendas directas rápidas (sin navegador)
+    for kw in todas_kw:
+        ofertas.extend(buscar_vtex("Plaza Vea", "[www.plazavea.com](https://www.plazavea.com).pe", kw))
+        ofertas.extend(buscar_vtex("Promart", "www.promart.pe", kw))
+
+    # 2. Knasta y Compy con Playwright
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
         context = browser.new_context(
-            user_agent=(
-                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                "AppleWebKit/537.36 (KHTML, like Gecko) "
-                "Chrome/124.0.0.0 Safari/537.36"
-            ),
+            user_agent=HEADERS["User-Agent"],
             locale="es-PE",
         )
         page = context.new_page()
 
-        for kw in keywords:
+        for kw in todas_kw:
             q = urllib.parse.quote(kw)
-
-            # 1. Knasta
-            url_knasta = f"https://knasta.pe/results?q={q}"
-            try:
-                page.goto(url_knasta, wait_until="domcontentloaded", timeout=30000)
-                page.wait_for_timeout(4000)
-                encontrados = extraer_tarjetas(page, "Knasta", "https://knasta.pe")
-                print(f"Knasta ({kw}): {len(encontrados)} tarjetas")
-                ofertas.extend(encontrados)
-            except Exception as e:
-                print(f"Error Knasta ({kw}):", e)
-
-            # 2. Compy
-            url_compy = f"https://compy.pe/galeria?search={q}&pagesize=24&page=1&sort=search&view=list"
-            try:
-                page.goto(url_compy, wait_until="domcontentloaded", timeout=30000)
-                page.wait_for_timeout(4000)
-                encontrados = extraer_tarjetas(page, "Compy", "https://compy.pe")
-                print(f"Compy ({kw}): {len(encontrados)} tarjetas")
-                ofertas.extend(encontrados)
-            except Exception as e:
-                print(f"Error Compy ({kw}):", e)
-
+            for fuente, url, base in [
+                ("Knasta", f"[https://knasta.pe/results?q=](https://knasta.pe/results?q=){q}", "[https://knasta.pe](https://knasta.pe)"),
+                ("Compy", f"[https://compy.pe/galeria?search=](https://compy.pe/galeria?search=){q}&pagesize=24&page=1&sort=search&view=list", "[https://compy.pe](https://compy.pe)"),
+            ]:
+                try:
+                    page.goto(url, wait_until="domcontentloaded", timeout=30000)
+                    page.wait_for_timeout(3500)
+                    encontrados = extraer_tarjetas(page, fuente, base)
+                    print(f"{fuente} ({kw}): {len(encontrados)} tarjetas")
+                    ofertas.extend(encontrados)
+                except Exception as e:
+                    print(f"Error {fuente} ({kw}):", e)
         browser.close()
 
     print(f"Total de ofertas leídas: {len(ofertas)}")
-    nuevos_vistos = set(vistos)
     ofertas_guardadas = cargar_json(ARCHIVO_OFERTAS, [])
-    enviadas = 0
+    alertas_nuevas = []
+    hoy = datetime.now().strftime("%Y-%m-%d")
 
     for item in ofertas:
+        # Guardar historial de precios
+        puntos = historial.get(item["url"], [])
+        if not puntos or puntos[-1]["precio"] != item["precio"] or puntos[-1]["fecha"] != hoy:
+            puntos.append({"fecha": hoy, "precio": item["precio"]})
+            historial[item["url"]] = puntos[-30:]
+
+        precio_max_hist = max(p["precio"] for p in historial[item["url"]])
+        desc_hist = round((1 - item["precio"] / precio_max_hist) * 100) if precio_max_hist > item["precio"] else 0
+        item["descuento"] = max(item["descuento"], desc_hist)
+        item["precio_min_hist"] = min(p["precio"] for p in historial[item["url"]])
+        item["precio_max_hist"] = precio_max_hist
+        item["es_combo"] = es_combo(item["titulo"])
+
         titulo_lower = item["titulo"].lower()
         for g in grupos:
-            coincide_kw = any(kw.lower() in titulo_lower for kw in g["keywords"])
-            if not coincide_kw:
+            if not any(kw.lower() in titulo_lower for kw in g["keywords"]):
                 continue
 
-            # Guardamos en ofertas.json para tu futura página web con filtros
-            item_registro = {**item, "categoria": g["nombre"]}
-            clave_unica = f"{item['fuente']}|{item['url']}|{item['precio']}"
-            if clave_unica not in vistos:
+            categoria = "Combos 2x1 / Packs" if item["es_combo"] else g["nombre"]
+            item_registro = {**item, "categoria": categoria}
+
+            # Evitar duplicados: solo volver a alertar si bajó >= S/ 5 o >= 5% respecto a la última alerta
+            ultimo_precio_alertado = vistos.get(item["url"])
+            baja_real = (
+                ultimo_precio_alertado is None
+                or item["precio"] <= ultimo_precio_alertado - 5.0
+                or item["precio"] <= ultimo_precio_alertado * 0.95
+            )
+
+            if baja_real:
                 ofertas_guardadas.insert(0, item_registro)
 
-            # Enviamos a Telegram SOLO si cumple tu regla de % y precio
-            if clave_unica not in vistos and cumple_regla_oferta(item["precio"], item["descuento"]):
+            if baja_real and cumple_regla_oferta(item["precio"], item["descuento"]):
+                etiqueta_tj = " 💳(Posible precio tarjeta)" if item["solo_tarjeta"] else ""
+                etiqueta_ganga = " 🚨 SUPER GANGA" if item["descuento"] >= 60 else ""
                 msg = (
-                    f"<b>🔥 OFERTA EN {item['fuente'].upper()} ({g['nombre']})</b>\n"
+                    f"<b>🔥{etiqueta_ganga} {item['fuente'].upper()} ({categoria})</b>\n"
                     f"{item['titulo']}\n"
-                    f"<b>Precio:</b> S/ {item['precio']:.2f}\n"
-                    f"<b>Descuento detectado:</b> {item['descuento']}%\n"
+                    f"<b>Precio:</b> S/ {item['precio']:.2f}{etiqueta_tj}\n"
+                    f"<b>Descuento:</b> {item['descuento']}% (Máx hist: S/ {precio_max_hist:.2f})\n"
                     f"<a href='{item['url']}'>Ver producto</a>"
                 )
                 enviar_telegram(msg)
-                nuevos_vistos.add(clave_unica)
-                enviadas += 1
+                vistos[item["url"]] = item["precio"]
+                alertas_nuevas.append(item_registro)
             break
 
-    print(f"Alertas enviadas a Telegram: {enviadas}")
-    guardar_json(ARCHIVO_VISTOS, list(nuevos_vistos)[-500:])
-    guardar_json(ARCHIVO_OFERTAS, ofertas_guardadas[:300])
+    # Top 5 del momento (por Gmail si está configurado y por Telegram)
+    if alertas_nuevas:
+        top5 = sorted(alertas_nuevas, key=lambda x: x["descuento"], reverse=True)[:5]
+        html_top = "<h3>🔥 Top 5 Mejores Ofertas Detectadas</h3><ul>"
+        for t in top5:
+            html_top += f"<li><b>-{t['descuento']}%</b> | {t['fuente']} | S/ {t['precio']:.2f} - <a href='{t['url']}'>{t['titulo'][:70]}</a></li>"
+        html_top += "</ul>"
+        enviar_gmail(f"🔥 Top {len(top5)} Ofertas Reales - Cazador Perú", html_top)
+
+    print(f"Alertas nuevas enviadas: {len(alertas_nuevas)}")
+    guardar_json(ARCHIVO_VISTOS, vistos)
+    guardar_json(ARCHIVO_OFERTAS, ofertas_guardadas[:400])
+    guardar_json(ARCHIVO_HISTORIAL, historial)
 
 
 if __name__ == "__main__":
