@@ -350,19 +350,23 @@ def main():
         item["es_combo"] = es_combo(item["titulo"])
 
         titulo_lower = item["titulo"].lower()
+        for g in grupos:
+            ...
+            break
+
         # Super Gangas >= 70% en cualquier categoría (sin importar la keyword)
-     if item["descuento"] >= 70 and not any(kw.lower() in titulo_lower for g in grupos for kw in g["keywords"]):
-         item_ganga = {**item, "categoria": "🔥 Super Ganga (70%+)"}
-         ultimo = vistos.get(item["url"])
-         if ultimo is None or item["precio"] <= ultimo - 5.0:
-             ofertas_guardadas.insert(0, item_ganga)
-             enviar_telegram(
-                 f"<b>🚨 SUPER GANGA -{item['descuento']}% en {item['fuente'].upper()}</b>\n"
-                 f"{item['titulo']}\n<b>Precio:</b> S/ {item['precio']:.2f}\n"
-                 f"<a href='{item['url']}'>Ver producto</a>",
-                 item.get("imagen"),
-             )
-             vistos[item["url"]] = item["precio"]
+        if item["descuento"] >= 70 and not any(kw.lower() in titulo_lower for g in grupos for kw in g["keywords"]):
+            item_ganga = {**item, "categoria": "🔥 Super Ganga (70%+)"}
+            ultimo = vistos.get(item["url"])
+            if ultimo is None or item["precio"] <= ultimo - 5.0:
+                ofertas_guardadas.insert(0, item_ganga)
+                enviar_telegram(
+                    f"<b>🚨 SUPER GANGA -{item['descuento']}% en {item['fuente'].upper()}</b>\n"
+                    f"{item['titulo']}\n<b>Precio:</b> S/ {item['precio']:.2f}\n"
+                    f"<a href='{item['url']}'>Ver producto</a>",
+                    item.get("imagen"),
+                )
+                vistos[item["url"]] = item["precio"]
         for g in grupos:
             if not any(kw.lower() in titulo_lower for kw in g["keywords"]):
                 continue
