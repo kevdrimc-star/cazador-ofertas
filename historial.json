@@ -17593,6 +17593,10 @@
     {
       "fecha": "2026-12-20",
       "precio": 44.9
+    },
+    {
+      "fecha": "2026-12-21",
+      "precio": 44.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151141076/zapatilla-urbana-hombre-redwood/151140784?exp=tottus": [
@@ -18204,6 +18208,10 @@
   "https://tottus.falabella.com.pe/tottus-pe/product/151141335/zapatillas-sport-nina-redwood/151141490?exp=tottus": [
     {
       "fecha": "2026-12-20",
+      "precio": 24.9
+    },
+    {
+      "fecha": "2026-12-21",
       "precio": 24.9
     }
   ],
@@ -21675,6 +21683,54 @@
     {
       "fecha": "2026-12-21",
       "precio": 96.1
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/151115653/zapatilla-deportiva-urban-hombre-redwood/151115656?exp=tottus": [
+    {
+      "fecha": "2026-12-21",
+      "precio": 34.9
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/150854071/zapatilla-sport-hombre-redwood/150854251?exp=tottus": [
+    {
+      "fecha": "2026-12-21",
+      "precio": 54.9
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/150854262/zapatilla-contempo-perforada-hombre-redwood/150854087?exp=tottus": [
+    {
+      "fecha": "2026-12-21",
+      "precio": 54.9
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/151116740/zapatilla-relax-nino-redwood/151116769?exp=tottus": [
+    {
+      "fecha": "2026-12-21",
+      "precio": 19.9
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/151115536/zapatilla-relax-nina-redwood/151115675?exp=tottus": [
+    {
+      "fecha": "2026-12-21",
+      "precio": 19.9
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/151140714/zapatilla-sport-hombre-redwood/151140874?exp=tottus": [
+    {
+      "fecha": "2026-12-21",
+      "precio": 54.9
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/151141230/zapatilla-casual-hombre-redwood/151140891?exp=tottus": [
+    {
+      "fecha": "2026-12-21",
+      "precio": 49.9
+    }
+  ],
+  "https://inkafarma.pe/producto/protector-solar-umbrella-intelligent-dna-spf-100/016335": [
+    {
+      "fecha": "2026-12-21",
+      "precio": 97.9
     }
   ]
 }
