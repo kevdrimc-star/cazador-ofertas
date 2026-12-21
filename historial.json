@@ -16189,6 +16189,10 @@
     {
       "fecha": "2026-12-20",
       "precio": 44.9
+    },
+    {
+      "fecha": "2026-12-21",
+      "precio": 44.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151141508/zapatilla-urbana-hombre-redwood/151141279?exp=tottus": [
@@ -17682,6 +17686,10 @@
   "https://tottus.falabella.com.pe/tottus-pe/product/151141281/zapatilla-chunky-hombre-redwood/151141276?exp=tottus": [
     {
       "fecha": "2026-12-20",
+      "precio": 54.9
+    },
+    {
+      "fecha": "2026-12-21",
       "precio": 54.9
     }
   ],
@@ -21525,6 +21533,60 @@
     {
       "fecha": "2026-12-21",
       "precio": 99.6
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/151116740/zapatilla-relax-nino-redwood/151116803?exp=tottus": [
+    {
+      "fecha": "2026-12-21",
+      "precio": 19.9
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/151141335/zapatillas-sport-nina-redwood/151141050?exp=tottus": [
+    {
+      "fecha": "2026-12-21",
+      "precio": 24.9
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/151141108/zapatilla-casual-bebe-nino-redwood/151141189?exp=tottus": [
+    {
+      "fecha": "2026-12-21",
+      "precio": 34.9
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/151141230/zapatilla-casual-hombre-redwood/151140873?exp=tottus": [
+    {
+      "fecha": "2026-12-21",
+      "precio": 49.9
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/151140968/zapatilla-chunky-hombre-redwood/151141278?exp=tottus": [
+    {
+      "fecha": "2026-12-21",
+      "precio": 54.9
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/151140908/zapatilla-sport-hombre-redwood/151140694?exp=tottus": [
+    {
+      "fecha": "2026-12-21",
+      "precio": 54.9
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/151140714/zapatilla-sport-hombre-redwood/151141228?exp=tottus": [
+    {
+      "fecha": "2026-12-21",
+      "precio": 54.9
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/151140399/zapatilla-urbana-nina-redwood/151140349?exp=tottus": [
+    {
+      "fecha": "2026-12-21",
+      "precio": 24.9
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/151140428/zapatilla-urbana-teen-nina-redwood/151140357?exp=tottus": [
+    {
+      "fecha": "2026-12-21",
+      "precio": 24.9
     }
   ]
 }
