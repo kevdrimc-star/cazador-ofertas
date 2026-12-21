@@ -4015,6 +4015,10 @@
     {
       "fecha": "2026-12-21",
       "precio": 38.36
+    },
+    {
+      "fecha": "2026-12-21",
+      "precio": 41.1
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/135833012/crema-corporal-portugal-quinua-avena-envase-450-g/135833013?exp=tottus": [
@@ -17251,6 +17255,10 @@
     {
       "fecha": "2026-12-20",
       "precio": 34.9
+    },
+    {
+      "fecha": "2026-12-21",
+      "precio": 34.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151124131/zapatilla-plataforma-mujer-redwood/151124160?exp=tottus": [
@@ -17623,11 +17631,19 @@
     {
       "fecha": "2026-12-20",
       "precio": 54.9
+    },
+    {
+      "fecha": "2026-12-21",
+      "precio": 54.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151140908/zapatilla-sport-hombre-redwood/151141373?exp=tottus": [
     {
       "fecha": "2026-12-20",
+      "precio": 54.9
+    },
+    {
+      "fecha": "2026-12-21",
       "precio": 54.9
     }
   ],
@@ -21083,6 +21099,72 @@
     {
       "fecha": "2026-12-21",
       "precio": 18.4
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/152979922/zapatillas-relax-slip-in-hombre/152979832?exp=tottus": [
+    {
+      "fecha": "2026-12-21",
+      "precio": 24.9
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/151115469/zapatilla-deportiva-hombre-redwood/151115698?exp=tottus": [
+    {
+      "fecha": "2026-12-21",
+      "precio": 34.9
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/151141335/zapatillas-sport-nina-redwood/151141361?exp=tottus": [
+    {
+      "fecha": "2026-12-21",
+      "precio": 24.9
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/151115536/zapatilla-relax-nina-redwood/151115655?exp=tottus": [
+    {
+      "fecha": "2026-12-21",
+      "precio": 19.9
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/151141108/zapatilla-casual-bebe-nino-redwood/151141351?exp=tottus": [
+    {
+      "fecha": "2026-12-21",
+      "precio": 34.9
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/151141508/zapatilla-urbana-hombre-redwood/151140830?exp=tottus": [
+    {
+      "fecha": "2026-12-21",
+      "precio": 44.9
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/150853933/zapatilla-urbana-hombre-redwood/150854098?exp=tottus": [
+    {
+      "fecha": "2026-12-21",
+      "precio": 44.9
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/151140714/zapatilla-sport-hombre-redwood/151141415?exp=tottus": [
+    {
+      "fecha": "2026-12-21",
+      "precio": 54.9
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/151141230/zapatilla-casual-hombre-redwood/151140661?exp=tottus": [
+    {
+      "fecha": "2026-12-21",
+      "precio": 49.9
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/151140399/zapatilla-urbana-nina-redwood/151140400?exp=tottus": [
+    {
+      "fecha": "2026-12-21",
+      "precio": 24.9
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/151140428/zapatilla-urbana-teen-nina-redwood/151140362?exp=tottus": [
+    {
+      "fecha": "2026-12-21",
+      "precio": 24.9
     }
   ]
 }
