@@ -19961,6 +19961,10 @@
     {
       "fecha": "2026-12-21",
       "precio": 103.2
+    },
+    {
+      "fecha": "2026-12-21",
+      "precio": 6.4
     }
   ],
   "https://knasta.pe/visit?retail=platanitos&id=2025032419203120838&url=https%3A%2F%2Fplatanitos.com%2Fpe%2Fproducto%2Fskechers-zapatillas-urbanas-bebito-bounder-negro-fdva2ymdvqva&pos=28": [
@@ -20321,6 +20325,10 @@
     {
       "fecha": "2026-12-21",
       "precio": 94.4
+    },
+    {
+      "fecha": "2026-12-21",
+      "precio": 94.2
     }
   ],
   "https://inkafarma.pe/producto/protector-solar-facial-eucerin-control-pigmento-fl/027434": [
@@ -20395,6 +20403,10 @@
     {
       "fecha": "2026-12-21",
       "precio": 83.9
+    },
+    {
+      "fecha": "2026-12-21",
+      "precio": 83.3
     }
   ],
   "https://inkafarma.pe/producto/bloqueador-solar-sport-fps-100-non-sun/093433": [
@@ -20573,12 +20585,20 @@
     {
       "fecha": "2026-12-21",
       "precio": 72.5
+    },
+    {
+      "fecha": "2026-12-21",
+      "precio": 71.1
     }
   ],
   "https://inkafarma.pe/producto/antitranspirante-perspirex-strong-roll-on/033813": [
     {
       "fecha": "2026-12-21",
       "precio": 72.5
+    },
+    {
+      "fecha": "2026-12-21",
+      "precio": 71.1
     }
   ],
   "https://inkafarma.pe/producto/desodorante-crema-dove-clinical-tono-uniforme/082180": [
@@ -20623,6 +20643,10 @@
     {
       "fecha": "2026-12-21",
       "precio": 26.9
+    },
+    {
+      "fecha": "2026-12-21",
+      "precio": 23.9
     }
   ],
   "https://inkafarma.pe/producto/antitranspirante-perspirex-locion-para-pies/033814": [
@@ -20635,6 +20659,10 @@
     {
       "fecha": "2026-12-21",
       "precio": 72.5
+    },
+    {
+      "fecha": "2026-12-21",
+      "precio": 71.1
     }
   ],
   "https://inkafarma.pe/producto/antitranspirante-spary-nivea-men-black-white-inv/023871": [
@@ -20751,6 +20779,10 @@
     {
       "fecha": "2026-12-21",
       "precio": 27.9
+    },
+    {
+      "fecha": "2026-12-21",
+      "precio": 25.9
     }
   ],
   "https://inkafarma.pe/producto/drysol-locion-antitranspirante/132102": [
@@ -21587,6 +21619,48 @@
     {
       "fecha": "2026-12-21",
       "precio": 24.9
+    }
+  ],
+  "https://knasta.pe/detail/shopstar/16869928/cerave-protector-solar-locion-invisible-hidratante-spf50-177ml?q=protector+solar": [
+    {
+      "fecha": "2026-12-21",
+      "precio": 9.99
+    }
+  ],
+  "https://knasta.pe/detail/metro/5559/desodorante-bodyspray-axe-dark-temptation-150ml?q=desodorante": [
+    {
+      "fecha": "2026-12-21",
+      "precio": 2.0
+    }
+  ],
+  "https://knasta.pe/detail/metro/1101464/tripack-antitranspirante-dove-tono-uniforme-150ml?q=antitranspirante": [
+    {
+      "fecha": "2026-12-21",
+      "precio": 42.9
+    }
+  ],
+  "https://knasta.pe/detail/wong/1110024/tripack-antitranspirante-dove-tono-uniforme-150ml?q=antitranspirante": [
+    {
+      "fecha": "2026-12-21",
+      "precio": 12.0
+    }
+  ],
+  "https://knasta.pe/detail/shopstar/16866119/zapatillas-atwood?q=zapatillas": [
+    {
+      "fecha": "2026-12-21",
+      "precio": 74.7
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/151141108/zapatilla-casual-bebe-nino-redwood/151141115?exp=tottus": [
+    {
+      "fecha": "2026-12-21",
+      "precio": 34.9
+    }
+  ],
+  "https://inkafarma.pe/producto/umbrella-perfect-skin-tono-oscuro-tubo-50-g/030000": [
+    {
+      "fecha": "2026-12-21",
+      "precio": 96.1
     }
   ]
 }
