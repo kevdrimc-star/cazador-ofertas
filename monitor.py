@@ -35,6 +35,9 @@ LIMITE_OFERTAS = 1000
 PALABRAS_COMBO_RE = re.compile(r"\b(combo|pack|2x1|3x2|kit|duo)\b")
 
 PALABRAS_TARJETA = [
+    "exclusivo con sip",
+    "tarjeta sip",
+    "sip",
     "exclusivo con tarjeta",
     "tarjeta oh!",
     "tarjeta oh",
@@ -55,7 +58,20 @@ PALABRAS_ONLINE = [
     "internet",
 ]
 
-# Exclusiones generales (basura de otras categorías)
+# Textos de banners / términos y condiciones / cupones que NO son productos
+BANNERS_O_TC_PATTERNS = [
+    re.compile(r"ver\s+t&c"),
+    re.compile(r"terminos\s+y\s+condiciones"),
+    re.compile(r"compra\s+aqui"),
+    re.compile(r"\busando\s+"),
+    re.compile(r"codigo\s+promocional"),
+    re.compile(r"por\s+compras?\s+desde"),
+]
+
+# Rutas de ayuda / soporte / legales que se ignoran en URLs
+URLS_IGNORADAS = ("/help/", "/terminos", "/ayuda", "/tyc-")
+
+# Exclusiones generales (basura de otras categorías + arena de gatos/mascotas)
 EXCLUSIONES_GENERALES = [
     "laptop",
     "laptops",
@@ -71,6 +87,33 @@ EXCLUSIONES_GENERALES = [
     "cable",
     "cargador",
     "audifonos",
+    "cat litter",
+    "arena de gato",
+    "arena de gatos",
+    "arena para gato",
+    "arena para gatos",
+    "arenero",
+    "pipi",
+]
+
+# Marcas/líneas de catálogo femenino excluidas siempre
+EXCLUSIONES_MARCAS_FEMENINAS = [
+    "yanbal",
+    "natura mujer",
+    "avon",
+]
+
+# Exclusiones de productos de mujer/femenino (se permite unisex u hombre si mencionan ambos)
+EXCLUSIONES_MUJER = [
+    "mujer",
+    "mujeres",
+    "dama",
+    "damas",
+    "femenino",
+    "femenina",
+    "women",
+    "woman",
+    "ella",
 ]
 
 # Exclusiones para Zapatillas (solo adulto). NO se excluyen: limpiador, espuma, kit de limpieza.
@@ -157,7 +200,7 @@ EXCLUSIONES_BLOQUEADOR = [
     "aceite bronceador",
 ]
 
-# Exclusiones para Desodorante
+# Exclusiones para Desodorante (incluye mascotas y arena de gatos)
 EXCLUSIONES_DESODORANTE = [
     "ambientador",
     "aromatizante",
@@ -168,10 +211,29 @@ EXCLUSIONES_DESODORANTE = [
     "para zapatillas",
     "inodoro",
     "baño",
-    "mascotas",
     "repuesto",
     "sachet",
     "mini",
+    "gato",
+    "gatos",
+    "cat",
+    "litter",
+    "arena",
+    "perro",
+    "perros",
+    "dog",
+    "mascota",
+    "mascotas",
+    "pet",
+    "pets",
+    "arenero",
+    "pipi",
+]
+
+# Alias de compatibilidad
+PALABRAS_EXCLUIDAS = EXCLUSIONES_GENERALES + EXCLUSIONES_MARCAS_FEMENINAS + EXCLUSIONES_MUJER + [
+    "gato", "gatos", "cat", "litter", "arena", "perro", "perros",
+    "dog", "mascota", "mascotas", "pet", "pets", "arenero", "pipi",
 ]
 
 TOPES_CATEGORIA_DEFECTO = {
@@ -185,6 +247,9 @@ AHORRO_MIN_CATEGORIA_DEFECTO = {
     "Desodorante": 5.0,
     "Bloqueador solar": 0.0,
 }
+
+# Parámetros de tracking que causan URLs duplicadas
+PARAMS_TRACKING = {"sponsoredclickdata", "fbclid", "gclid", "ref", "srsltid"}
 
 
 def normalizar_texto(texto):
@@ -203,6 +268,8 @@ def _compilar_patron_terminos(terminos):
 
 
 EXCLUSIONES_GENERALES_RE = _compilar_patron_terminos(EXCLUSIONES_GENERALES)
+EXCLUSIONES_MARCAS_FEMENINAS_RE = _compilar_patron_terminos(EXCLUSIONES_MARCAS_FEMENINAS)
+EXCLUSIONES_MUJER_RE = _compilar_patron_terminos(EXCLUSIONES_MUJER)
 EXCLUSIONES_ZAPATILLAS_RE = _compilar_patron_terminos(EXCLUSIONES_ZAPATILLAS)
 EXCLUSIONES_BLOQUEADOR_RE = re.compile(
     r"(?:\b(?:"
@@ -274,11 +341,133 @@ def enviar_gmail(asunto, cuerpo_html):
 def limpiar_precio(texto):
     if not texto:
         return None
-    limpio = re.sub(r"[^\d.]", "", texto.replace(",", ""))
+    limpio = re.sub(r"[^\d.]", "", str(texto).replace(",", ""))
     try:
         return float(limpio) if limpio else None
     except ValueError:
         return None
+
+
+def es_url_imagen_valida(url):
+    return isinstance(url, str) and url.strip().startswith(("http://", "https://"))
+
+
+def normalizar_url_canonica(url):
+    """Elimina parámetros de tracking (ej. sponsoredClickData, utm_*) para deduplicar mejor."""
+    if not url:
+        return ""
+    try:
+        parsed = urllib.parse.urlsplit(url.strip())
+        q_pairs = [
+            (k, v)
+            for k, v in urllib.parse.parse_qsl(parsed.query, keep_blank_values=False)
+            if k.lower() not in PARAMS_TRACKING and not k.lower().startswith("utm_")
+        ]
+        new_query = urllib.parse.urlencode(q_pairs)
+        return urllib.parse.urlunsplit((parsed.scheme.lower(), parsed.netloc.lower(), parsed.path.rstrip("/"), new_query, ""))
+    except Exception:
+        return url.strip()
+
+
+def es_url_ignorada(url):
+    u = str(url or "").lower()
+    return any(p in u for p in URLS_IGNORADAS)
+
+
+def es_banner_o_tc(texto, url=""):
+    if es_url_ignorada(url):
+        return True
+    t = normalizar_texto(texto)
+    return any(pat.search(t) for pat in BANNERS_O_TC_PATTERNS)
+
+
+def limpiar_texto_promos(texto):
+    """Elimina frases de cupones, delivery gratis y compras mínimas antes de extraer precios."""
+    t = str(texto or "")
+    # Cupones, delivery, envío, gratis con "DESDE S/ ..."
+    t = re.sub(
+        r"(?:cup[oó]n|delivery|env[ií]o|despacho|gratis)[^.,;]{0,40}?\bdesde\s*S/?\s*[\d,]+\.?\d*",
+        " ",
+        t,
+        flags=re.IGNORECASE,
+    )
+    # "DESDE S/ 189" o "DESDE S/ 199" suelto (típico monto mínimo de delivery/cupón en Inkafarma)
+    t = re.sub(r"\bdesde\s*S/?\s*(?:189|199)(?:\.00)?\b", " ", t, flags=re.IGNORECASE)
+    # "por compras desde S/ ...", "compras mayores a S/ ..."
+    t = re.sub(
+        r"(?:por\s+)?compras?\s+(?:desde|mayores?\s+a)\s*S/?\s*[\d,]+\.?\d*",
+        " ",
+        t,
+        flags=re.IGNORECASE,
+    )
+    # "obtén S/ 100", "recibe S/ 50"
+    t = re.sub(r"\b(?:obt[eé]n|recibe)\s*S/?\s*[\d,]+\.?\d*", " ", t, flags=re.IGNORECASE)
+    # "bajó S/ ...", "ahorro S/ ..."
+    t = re.sub(
+        r"\b(?:baj[oó]|ahorr[ao])(?:\s+hasta)?\s*S/?\s*[\d,]+\.?\d*",
+        " ",
+        t,
+        flags=re.IGNORECASE,
+    )
+    # Cuotas: "12 cuotas de S/ 25.00" o "6 x S/ 30"
+    t = re.sub(
+        r"\d+\s*(?:cuotas?|x)\s*(?:de|sin\s*inter[eé]s)?\s*S/?\s*[\d,]+\.?\d*",
+        " ",
+        t,
+        flags=re.IGNORECASE,
+    )
+    return t
+
+
+def extraer_precios_y_descuento(texto, precio_tachado=None):
+    """
+    Extrae (precio_actual, precio_lista, descuento) evitando falsos descuentos por cupones o delivery.
+    Exige precio tachado real / etiqueta 'Precio regular' O un badge explícito de porcentaje.
+    """
+    texto_limpio = limpiar_texto_promos(texto)
+    precios = [limpiar_precio(m) for m in re.findall(r"S/\s*[\d,]+\.?\d*", texto_limpio)]
+    precios = [p for p in precios if p and p > 1.0]
+    if not precios:
+        return None, None, 0
+
+    precio_actual = min(precios)
+
+    # 1. Badges explícitos de porcentaje (-34%, -37%, 30% dscto, 30% off)
+    descuentos_explicitos = [
+        int(m) for m in re.findall(r"-\s*(\d{1,2})\s*%", texto_limpio)
+    ] + [
+        int(m) for m in re.findall(r"\b(\d{1,2})\s*%\s*(?:dscto|dcto|desc|descuento|off)\b", texto_limpio, flags=re.IGNORECASE)
+    ]
+    descuentos_explicitos = [d for d in descuentos_explicitos if 0 < d <= 90]
+    descuento_badge = max(descuentos_explicitos) if descuentos_explicitos else 0
+
+    # 2. Precio de referencia real: tachado del DOM (<del>, <s>, line-through) o etiqueta "Precio regular/lista/antes"
+    precio_lista = None
+    if precio_tachado and precio_tachado > precio_actual:
+        precio_lista = float(precio_tachado)
+    else:
+        m_reg = re.search(
+            r"(?:precio\s+(?:regular|normal|lista)|antes)\s*:?\s*S/\s*([\d,]+\.?\d*)",
+            texto_limpio,
+            flags=re.IGNORECASE,
+        )
+        if m_reg:
+            p_reg = limpiar_precio(m_reg.group(1))
+            if p_reg and p_reg > precio_actual:
+                precio_lista = p_reg
+
+    descuento_tachado = 0
+    if precio_lista and precio_lista > precio_actual:
+        calc = round((1 - precio_actual / precio_lista) * 100)
+        if 0 < calc <= 90:
+            descuento_tachado = calc
+
+    # Si no hay badge explícito ni precio tachado/regular real, NO inventar descuento
+    descuento = max(descuento_badge, descuento_tachado)
+    if descuento <= 0:
+        return precio_actual, None, 0
+
+    return precio_actual, precio_lista, descuento
 
 
 def es_combo(titulo):
@@ -291,7 +480,10 @@ def detectar_tipo_precio(texto):
     t = normalizar_texto(texto)
     for p in PALABRAS_TARJETA:
         p_norm = normalizar_texto(p)
-        if re.search(rf"\b{re.escape(p_norm)}", t) if p_norm in ("oh!", "cmr", "bcp", "bbva") else p_norm in t:
+        if p_norm in ("sip", "oh!", "cmr", "bcp", "bbva"):
+            if re.search(rf"\b{re.escape(p_norm)}(?:\b|(?=\s|$))", t):
+                return "tarjeta"
+        elif p_norm in t:
             return "tarjeta"
     if any(normalizar_texto(p) in t for p in PALABRAS_ONLINE):
         return "online"
@@ -305,6 +497,18 @@ def es_precio_tarjeta(texto):
 def es_basura_general(titulo, url=""):
     texto = normalizar_texto(f"{titulo or ''} {url or ''}")
     return bool(EXCLUSIONES_GENERALES_RE.search(texto))
+
+
+def es_producto_mujer(titulo, url=""):
+    texto = normalizar_texto(f"{titulo or ''} {url or ''}")
+    if EXCLUSIONES_MARCAS_FEMENINAS_RE.search(texto):
+        return True
+    if not EXCLUSIONES_MUJER_RE.search(texto):
+        return False
+    # No bloquear productos unisex ni de hombre que mencionen ambos
+    if re.search(r"\b(unisex|hombre|hombres|men|man)\b", texto):
+        return False
+    return True
 
 
 def es_excluido_categoria(nombre_categoria, titulo, url=""):
@@ -332,6 +536,18 @@ def normalizar_imagen_url(img_url, base_url=""):
     if base_url:
         return base_url.rstrip("/") + "/" + img_url.lstrip("/")
     return ""
+
+
+def clave_titulo_precio(titulo, precio):
+    """Clave normalizada (título limpio en minúsculas + precio redondeado) para deduplicar."""
+    t = normalizar_texto(titulo or "")
+    t = re.sub(r"s/\s*[\d,]+\.?\d*", " ", t)
+    t = re.sub(r"-?\s*\d{1,2}\s*%", " ", t)
+    t = re.sub(r"\b(patrocinado|retira\s+manana|retira\s+mañana|agregar\s+al\s+carrito|regalo\s+por\s+compra|ver\s+producto)\b", " ", t)
+    t = re.sub(r"\bpor\s+[a-z0-9 ]+$", " ", t)
+    t = re.sub(r"[^a-z0-9ñ ]+", " ", t)
+    t = re.sub(r"\s+", " ", t).strip()[:80]
+    return (t, round(float(precio or 0)))
 
 
 def calcular_ahorro_soles(precio, descuento, precio_lista=None):
@@ -454,6 +670,8 @@ def buscar_vtex(tienda, dominio, keyword):
             imgs = skus[0].get("images", [])
             raw_img = imgs[0].get("imageUrl", "") if imgs else ""
             imagen_url = normalizar_imagen_url(raw_img, f"https://{dominio}")
+            if not es_url_imagen_valida(imagen_url):
+                continue
             tipo_precio = detectar_tipo_precio(nombre)
             items.append({
                 "fuente": tienda,
@@ -464,7 +682,7 @@ def buscar_vtex(tienda, dominio, keyword):
                 "solo_tarjeta": tipo_precio == "tarjeta",
                 "tipo_precio": tipo_precio,
                 "descuento": max(0, descuento),
-                "url": link,
+                "url": normalizar_url_canonica(link),
                 "imagen": imagen_url,
                 "fecha": datetime.now().strftime("%Y-%m-%d %H:%M"),
             })
@@ -515,13 +733,31 @@ def extraer_tarjetas(page, fuente, base_url):
                 }
                 return '';
             };
-            return els.map(e => {
+            const pickTachado = (card) => {
+                const nodes = Array.from(card.querySelectorAll('del, s, strike, span, div, p'));
+                for (const n of nodes) {
+                    if (n.children.length > 2) continue;
+                    const t = (n.innerText || '').trim();
+                    if (!/S\/\s*[\d,]+/.test(t) || t.length > 25) continue;
+                    const tag = n.tagName;
+                    const deco = (window.getComputedStyle(n).textDecorationLine || '').toLowerCase();
+                    if (tag === 'DEL' || tag === 'S' || tag === 'STRIKE' || deco.includes('line-through')) {
+                        return t;
+                    }
+                }
+                return '';
+            };
+            return els.filter(e => {
+                if (e.closest('header, nav, [role="banner"], .top-banner, .promo-banner')) return false;
+                return true;
+            }).map(e => {
                 const txt = (e.innerText || '').replace(/\s+/g, ' ').trim();
                 const a = e.querySelector('a[href]');
                 return {
                     text: txt,
                     href: a ? (a.getAttribute('href') || '') : '',
                     img: pickImg(e),
+                    tachado: pickTachado(e),
                     hasSoles: /S\/\s*[\d,]+/.test(txt)
                 };
             }).filter(x => x.hasSoles && x.href && x.text.length >= 20 && x.text.length <= 350);
@@ -533,39 +769,24 @@ def extraer_tarjetas(page, fuente, base_url):
         href = el["href"]
         if not href.startswith("http"):
             href = base_url.rstrip("/") + "/" + href.lstrip("/")
+        href = normalizar_url_canonica(href)
+
+        if es_banner_o_tc(texto, href):
+            continue
+
         imagen_url = normalizar_imagen_url(el.get("img", ""), base_url)
+        if not es_url_imagen_valida(imagen_url):
+            continue
+
         if href in items_por_url:
-            if not items_por_url[href]["imagen"] and imagen_url:
+            if not es_url_imagen_valida(items_por_url[href]["imagen"]) and es_url_imagen_valida(imagen_url):
                 items_por_url[href]["imagen"] = imagen_url
             continue
 
-        # Limpiar textos de ahorro/envío/cuotas antes de leer precios
-        texto_limpio = re.sub(
-            r"(baj[oó]|ahorr[ao]).*?(habitual|anterior|real)?",
-            "",
-            texto,
-            flags=re.IGNORECASE,
-        )
-        texto_limpio = re.sub(
-            r"\d+\s*(cuotas?|x)\s*(de|sin\s*inter[eé]s)?\s*S/\s*[\d,]+\.?\d*",
-            "",
-            texto_limpio,
-            flags=re.IGNORECASE,
-        )
-        precios = [limpiar_precio(m) for m in re.findall(r"S/\s*[\d,]+\.?\d*", texto_limpio)]
-        precios = [p for p in precios if p and p > 1.0]
-        if not precios:
+        precio_tachado = limpiar_precio(el.get("tachado", ""))
+        precio_actual, precio_lista, descuento = extraer_precios_y_descuento(texto, precio_tachado)
+        if not precio_actual or descuento <= 0:
             continue
-
-        desc_match = re.search(r"-?\s*(\d{1,2})\s*%", texto)
-        descuento = int(desc_match.group(1)) if desc_match else 0
-
-        precio_actual = min(precios) if len(precios) == 2 else precios[0]
-        precio_lista = max(precios) if len(precios) == 2 and max(precios) > min(precios) else None
-        if descuento == 0 and precio_lista and precio_actual > 1.0:
-            desc_calc = round((1 - precio_actual / precio_lista) * 100)
-            if 0 < desc_calc <= 90:
-                descuento = desc_calc
 
         tipo_precio = detectar_tipo_precio(texto)
         items_por_url[href] = {
@@ -588,7 +809,10 @@ def formatear_etiquetas_telegram(item):
     etiquetas = []
     tipo = item.get("tipo_precio", "normal")
     if tipo == "tarjeta":
-        etiquetas.append("💳 Con Tarjeta")
+        if re.search(r"\bsip\b", normalizar_texto(item.get("titulo", ""))):
+            etiquetas.append("💳 Con Sip/Tarjeta")
+        else:
+            etiquetas.append("💳 Con Tarjeta")
     elif tipo == "online":
         etiquetas.append("🌐 Precio Online")
     if item.get("es_combo"):
@@ -621,20 +845,89 @@ def construir_tareas_playwright(todas_kw):
         tareas.append(("Puma", kw, f"https://pe.puma.com/search?q={q}", "https://pe.puma.com"))
         tareas.append(("Triathlon", kw, f"https://www.triathlon.com.pe/catalogsearch/result/?q={q}", "https://www.triathlon.com.pe"))
 
-    # Marathon: categorías directas de zapatillas de adulto
-    tareas.extend([
-        ("Marathon", "zapatillas hombre", "https://www.marathon.store/pe/productos/hombre/zapatillas/c/HCAL", "https://www.marathon.store"),
-        ("Marathon", "zapatillas mujer", "https://www.marathon.store/pe/productos/mujer/zapatillas/c/MCAL", "https://www.marathon.store"),
-    ])
+    # Marathon: solo zapatillas de hombre
+    tareas.append(
+        ("Marathon", "zapatillas hombre", "https://www.marathon.store/pe/productos/hombre/zapatillas/c/HCAL", "https://www.marathon.store")
+    )
 
-    # Nike Perú: categorías directas de zapatillas de adulto y descuentos
+    # Nike Perú: solo zapatillas de hombre y descuentos
     tareas.extend([
         ("Nike", "zapatillas hombre", "https://www.nike.com.pe/productos/calzado/zapatillas-hombre", "https://www.nike.com.pe"),
-        ("Nike", "zapatillas mujer", "https://www.nike.com.pe/productos/calzado/zapatillas-mujer", "https://www.nike.com.pe"),
         ("Nike", "descuentos", "https://www.nike.com.pe/productos/descuentos", "https://www.nike.com.pe"),
     ])
 
     return tareas
+
+
+def es_oferta_valida(o, descuento_minimo=20, tope_global=PRECIO_MAX_GLOBAL):
+    """Valida si una oferta cumple todas las reglas de calidad (usado al guardar y limpiar ofertas.json)."""
+    url = o.get("url", "")
+    titulo = o.get("titulo", "")
+    imagen = o.get("imagen", "")
+    precio = float(o.get("precio") or 0)
+    descuento = int(o.get("descuento") or 0)
+    categoria = o.get("categoria", "")
+
+    if not url or not es_url_imagen_valida(imagen):
+        return False
+    if es_banner_o_tc(titulo, url):
+        return False
+    if es_basura_general(titulo, url):
+        return False
+    if es_producto_mujer(titulo, url):
+        return False
+    if "desodorante" in normalizar_texto(categoria) or "desodorante" in normalizar_texto(titulo):
+        if es_excluido_categoria("Desodorante", titulo, url):
+            return False
+    if "zapatilla" in normalizar_texto(categoria):
+        if es_excluido_categoria("Zapatillas", titulo, url):
+            return False
+    if "bloqueador" in normalizar_texto(categoria) or "solar" in normalizar_texto(categoria):
+        if es_excluido_categoria("Bloqueador solar", titulo, url):
+            return False
+    if precio <= 1.0 or precio > tope_global:
+        return False
+    if descuento < descuento_minimo or descuento > 90:
+        return False
+    return True
+
+
+def deduplicar_y_ordenar(ofertas, descuento_minimo=20, tope_global=PRECIO_MAX_GLOBAL, limite=LIMITE_OFERTAS):
+    """Deduplica por URL canónica y por (título limpio + precio redondeado), priorizando imagen válida."""
+    def elegir_mejor(actual, nueva):
+        if actual is None:
+            return nueva
+        score_a = (
+            1 if es_url_imagen_valida(actual.get("imagen", "")) else 0,
+            int(actual.get("descuento") or 0),
+            -float(actual.get("precio") or 0),
+        )
+        score_n = (
+            1 if es_url_imagen_valida(nueva.get("imagen", "")) else 0,
+            int(nueva.get("descuento") or 0),
+            -float(nueva.get("precio") or 0),
+        )
+        return nueva if score_n > score_a else actual
+
+    por_url = {}
+    for o in ofertas:
+        if not es_oferta_valida(o, descuento_minimo=descuento_minimo, tope_global=tope_global):
+            continue
+        o["url"] = normalizar_url_canonica(o["url"])
+        if not o.get("tipo_precio") or o.get("tipo_precio") == "normal":
+            o["tipo_precio"] = detectar_tipo_precio(o.get("titulo", ""))
+            o["solo_tarjeta"] = o["tipo_precio"] == "tarjeta"
+        por_url[o["url"]] = elegir_mejor(por_url.get(o["url"]), o)
+
+    por_titulo_precio = {}
+    for o in por_url.values():
+        clave = clave_titulo_precio(o.get("titulo", ""), o.get("precio", 0))
+        por_titulo_precio[clave] = elegir_mejor(por_titulo_precio.get(clave), o)
+
+    return sorted(
+        por_titulo_precio.values(),
+        key=lambda x: (-int(x.get("descuento") or 0), float(x.get("precio") or 999999)),
+    )[:limite]
 
 
 def main():
@@ -693,47 +986,58 @@ def main():
 
     for item in ofertas:
         precio = float(item.get("precio") or 0)
+        url_item = normalizar_url_canonica(item.get("url", ""))
+        item["url"] = url_item
+        titulo_item = item.get("titulo", "")
+
         if precio <= 1.0 or precio > tope_global:
             continue
-        if es_basura_general(item.get("titulo", ""), item.get("url", "")):
+        if not es_url_imagen_valida(item.get("imagen", "")):
+            continue
+        if es_banner_o_tc(titulo_item, url_item):
+            continue
+        if es_basura_general(titulo_item, url_item):
+            continue
+        if es_producto_mujer(titulo_item, url_item):
             continue
 
-        # Guardar historial de precios
-        puntos = historial.get(item["url"], [])
+        # Guardar historial de precios (solo productos reales válidos)
+        puntos = historial.get(url_item, [])
         if not puntos or puntos[-1]["precio"] != precio or puntos[-1]["fecha"] != hoy:
             puntos.append({"fecha": hoy, "precio": precio})
-            historial[item["url"]] = puntos[-30:]
+            historial[url_item] = puntos[-30:]
 
-        precio_max_hist = max(p["precio"] for p in historial[item["url"]])
+        precio_max_hist = max(p["precio"] for p in historial[url_item])
         desc_hist = round((1 - precio / precio_max_hist) * 100) if precio_max_hist > precio else 0
         descuento = max(int(item.get("descuento") or 0), desc_hist)
 
-        # Descartar descuentos irreales (> 90%)
-        if descuento > 90:
+        # Descartar descuentos irreales (> 90%) o sin descuento
+        if descuento <= 0 or descuento > 90:
             continue
 
         item["precio"] = precio
         item["descuento"] = descuento
-        item["precio_min_hist"] = min(p["precio"] for p in historial[item["url"]])
+        item["precio_min_hist"] = min(p["precio"] for p in historial[url_item])
         item["precio_max_hist"] = precio_max_hist
-        item["es_combo"] = es_combo(item["titulo"])
-        if not item.get("tipo_precio"):
-            item["tipo_precio"] = detectar_tipo_precio(item["titulo"])
+        item["es_combo"] = es_combo(titulo_item)
+        item["tipo_precio"] = detectar_tipo_precio(titulo_item)
         item["solo_tarjeta"] = item["tipo_precio"] == "tarjeta"
         precio_ref = max(
             p for p in (item.get("precio_lista") or 0, precio_max_hist) if p >= 0
         ) or None
         item["ahorro_soles"] = calcular_ahorro_soles(precio, descuento, precio_ref)
 
-        titulo_norm = normalizar_texto(item["titulo"])
+        titulo_norm = normalizar_texto(titulo_item)
         coincide_grupo = any(
             normalizar_texto(kw) in titulo_norm for g in grupos for kw in g.get("keywords", [])
         )
 
         # Super Gangas >= 70% en cualquier categoría (respetando tope global y limpieza de ruido)
         if descuento >= 70 and not coincide_grupo:
+            if es_excluido_categoria("Desodorante", titulo_item, url_item) and "desodorante" in titulo_norm:
+                continue
             item_ganga = {**item, "categoria": "🔥 Super Ganga (70%+)"}
-            ultimo = vistos.get(item["url"])
+            ultimo = vistos.get(url_item)
             baja_real_ganga = (
                 ultimo is None
                 or precio <= ultimo - 5.0
@@ -744,11 +1048,11 @@ def main():
                 linea_tipo = formatear_etiquetas_telegram(item_ganga)
                 enviar_telegram(
                     f"<b>🚨 SUPER GANGA -{descuento}% en {item['fuente'].upper()}</b>\n"
-                    f"{item['titulo']}\n<b>Precio:</b> S/ {precio:.2f}{linea_tipo}\n"
-                    f"<a href='{item['url']}'>Ver producto</a>",
+                    f"{titulo_item}\n<b>Precio:</b> S/ {precio:.2f}{linea_tipo}\n"
+                    f"<a href='{url_item}'>Ver producto</a>",
                     item.get("imagen"),
                 )
-                vistos[item["url"]] = precio
+                vistos[url_item] = precio
                 alertas_nuevas.append(item_ganga)
             continue
 
@@ -757,11 +1061,9 @@ def main():
                 continue
 
             nombre_grupo = g["nombre"]
-            # Exclusiones específicas por categoría
-            if es_excluido_categoria(nombre_grupo, item["titulo"], item["url"]):
+            if es_excluido_categoria(nombre_grupo, titulo_item, url_item):
                 break
 
-            # Tope por categoría (Bloqueador solar hasta S/ 200 si es combo/pack)
             tope_cat = float(g.get("precio_maximo", TOPES_CATEGORIA_DEFECTO.get(nombre_grupo, tope_global)))
             if item["es_combo"] and "precio_maximo_combo" in g:
                 tope_cat = float(g["precio_maximo_combo"])
@@ -771,7 +1073,6 @@ def main():
             if precio > tope_cat:
                 break
 
-            # Descartar descuentos cuya diferencia real en soles sea mínima
             ahorro_min = float(g.get("ahorro_minimo_soles", AHORRO_MIN_CATEGORIA_DEFECTO.get(nombre_grupo, 0.0)))
             if descuento >= descuento_minimo and item["ahorro_soles"] < ahorro_min:
                 break
@@ -779,8 +1080,7 @@ def main():
             categoria = "Combos 2x1 / Packs" if item["es_combo"] else nombre_grupo
             item_registro = {**item, "categoria": categoria}
 
-            # Evitar duplicados: solo volver a alertar si bajó >= S/ 5 o >= 5% respecto a la última alerta
-            ultimo_precio_alertado = vistos.get(item["url"])
+            ultimo_precio_alertado = vistos.get(url_item)
             baja_real = (
                 ultimo_precio_alertado is None
                 or precio <= ultimo_precio_alertado - 5.0
@@ -795,40 +1095,23 @@ def main():
                 etiqueta_ganga = " 🚨 SUPER GANGA" if descuento >= 70 else ""
                 msg = (
                     f"<b>🔥{etiqueta_ganga} {item['fuente'].upper()} ({categoria})</b>\n"
-                    f"{item['titulo']}\n"
+                    f"{titulo_item}\n"
                     f"<b>Precio:</b> S/ {precio:.2f}{linea_tipo}\n"
                     f"<b>Descuento:</b> {descuento}% (Ahorro aprox: S/ {item['ahorro_soles']:.2f})\n"
-                    f"<a href='{item['url']}'>Ver producto</a>"
+                    f"<a href='{url_item}'>Ver producto</a>"
                 )
                 enviar_telegram(msg, item.get("imagen"))
-                vistos[item["url"]] = precio
+                vistos[url_item] = precio
                 alertas_nuevas.append(item_registro)
             break
 
-    # Deduplicar, limpiar y ordenar por mayor descuento desc y menor precio asc antes de recortar a [:1000]
-    ofertas_unicas = {}
-    for o in ofertas_guardadas:
-        url_o = o.get("url")
-        if not url_o:
-            continue
-        p = float(o.get("precio") or 0)
-        d = int(o.get("descuento") or 0)
-        if p <= 1.0 or p > tope_global or d < descuento_minimo or d > 90:
-            continue
-        if es_basura_general(o.get("titulo", ""), url_o):
-            continue
-        if not o.get("tipo_precio"):
-            o["tipo_precio"] = "tarjeta" if o.get("solo_tarjeta") else detectar_tipo_precio(o.get("titulo", ""))
-        prev = ofertas_unicas.get(url_o)
-        if prev is None or (d, -p) >= (int(prev.get("descuento") or 0), -float(prev.get("precio") or 0)):
-            ofertas_unicas[url_o] = o
+    ofertas_finales = deduplicar_y_ordenar(
+        ofertas_guardadas,
+        descuento_minimo=descuento_minimo,
+        tope_global=tope_global,
+        limite=limite_ofertas,
+    )
 
-    ofertas_finales = sorted(
-        ofertas_unicas.values(),
-        key=lambda x: (-int(x.get("descuento") or 0), float(x.get("precio") or 999999)),
-    )[:limite_ofertas]
-
-    # Top 5 del momento (por Gmail si está configurado)
     if alertas_nuevas:
         top5 = sorted(alertas_nuevas, key=lambda x: x["descuento"], reverse=True)[:5]
         html_top = "<h3>🔥 Top 5 Mejores Ofertas Detectadas</h3><ul>"
