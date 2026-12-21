@@ -20493,6 +20493,10 @@
     {
       "fecha": "2026-12-21",
       "precio": 127.4
+    },
+    {
+      "fecha": "2026-12-21",
+      "precio": 135.9
     }
   ],
   "https://inkafarma.pe/producto/crema-facial-loreal-fps-50-anti-brillo-40-ml/033333": [
@@ -21257,6 +21261,10 @@
     {
       "fecha": "2026-12-21",
       "precio": 129.6
+    },
+    {
+      "fecha": "2026-12-21",
+      "precio": 147.0
     }
   ],
   "https://inkafarma.pe/producto/crema-antitranspirante-secret-clinical-strength-powder-protect/071301": [
@@ -21731,6 +21739,30 @@
     {
       "fecha": "2026-12-21",
       "precio": 97.9
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/151140968/zapatilla-chunky-hombre-redwood/151141001?exp=tottus": [
+    {
+      "fecha": "2026-12-21",
+      "precio": 54.9
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/151141230/zapatilla-casual-hombre-redwood/151141232?exp=tottus": [
+    {
+      "fecha": "2026-12-21",
+      "precio": 49.9
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/151140908/zapatilla-sport-hombre-redwood/151140738?exp=tottus": [
+    {
+      "fecha": "2026-12-21",
+      "precio": 54.9
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/151140428/zapatilla-urbana-teen-nina-redwood/151140427?exp=tottus": [
+    {
+      "fecha": "2026-12-21",
+      "precio": 24.9
     }
   ]
 }
