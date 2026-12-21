@@ -20365,6 +20365,10 @@
     {
       "fecha": "2026-12-21",
       "precio": 80.6
+    },
+    {
+      "fecha": "2026-12-21",
+      "precio": 83.9
     }
   ],
   "https://inkafarma.pe/producto/fotoprotector-isdin-extrem-fusion-fluido-ultralige/002952": [
@@ -21769,6 +21773,42 @@
     {
       "fecha": "2026-12-21",
       "precio": 49.9
+    }
+  ],
+  "https://inkafarma.pe/producto/protector-solar-y-refrescante-corporal-nivea-sun-s/008507": [
+    {
+      "fecha": "2026-12-21",
+      "precio": 51.7
+    }
+  ],
+  "https://inkafarma.pe/producto/fotoprotector-isdin-fusion-water-magic-repair/077779": [
+    {
+      "fecha": "2026-12-21",
+      "precio": 119.8
+    }
+  ],
+  "https://inkafarma.pe/producto/protector-solar-ninos-eucerin-sensitive-protect/070076": [
+    {
+      "fecha": "2026-12-21",
+      "precio": 148.7
+    }
+  ],
+  "https://inkafarma.pe/producto/protector-solar-frezyderm-color-velvet-spf50-frasco-50-ml/017417": [
+    {
+      "fecha": "2026-12-21",
+      "precio": 124.3
+    }
+  ],
+  "https://inkafarma.pe/producto/antitranspirante-spray-dove-tono-uniforme-150-ml/065170": [
+    {
+      "fecha": "2026-12-21",
+      "precio": 14.5
+    }
+  ],
+  "https://inkafarma.pe/producto/desodorante-en-aerosol-dove-tono-uniforme-orquidea/072307": [
+    {
+      "fecha": "2026-12-21",
+      "precio": 14.5
     }
   ]
 }
