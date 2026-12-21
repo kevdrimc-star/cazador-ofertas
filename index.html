@@ -98,6 +98,16 @@
           opt.textContent = c;
           sel.appendChild(opt);
         });
+        const selFuente = document.getElementById('fuente');
+        const fuentesExistentes = new Set([...selFuente.options].map(opt => opt.value));
+        [...new Set(todas.map(o => o.fuente).filter(Boolean))].sort().forEach(f => {
+          if (!fuentesExistentes.has(f)) {
+            const opt = document.createElement('option');
+            opt.value = f;
+            opt.textContent = f;
+            selFuente.appendChild(opt);
+          }
+        });
         render();
       } catch (e) {
         document.getElementById('estado').textContent = 'Error cargando datos: ' + e.message;
@@ -135,8 +145,8 @@
         (Number(o.descuento || 0) >= dMin) &&
         (Number(o.precio || 0) <= pMax) &&
         (!soloFavs || favs.includes(o.url)) &&
-     (!soloGangas || Number(o.descuento || 0) >= 70)
-   );
+        (!soloGangas || Number(o.descuento || 0) >= 70)
+      );
       if (ord === 'desc') filtradas.sort((a, b) => (b.descuento || 0) - (a.descuento || 0));
       if (ord === 'precio_asc') filtradas.sort((a, b) => (a.precio || 0) - (b.precio || 0));
 
@@ -144,7 +154,7 @@
       document.getElementById('grid').innerHTML = filtradas.map((o, i) => `
         <div class="card">
           <div>
-            ${o.imagen ? `<img class="prod-img" src="${o.imagen}" alt="producto" loading="lazy">` : ''}
+            ${o.imagen && /^https?:\/\//i.test(o.imagen) ? `<img class="prod-img" src="${o.imagen}" alt="producto" loading="lazy" onerror="this.style.display='none'">` : ''}
             <div>
               <span class="badge fuente">${o.fuente}</span>
               <span class="badge">-${o.descuento || 0}%</span>
@@ -178,14 +188,20 @@
       const o = window._filtradas[idx];
       if (o) _origFav(o.url);
     };
+    ['buscar', 'descMin', 'precioMax'].forEach(id => {
+      document.getElementById(id).addEventListener('input', render);
+    });
+    ['categoria', 'fuente', 'orden'].forEach(id => {
+      document.getElementById(id).addEventListener('change', render);
+    });
     document.getElementById('btnFavs').addEventListener('click', (e) => {
       soloFavs = !soloFavs;
-      e.target.classList.toggle('active', soloFavs);
+      e.currentTarget.classList.toggle('active', soloFavs);
       render();
     });
     document.getElementById('btnGangas').addEventListener('click', (e) => {
       soloGangas = !soloGangas;
-      e.target.classList.toggle('active', soloGangas);
+      e.currentTarget.classList.toggle('active', soloGangas);
       render();
     });
     cargar();

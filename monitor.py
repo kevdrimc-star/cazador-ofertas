@@ -30,6 +30,16 @@ HEADERS = {
 
 PALABRAS_COMBO = ["combo", "pack", "set ", "2x1", "3x2", "dúo", "duo", "kit ", "x2", "x3"]
 PALABRAS_TARJETA = ["tarjeta", "oh!", "cmr", "ripley", "cencosud", "interbank", "bbva", "bcp"]
+PALABRAS_EXCLUIDAS = [
+    "laptop",
+    "laptops",
+    "macbook",
+    "macbooks",
+    "notebook",
+    "notebooks",
+    "teclado",
+    "teclados",
+]
 
 
 def cargar_json(ruta, defecto):
@@ -111,6 +121,26 @@ def es_precio_tarjeta(texto):
     return any(p in t for p in PALABRAS_TARJETA)
 
 
+def es_excluido(titulo, url=""):
+    texto = f"{titulo or ''} {url or ''}".lower()
+    return any(p in texto for p in PALABRAS_EXCLUIDAS)
+
+
+def normalizar_imagen_url(img_url, base_url=""):
+    if not img_url:
+        return ""
+    img_url = img_url.strip()
+    if not img_url or img_url.startswith("data:"):
+        return ""
+    if img_url.startswith("//"):
+        return "https:" + img_url
+    if img_url.startswith("http://") or img_url.startswith("https://"):
+        return img_url
+    if base_url:
+        return base_url.rstrip("/") + "/" + img_url.lstrip("/")
+    return ""
+
+
 def cumple_regla_oferta(precio, descuento):
     if descuento >= 70:  # Super gangas tipo 90% en cualquier categoría
         return True
@@ -160,7 +190,7 @@ def procesar_comandos_gemini():
     if not mensajes:
         return
 
-    config_actual = cargar_json(ARCHIVO_CONFIG, {"descuento_minimo_porcentaje": 30, "productos_clave": []})
+    config_actual = cargar_json(ARCHIVO_CONFIG, {"descuento_minimo_porcentaje": 20, "productos_clave": []})
     ofertas_guardadas = cargar_json(ARCHIVO_OFERTAS, [])[:15]
     solicitud = " | ".join(mensajes)
 
@@ -189,7 +219,7 @@ Devuelve ÚNICAMENTE JSON válido sin markdown."""
 
 
 def buscar_vtex(tienda, dominio, keyword):
-    """Consulta la API pública interna de tiendas VTEX (Plaza Vea, Promart) sin Playwright."""
+    """Consulta la API pública interna de tiendas VTEX (Plaza Vea, Promart, Oechsle, Bata) sin Playwright."""
     items = []
     url = f"https://{dominio}/api/catalog_system/pub/products/search/{urllib.parse.quote(keyword)}?_from=0&_to=11"
     try:
@@ -209,7 +239,8 @@ def buscar_vtex(tienda, dominio, keyword):
                 continue
             descuento = round((1 - precio / precio_lista) * 100) if precio_lista > precio else 0
             imgs = skus[0].get("images", [])
-            imagen_url = imgs[0].get("imageUrl", "") if imgs else ""
+            raw_img = imgs[0].get("imageUrl", "") if imgs else ""
+            imagen_url = normalizar_imagen_url(raw_img, f"https://{dominio}")
             items.append({
                 "fuente": tienda,
                 "titulo": nombre[:140],
@@ -225,33 +256,71 @@ def buscar_vtex(tienda, dominio, keyword):
     except Exception as e:
         print(f"Error {tienda} ({keyword}):", e)
     return items
+
+
 def extraer_tarjetas(page, fuente, base_url):
-    items = []
-    page.evaluate("window.scrollBy(0, 1200)")
-    page.wait_for_timeout(1500)
+    # Scroll gradual para activar imágenes lazy-loaded en todas las tiendas
+    page.evaluate(
+        """async () => {
+            const step = 900;
+            const maxScroll = Math.min(Math.max((document.body && document.body.scrollHeight) || 0, 1200), 5400);
+            for (let y = 0; y <= maxScroll; y += step) {
+                window.scrollTo(0, y);
+                await new Promise(r => setTimeout(r, 350));
+            }
+        }"""
+    )
+    page.wait_for_timeout(1200)
     tarjetas = page.eval_on_selector_all(
         "article, div, li",
-        """els => els.map(e => {
-            const txt = (e.innerText || '').replace(/\\s+/g, ' ').trim();
-            const a = e.querySelector('a[href]');
-            const img = e.querySelector('img');
-            return {
-                text: txt,
-                href: a ? (a.getAttribute('href') || '') : '',
-                img: img ? (img.currentSrc || img.getAttribute('src') || img.getAttribute('data-src') || '') : '',
-                hasSoles: /S\\/\\s*[\\d,]+/.test(txt)
+        r"""els => {
+            const isRealImg = (u) => {
+                if (!u) return false;
+                const v = u.trim();
+                return v && !v.startsWith('data:') && !/placeholder|spacer|blank\.gif|loading/i.test(v);
             };
-        }).filter(x => x.hasSoles && x.href && x.text.length >= 20 && x.text.length <= 350)"""
-        )
-    urls_vistas = set()
+            const pickImg = (card) => {
+                const imgs = Array.from(card.querySelectorAll('img'));
+                for (const img of imgs) {
+                    const srcset = img.getAttribute('srcset') || img.getAttribute('data-srcset') || '';
+                    const firstSrcset = srcset.split(',')[0].trim().split(/\s+/)[0] || '';
+                    const candidates = [
+                        img.currentSrc,
+                        img.getAttribute('src'),
+                        img.getAttribute('data-src'),
+                        img.getAttribute('data-original'),
+                        img.getAttribute('data-lazy-src'),
+                        firstSrcset,
+                    ];
+                    for (const c of candidates) {
+                        if (isRealImg(c)) return c.trim();
+                    }
+                }
+                return '';
+            };
+            return els.map(e => {
+                const txt = (e.innerText || '').replace(/\s+/g, ' ').trim();
+                const a = e.querySelector('a[href]');
+                return {
+                    text: txt,
+                    href: a ? (a.getAttribute('href') || '') : '',
+                    img: pickImg(e),
+                    hasSoles: /S\/\s*[\d,]+/.test(txt)
+                };
+            }).filter(x => x.hasSoles && x.href && x.text.length >= 20 && x.text.length <= 350);
+        }""",
+    )
+    items_por_url = {}
     for el in tarjetas:
         texto = el["text"]
         href = el["href"]
         if not href.startswith("http"):
             href = base_url.rstrip("/") + "/" + href.lstrip("/")
-        if href in urls_vistas:
+        imagen_url = normalizar_imagen_url(el.get("img", ""), base_url)
+        if href in items_por_url:
+            if not items_por_url[href]["imagen"] and imagen_url:
+                items_por_url[href]["imagen"] = imagen_url
             continue
-        urls_vistas.add(href)
 
         texto_limpio = re.sub(
             r"(baj[oó]|ahorro).*?(habitual|anterior|real)?",
@@ -265,10 +334,9 @@ def extraer_tarjetas(page, fuente, base_url):
         descuento = int(desc_match.group(1)) if desc_match else 0
 
         if precios:
-            urls_vistas.add(href)
             solo_tj = es_precio_tarjeta(texto)
-            items.append({
-                "imagen": el["img"],
+            items_por_url[href] = {
+                "imagen": imagen_url,
                 "fuente": fuente,
                 "titulo": texto[:140],
                 "precio": precios[0],
@@ -277,14 +345,15 @@ def extraer_tarjetas(page, fuente, base_url):
                 "descuento": descuento,
                 "url": href,
                 "fecha": datetime.now().strftime("%Y-%m-%d %H:%M"),
-            })
-    return items
+            }
+    return list(items_por_url.values())
 
 
 def main():
     procesar_comandos_gemini()
 
     config = cargar_json(ARCHIVO_CONFIG, {})
+    descuento_minimo = int(config.get("descuento_minimo_porcentaje", 20))
     vistos = cargar_json(ARCHIVO_VISTOS, {})
     if isinstance(vistos, list):  # compatibilidad con versión anterior
         vistos = {}
@@ -300,13 +369,14 @@ def main():
     todas_kw = todas_kw[:6]
 
     ofertas = []
-    # 1. Tiendas directas rápidas (sin navegador)
+    # 1. Tiendas directas rápidas VTEX (sin navegador)
     for kw in todas_kw:
         ofertas.extend(buscar_vtex("Plaza Vea", "www.plazavea.com.pe", kw))
+        ofertas.extend(buscar_vtex("Promart", "www.promart.pe", kw))
         ofertas.extend(buscar_vtex("Oechsle", "www.oechsle.pe", kw))
         ofertas.extend(buscar_vtex("Bata", "www.bata.pe", kw))
 
-    # 2. Knasta y Compy con Playwright
+    # 2. Resto de tiendas con Playwright
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
         context = browser.new_context(
@@ -316,16 +386,16 @@ def main():
         page = context.new_page()
 
         for kw in todas_kw:
-         q = urllib.parse.quote(kw)
-         for fuente, url, base in [
-             ("Knasta", f"https://knasta.pe/results?q={q}", "https://knasta.pe"),
-             ("Compy", f"https://compy.pe/galeria?search={q}&pagesize=24&page=1&sort=search&view=list", "https://compy.pe"),
-             ("Tottus", f"https://tottus.falabella.com.pe/tottus-pe/search?Ntt={q}", "https://tottus.falabella.com.pe"),
-             ("Saga Falabella", f"https://www.falabella.com.pe/falabella-pe/search?Ntt={q}", "https://www.falabella.com.pe"),
-             ("Adidas", f"https://www.adidas.pe/search?q={q}", "https://www.adidas.pe"),
-             ("Puma", f"https://pe.puma.com/search?q={q}", "https://pe.puma.com"),
-             ("Triathlon", f"https://www.triathlon.com.pe/catalogsearch/result/?q={q}", "https://www.triathlon.com.pe"),
-         ]:
+            q = urllib.parse.quote(kw)
+            for fuente, url, base in [
+                ("Knasta", f"https://knasta.pe/results?q={q}", "https://knasta.pe"),
+                ("Compy", f"https://compy.pe/galeria?search={q}&pagesize=24&page=1&sort=search&view=list", "https://compy.pe"),
+                ("Tottus", f"https://tottus.falabella.com.pe/tottus-pe/search?Ntt={q}", "https://tottus.falabella.com.pe"),
+                ("Saga Falabella", f"https://www.falabella.com.pe/falabella-pe/search?Ntt={q}", "https://www.falabella.com.pe"),
+                ("Adidas", f"https://www.adidas.pe/search?q={q}", "https://www.adidas.pe"),
+                ("Puma", f"https://pe.puma.com/search?q={q}", "https://pe.puma.com"),
+                ("Triathlon", f"https://www.triathlon.com.pe/catalogsearch/result/?q={q}", "https://www.triathlon.com.pe"),
+            ]:
                 try:
                     page.goto(url, wait_until="domcontentloaded", timeout=30000)
                     page.wait_for_timeout(3500)
@@ -342,6 +412,9 @@ def main():
     hoy = datetime.now().strftime("%Y-%m-%d")
 
     for item in ofertas:
+        if es_excluido(item.get("titulo", ""), item.get("url", "")):
+            continue
+
         # Guardar historial de precios
         puntos = historial.get(item["url"], [])
         if not puntos or puntos[-1]["precio"] != item["precio"] or puntos[-1]["fecha"] != hoy:
@@ -356,9 +429,6 @@ def main():
         item["es_combo"] = es_combo(item["titulo"])
 
         titulo_lower = item["titulo"].lower()
-        for g in grupos:
-            ...
-            break
 
         # Super Gangas >= 70% en cualquier categoría (sin importar la keyword)
         if item["descuento"] >= 70 and not any(kw.lower() in titulo_lower for g in grupos for kw in g["keywords"]):
@@ -373,6 +443,7 @@ def main():
                     item.get("imagen"),
                 )
                 vistos[item["url"]] = item["precio"]
+
         for g in grupos:
             if not any(kw.lower() in titulo_lower for kw in g["keywords"]):
                 continue
@@ -388,7 +459,7 @@ def main():
                 or item["precio"] <= ultimo_precio_alertado * 0.95
             )
 
-            if baja_real and item["descuento"] >= 20:
+            if baja_real and item["descuento"] >= descuento_minimo:
                 ofertas_guardadas.insert(0, item_registro)
 
             if baja_real and cumple_regla_oferta(item["precio"], item["descuento"]):

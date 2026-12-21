@@ -46,3 +46,18 @@ jobs:
           git add config.json vistos.json ofertas.json historial.json telegram_offset.txt || true
           git commit -m "Actualizar ofertas e historial" || echo "Sin cambios nuevos"
           git push || true
+
+      - name: Notificar fallo por Telegram
+        if: failure()
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ -z "$TELEGRAM_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ]; then
+            echo "Faltan secretos de Telegram; no se envió la alerta."
+            exit 0
+          fi
+          RUN_URL="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          curl -sS -X POST "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text=⚠️ Falló el workflow '${GITHUB_WORKFLOW}' en ${GITHUB_REPOSITORY} (rama: ${GITHUB_REF_NAME}). Revisa el log: ${RUN_URL}"
