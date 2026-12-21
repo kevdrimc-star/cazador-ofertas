@@ -6,27 +6,48 @@
   <title>Cazador de Ofertas Pro - Perú</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
-    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 20px; }
-    .container { max-width: 1150px; margin: 0 auto; }
-    h1 { margin-bottom: 4px; }
-    .sub { color: #94a3b8; margin-bottom: 18px; }
-    .filtros { display: flex; flex-wrap: wrap; gap: 10px; background: #1e293b; padding: 14px; border-radius: 12px; margin-bottom: 20px; align-items: center; }
-    input, select, button { padding: 8px 12px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: #f8fafc; cursor: pointer; }
-    button.fav-tab.active { background: #eab308; color: #0f172a; font-weight: bold; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 20px; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    h1 { margin: 0 0 6px; font-size: 28px; }
+    .sub { color: #94a3b8; margin: 0 0 16px; font-size: 14px; }
+    .panel { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 14px; margin-bottom: 16px; }
+    .barra-rapida { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+    .barra-label { font-size: 12px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.04em; margin-right: 4px; }
+    .filtros { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .rango { display: inline-flex; align-items: center; gap: 6px; }
+    .rango span { font-size: 12px; color: #94a3b8; }
+    input, select, button { padding: 8px 12px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: #f8fafc; font-size: 13px; }
+    input:focus, select:focus { outline: 2px solid #3b82f6; border-color: transparent; }
+    button { cursor: pointer; transition: background 0.15s, border-color 0.15s, transform 0.1s; }
+    button:hover { border-color: #64748b; }
+    #buscar { flex: 1 1 200px; min-width: 180px; }
+    .num-inp { width: 112px; }
+    .btn-desc { border-radius: 999px; font-weight: 600; padding: 7px 14px; }
+    .btn-desc.active { background: #2563eb; border-color: #3b82f6; color: #fff; }
+    .btn-desc.ganga.active { background: #dc2626; border-color: #f87171; color: #fff; }
+    button.combo-tab.active { background: #ea580c; border-color: #fb923c; color: #fff; font-weight: 700; }
+    button.fav-tab.active { background: #eab308; border-color: #facc15; color: #0f172a; font-weight: 700; }
+    button.btn-limpiar { background: #334155; border-color: #475569; color: #f1f5f9; }
+    button.btn-limpiar:hover { background: #475569; }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
     .card { background: #1e293b; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid #334155; }
     .card img.prod-img { width: 100%; height: 170px; object-fit: contain; background: #fff; border-radius: 8px; margin-bottom: 10px; }
-    .badge { display: inline-block; font-size: 11px; padding: 3px 8px; border-radius: 99px; background: #22c55e22; color: #4ade80; margin-right: 4px; margin-bottom: 4px; }
-    .fuente { background: #3b82f622; color: #60a5fa; }
-    .tarjeta { background: #a855f722; color: #c084fc; }
-    .combo { background: #f9731622; color: #fb923c; }
+    .badges { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 4px; }
+    .badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 99px; background: #22c55e22; color: #4ade80; }
+    .badge.fuente { background: #3b82f622; color: #60a5fa; }
+    .badge.combo { background: #f9731630; color: #fb923c; border: 1px solid #f9731655; }
+    .badge.tarjeta { background: #a855f730; color: #d8b4fe; border: 1px solid #a855f755; }
+    .badge.online { background: #06b6d430; color: #67e8f9; border: 1px solid #06b6d455; }
     .titulo { font-size: 14px; margin: 8px 0; line-height: 1.4; }
     .precio { font-size: 20px; font-weight: bold; color: #38bdf8; }
     .hist { font-size: 12px; color: #94a3b8; margin: 4px 0 10px; }
     .acciones { display: flex; gap: 6px; }
     a.btn { flex: 1; text-align: center; background: #2563eb; color: #fff; text-decoration: none; padding: 8px; border-radius: 8px; font-weight: 600; font-size: 13px; }
+    a.btn:hover { background: #1d4ed8; }
     .btn-sec { background: #334155; font-size: 13px; padding: 8px 10px; border-radius: 8px; border: none; color: #fff; }
-    #modal { display: none; position: fixed; inset: 0; background: #000a; align-items: center; justify-content: center; padding: 20px; }
+    .vacio { grid-column: 1 / -1; text-align: center; color: #94a3b8; padding: 40px 20px; background: #1e293b; border: 1px dashed #334155; border-radius: 12px; }
+    #modal { display: none; position: fixed; inset: 0; background: #000a; align-items: center; justify-content: center; padding: 20px; z-index: 50; }
     #modalBox { background: #1e293b; padding: 20px; border-radius: 14px; max-width: 600px; width: 100%; border: 1px solid #475569; }
   </style>
 </head>
@@ -34,33 +55,57 @@
   <div class="container">
     <h1>🔥 Cazador de Ofertas Pro</h1>
     <p class="sub" id="estado">Cargando ofertas e historial...</p>
-    <div class="filtros">
-      <input type="text" id="buscar" placeholder="Buscar producto..." />
-      <select id="categoria"><option value="">Todas las categorías</option></select>
-      <select id="fuente">
-        <option value="">Todas las tiendas</option>
-        <option value="Knasta">Knasta</option>
-        <option value="Compy">Compy</option>
-        <option value="Plaza Vea">Plaza Vea</option>
-        <option value="Promart">Promart</option>
-        <option value="Tottus">Tottus</option>
-        <option value="Saga Falabella">Saga Falabella</option>
-        <option value="Oechsle">Oechsle</option>
-        <option value="Adidas">Adidas</option>
-        <option value="Puma">Puma</option>
-        <option value="Triathlon">Triathlon</option>
-        <option value="Bata">Bata</option>
-      </select>
-      <input type="number" id="descMin" placeholder="% Desc. mín." min="0" max="99" style="width:110px" />
-      <input type="number" id="precioMax" placeholder="Precio máx." min="0" style="width:115px" />
-      <select id="orden">
-        <option value="reciente">Más reciente</option>
-        <option value="desc">Mayor descuento</option>
-        <option value="precio_asc">Menor precio</option>
-      </select>
-      <button id="btnFavs" class="fav-tab">⭐ Solo Favoritos</button>
-      <button id="btnGangas" class="fav-tab">🔥 Gangas 70%+</button>
+
+    <div class="panel">
+      <div class="barra-rapida" aria-label="Filtros rápidos de descuento">
+        <span class="barra-label">Descuento rápido:</span>
+        <button type="button" class="btn-desc" data-desc="30">Desde 30%</button>
+        <button type="button" class="btn-desc" data-desc="40">Desde 40%</button>
+        <button type="button" class="btn-desc" data-desc="50">Desde 50%</button>
+        <button type="button" class="btn-desc" data-desc="60">Desde 60%</button>
+        <button type="button" class="btn-desc ganga" data-desc="70">70%+</button>
+        <button type="button" id="btnCombos" class="combo-tab">🔥 Combos / Packs</button>
+        <button type="button" id="btnFavs" class="fav-tab">⭐ Solo Favoritos</button>
+      </div>
+
+      <div class="filtros">
+        <input type="text" id="buscar" placeholder="Buscar producto..." />
+        <select id="categoria">
+          <option value="">Todas las categorías</option>
+          <option value="__combos__">🔥 Combos / Packs</option>
+        </select>
+        <select id="fuente">
+          <option value="">Todas las tiendas</option>
+          <option value="Knasta">Knasta</option>
+          <option value="Compy">Compy</option>
+          <option value="Bata">Bata</option>
+          <option value="Tottus">Tottus</option>
+          <option value="Adidas">Adidas</option>
+          <option value="Puma">Puma</option>
+          <option value="Triathlon">Triathlon</option>
+          <option value="Inkafarma">Inkafarma</option>
+          <option value="Marathon">Marathon</option>
+          <option value="Nike">Nike</option>
+        </select>
+        <div class="rango">
+          <input type="number" id="descMin" class="num-inp" placeholder="Desc. mín. %" min="0" max="90" />
+          <span>–</span>
+          <input type="number" id="descMax" class="num-inp" placeholder="Desc. máx. %" min="0" max="100" />
+        </div>
+        <div class="rango">
+          <input type="number" id="precioMin" class="num-inp" placeholder="Precio mín. S/" min="0" step="1" />
+          <span>–</span>
+          <input type="number" id="precioMax" class="num-inp" placeholder="Precio máx. S/" min="0" step="1" />
+        </div>
+        <select id="orden">
+          <option value="desc">Mayor descuento</option>
+          <option value="precio_asc">Menor precio</option>
+          <option value="reciente">Más reciente</option>
+        </select>
+        <button type="button" id="btnLimpiar" class="btn-limpiar">Limpiar filtros</button>
+      </div>
     </div>
+
     <div class="grid" id="grid"></div>
   </div>
 
@@ -72,8 +117,17 @@
   </div>
 
   <script>
-    let todas = [], historial = {}, soloFavs = false, soloGangas = false, chartObj = null;
+    let todas = [], historial = {}, soloFavs = false, soloCombos = false, soloGangas = false, descRapido = 0, chartObj = null;
     const getFavs = () => JSON.parse(localStorage.getItem('favoritos_ofertas') || '[]');
+    const esc = (v) => String(v ?? '').replace(/[&<>"']/g, ch => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[ch]));
+    const esComboItem = (o) => Boolean(o.es_combo) || /combo|pack/i.test(o.categoria || '');
+    const tipoPrecioItem = (o) => {
+      if (o.tipo_precio) return o.tipo_precio;
+      return o.solo_tarjeta ? 'tarjeta' : 'normal';
+    };
+
     let toggleFav = (url) => {
       let f = getFavs();
       f = f.includes(url) ? f.filter(x => x !== url) : [...f, url];
@@ -90,14 +144,17 @@
         if (!rO.ok) throw new Error('No se encontró ofertas.json');
         todas = await rO.json();
         historial = rH.ok ? await rH.json() : {};
-        const cats = [...new Set(todas.map(o => o.categoria).filter(Boolean))];
-        const sel = document.getElementById('categoria');
+
+        const cats = [...new Set(todas.map(o => o.categoria).filter(Boolean))]
+          .filter(c => c !== 'Combos 2x1 / Packs');
+        const selCat = document.getElementById('categoria');
         cats.forEach(c => {
           const opt = document.createElement('option');
           opt.value = c;
           opt.textContent = c;
-          sel.appendChild(opt);
+          selCat.appendChild(opt);
         });
+
         const selFuente = document.getElementById('fuente');
         const fuentesExistentes = new Set([...selFuente.options].map(opt => opt.value));
         [...new Set(todas.map(o => o.fuente).filter(Boolean))].sort().forEach(f => {
@@ -108,6 +165,7 @@
             selFuente.appendChild(opt);
           }
         });
+
         render();
       } catch (e) {
         document.getElementById('estado').textContent = 'Error cargando datos: ' + e.message;
@@ -129,51 +187,94 @@
       });
     }
 
+    function actualizarBotonesRapidos() {
+      document.querySelectorAll('.btn-desc').forEach(btn => {
+        const val = Number(btn.dataset.desc);
+        btn.classList.toggle('active', descRapido === val || (val === 70 && soloGangas));
+      });
+      document.getElementById('btnCombos').classList.toggle('active', soloCombos);
+      document.getElementById('btnFavs').classList.toggle('active', soloFavs);
+    }
+
     function render() {
-      const q = document.getElementById('buscar').value.toLowerCase();
+      const q = document.getElementById('buscar').value.trim().toLowerCase();
       const cat = document.getElementById('categoria').value;
       const fue = document.getElementById('fuente').value;
-      const dMin = Number(document.getElementById('descMin').value || 0);
-      const pMax = Number(document.getElementById('precioMax').value || 999999);
+      const dMinVal = document.getElementById('descMin').value;
+      const dMaxVal = document.getElementById('descMax').value;
+      const pMinVal = document.getElementById('precioMin').value;
+      const pMaxVal = document.getElementById('precioMax').value;
+
+      const dMinInput = dMinVal === '' ? 0 : Number(dMinVal);
+      const dMin = Math.max(dMinInput, descRapido, soloGangas ? 70 : 0);
+      const dMax = dMaxVal === '' ? 100 : Number(dMaxVal);
+      const pMin = pMinVal === '' ? 0 : Number(pMinVal);
+      const pMax = pMaxVal === '' ? Infinity : Number(pMaxVal);
       const ord = document.getElementById('orden').value;
       const favs = getFavs();
 
-      let filtradas = todas.filter(o =>
-        (!q || (o.titulo || '').toLowerCase().includes(q)) &&
-        (!cat || o.categoria === cat) &&
-        (!fue || o.fuente === fue) &&
-        (Number(o.descuento || 0) >= dMin) &&
-        (Number(o.precio || 0) <= pMax) &&
-        (!soloFavs || favs.includes(o.url)) &&
-        (!soloGangas || Number(o.descuento || 0) >= 70)
-      );
-      if (ord === 'desc') filtradas.sort((a, b) => (b.descuento || 0) - (a.descuento || 0));
-      if (ord === 'precio_asc') filtradas.sort((a, b) => (a.precio || 0) - (b.precio || 0));
+      let filtradas = todas.filter(o => {
+        const desc = Number(o.descuento || 0);
+        const precio = Number(o.precio || 0);
+        const matchCat = !cat || (cat === '__combos__' ? esComboItem(o) : o.categoria === cat);
+        const matchCombos = !soloCombos || esComboItem(o);
+        return (
+          (!q || (o.titulo || '').toLowerCase().includes(q) || (o.fuente || '').toLowerCase().includes(q)) &&
+          matchCat &&
+          matchCombos &&
+          (!fue || o.fuente === fue) &&
+          (desc >= dMin && desc <= dMax) &&
+          (precio >= pMin && precio <= pMax) &&
+          (!soloFavs || favs.includes(o.url))
+        );
+      });
 
+      if (ord === 'desc') {
+        filtradas.sort((a, b) => (Number(b.descuento || 0) - Number(a.descuento || 0)) || (Number(a.precio || 0) - Number(b.precio || 0)));
+      } else if (ord === 'precio_asc') {
+        filtradas.sort((a, b) => (Number(a.precio || 0) - Number(b.precio || 0)) || (Number(b.descuento || 0) - Number(a.descuento || 0)));
+      } else if (ord === 'reciente') {
+        filtradas.sort((a, b) => String(b.fecha || '').localeCompare(String(a.fecha || '')));
+      }
+
+      actualizarBotonesRapidos();
       document.getElementById('estado').textContent = `Mostrando ${filtradas.length} de ${todas.length} ofertas`;
-      document.getElementById('grid').innerHTML = filtradas.map((o, i) => `
+
+      if (!filtradas.length) {
+        document.getElementById('grid').innerHTML = '<div class="vacio">No hay ofertas que coincidan con los filtros actuales. Prueba ajustar o limpiar los filtros.</div>';
+        window._filtradas = [];
+        return;
+      }
+
+      document.getElementById('grid').innerHTML = filtradas.map((o, i) => {
+        const tipo = tipoPrecioItem(o);
+        const imgOk = o.imagen && /^https?:\/\//i.test(o.imagen);
+        const hrefOk = o.url && /^https?:\/\//i.test(o.url) ? esc(o.url) : '#';
+        return `
         <div class="card">
           <div>
-            ${o.imagen && /^https?:\/\//i.test(o.imagen) ? `<img class="prod-img" src="${o.imagen}" alt="producto" loading="lazy" onerror="this.style.display='none'">` : ''}
-            <div>
-              <span class="badge fuente">${o.fuente}</span>
-              <span class="badge">-${o.descuento || 0}%</span>
-              ${o.es_combo ? '<span class="badge combo">Combo</span>' : ''}
-              ${o.solo_tarjeta ? '<span class="badge tarjeta">💳 Tarjeta</span>' : ''}
+            ${imgOk ? `<img class="prod-img" src="${esc(o.imagen)}" alt="producto" loading="lazy" onerror="this.style.display='none'">` : ''}
+            <div class="badges">
+              <span class="badge fuente">${esc(o.fuente)}</span>
+              <span class="badge">-${Number(o.descuento || 0)}%</span>
+              ${esComboItem(o) ? '<span class="badge combo">🔥 COMBO/PACK</span>' : ''}
+              ${tipo === 'tarjeta' ? '<span class="badge tarjeta">💳 Con tarjeta</span>' : ''}
+              ${tipo === 'online' ? '<span class="badge online">🌐 Precio online</span>' : ''}
             </div>
-            <div class="titulo">${o.titulo}</div>
+            <div class="titulo">${esc(o.titulo)}</div>
           </div>
           <div>
             <div class="precio">S/ ${Number(o.precio).toFixed(2)}</div>
-            <div class="hist">${o.categoria || '-'} · Máx: S/ ${Number(o.precio_max_hist || o.precio).toFixed(2)}</div>
+            <div class="hist">${esc(o.categoria || '-')} · Máx: S/ ${Number(o.precio_max_hist || o.precio).toFixed(2)}</div>
             <div class="acciones">
-              <a class="btn" href="${o.url}" target="_blank" rel="noopener">Ver oferta</a>
-              <button class="btn-sec" onclick="verHistorial(${i})">📈</button>
-              <button class="btn-sec" onclick="toggleFav(${i})">${favs.includes(o.url) ? '⭐' : '☆'}</button>
+              <a class="btn" href="${hrefOk}" target="_blank" rel="noopener">Ver oferta</a>
+              <button type="button" class="btn-sec" onclick="verHistorial(${i})">📈</button>
+              <button type="button" class="btn-sec" onclick="toggleFav(${i})">${favs.includes(o.url) ? '⭐' : '☆'}</button>
             </div>
           </div>
         </div>
-      `).join('');
+      `;
+      }).join('');
 
       window._filtradas = filtradas;
     }
@@ -188,22 +289,57 @@
       const o = window._filtradas[idx];
       if (o) _origFav(o.url);
     };
-    ['buscar', 'descMin', 'precioMax'].forEach(id => {
+
+    document.querySelectorAll('.btn-desc').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const val = Number(btn.dataset.desc);
+        if (descRapido === val) {
+          descRapido = 0;
+          soloGangas = false;
+        } else {
+          descRapido = val;
+          soloGangas = val === 70;
+        }
+        render();
+      });
+    });
+
+    ['buscar', 'descMin', 'descMax', 'precioMin', 'precioMax'].forEach(id => {
       document.getElementById(id).addEventListener('input', render);
     });
     ['categoria', 'fuente', 'orden'].forEach(id => {
       document.getElementById(id).addEventListener('change', render);
     });
-    document.getElementById('btnFavs').addEventListener('click', (e) => {
+
+    document.getElementById('btnCombos').addEventListener('click', () => {
+      soloCombos = !soloCombos;
+      if (soloCombos && document.getElementById('categoria').value === '__combos__') {
+        document.getElementById('categoria').value = '';
+      }
+      render();
+    });
+
+    document.getElementById('btnFavs').addEventListener('click', () => {
       soloFavs = !soloFavs;
-      e.currentTarget.classList.toggle('active', soloFavs);
       render();
     });
-    document.getElementById('btnGangas').addEventListener('click', (e) => {
-      soloGangas = !soloGangas;
-      e.currentTarget.classList.toggle('active', soloGangas);
+
+    document.getElementById('btnLimpiar').addEventListener('click', () => {
+      document.getElementById('buscar').value = '';
+      document.getElementById('categoria').value = '';
+      document.getElementById('fuente').value = '';
+      document.getElementById('descMin').value = '';
+      document.getElementById('descMax').value = '';
+      document.getElementById('precioMin').value = '';
+      document.getElementById('precioMax').value = '';
+      document.getElementById('orden').value = 'desc';
+      soloFavs = false;
+      soloCombos = false;
+      soloGangas = false;
+      descRapido = 0;
       render();
     });
+
     cargar();
   </script>
 </body>

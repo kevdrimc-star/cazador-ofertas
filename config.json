@@ -1,20 +1,26 @@
 {
   "descuento_minimo_porcentaje": 20,
+  "precio_maximo_global": 350,
+  "limite_ofertas": 1000,
   "productos_clave": [
     {
       "nombre": "Bloqueador solar",
       "keywords": ["bloqueador solar", "protector solar"],
-      "precio_maximo": 150
+      "precio_maximo": 150,
+      "precio_maximo_combo": 200,
+      "ahorro_minimo_soles": 0
     },
     {
       "nombre": "Desodorante",
       "keywords": ["desodorante", "antitranspirante"],
-      "precio_maximo": 100
+      "precio_maximo": 100,
+      "ahorro_minimo_soles": 5
     },
     {
       "nombre": "Zapatillas",
       "keywords": ["zapatillas", "zapatillas urbanas"],
-      "precio_maximo": 250
+      "precio_maximo": 350,
+      "ahorro_minimo_soles": 15
     }
   ]
 }
