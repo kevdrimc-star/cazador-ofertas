@@ -13197,6 +13197,10 @@
     {
       "fecha": "2026-12-21",
       "precio": 131.92
+    },
+    {
+      "fecha": "2026-12-22",
+      "precio": 131.92
     }
   ],
   "https://knasta.pe/visit?retail=plazavea&id=102348594&url=https%3A%2F%2Fwww.plazavea.com.pe%2Fprotector-solar-eucerin-solar-face-ultra-100-fps-50-102348594%2Fp&pos=10": [
@@ -17767,6 +17771,10 @@
     {
       "fecha": "2026-12-21",
       "precio": 34.9
+    },
+    {
+      "fecha": "2026-12-22",
+      "precio": 34.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151124131/zapatilla-plataforma-mujer-redwood/151124160?exp=tottus": [
@@ -17788,6 +17796,10 @@
     },
     {
       "fecha": "2026-12-21",
+      "precio": 54.9
+    },
+    {
+      "fecha": "2026-12-22",
       "precio": 54.9
     }
   ],
@@ -18115,6 +18127,10 @@
     {
       "fecha": "2026-12-21",
       "precio": 44.9
+    },
+    {
+      "fecha": "2026-12-22",
+      "precio": 44.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151141508/zapatilla-urbana-hombre-redwood/151141511?exp=tottus": [
@@ -18138,6 +18154,10 @@
     },
     {
       "fecha": "2026-12-21",
+      "precio": 24.9
+    },
+    {
+      "fecha": "2026-12-22",
       "precio": 24.9
     }
   ],
@@ -20358,6 +20378,10 @@
   "https://tottus.falabella.com.pe/tottus-pe/product/151141335/zapatillas-sport-nina-redwood/151141332?exp=tottus": [
     {
       "fecha": "2026-12-21",
+      "precio": 24.9
+    },
+    {
+      "fecha": "2026-12-22",
       "precio": 24.9
     }
   ],
@@ -22739,6 +22763,10 @@
     {
       "fecha": "2026-12-21",
       "precio": 34.9
+    },
+    {
+      "fecha": "2026-12-22",
+      "precio": 34.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151141230/zapatilla-casual-hombre-redwood/151140873?exp=tottus": [
@@ -22750,6 +22778,10 @@
   "https://tottus.falabella.com.pe/tottus-pe/product/151140968/zapatilla-chunky-hombre-redwood/151141278?exp=tottus": [
     {
       "fecha": "2026-12-21",
+      "precio": 54.9
+    },
+    {
+      "fecha": "2026-12-22",
       "precio": 54.9
     }
   ],
@@ -23345,6 +23377,48 @@
     {
       "fecha": "2026-12-22",
       "precio": 94.4
+    }
+  ],
+  "https://knasta.pe/detail/plazavea/100594484/desodorante-para-calzado-desinfectante-santiago-frasco-80ml?q=desodorante": [
+    {
+      "fecha": "2026-12-22",
+      "precio": 8.8
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/153462458/zapatillas-deportivas-hombre/153462269?exp=tottus": [
+    {
+      "fecha": "2026-12-22",
+      "precio": 39.9
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/151115536/zapatilla-relax-nina-redwood/151115546?exp=tottus": [
+    {
+      "fecha": "2026-12-22",
+      "precio": 19.9
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/153462634/zapatillas-deportivas-nina/153462486?exp=tottus": [
+    {
+      "fecha": "2026-12-22",
+      "precio": 34.9
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/150853933/zapatilla-urbana-hombre-redwood/150853970?exp=tottus": [
+    {
+      "fecha": "2026-12-22",
+      "precio": 44.9
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/151141230/zapatilla-casual-hombre-redwood/151141397?exp=tottus": [
+    {
+      "fecha": "2026-12-22",
+      "precio": 49.9
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/151140714/zapatilla-sport-hombre-redwood/151140897?exp=tottus": [
+    {
+      "fecha": "2026-12-22",
+      "precio": 54.9
     }
   ]
 }
