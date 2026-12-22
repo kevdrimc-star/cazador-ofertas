@@ -21227,6 +21227,10 @@
     {
       "fecha": "2026-12-22",
       "precio": 83.3
+    },
+    {
+      "fecha": "2026-12-22",
+      "precio": 83.9
     }
   ],
   "https://inkafarma.pe/producto/bloqueador-solar-sport-fps-100-non-sun/093433": [
@@ -22763,6 +22767,10 @@
     {
       "fecha": "2026-12-21",
       "precio": 34.9
+    },
+    {
+      "fecha": "2026-12-22",
+      "precio": 34.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151116740/zapatilla-relax-nino-redwood/151116787?exp=tottus": [
@@ -23909,6 +23917,48 @@
     {
       "fecha": "2026-12-22",
       "precio": 71.95
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/127908440/jabon-protex-nutri-protect-vitamina-e-barra-empaque-3-und-110-g/127908441?exp=tottus": [
+    {
+      "fecha": "2026-12-22",
+      "precio": 10.69
+    }
+  ],
+  "https://www.nike.com.pe/inglaterra-energy-pantalones-de-futbol-nike-dri-fit-de-tejido-woven-para-hombre/IH1880-451.html": [
+    {
+      "fecha": "2026-12-22",
+      "precio": 161.95
+    }
+  ],
+  "https://www.nike.com.pe/nike-air-open-hem-fleece-pants-pantalones-de-tejido-fleece-con-dobladillo-abierto-para-hombre/IF1284-011.html": [
+    {
+      "fecha": "2026-12-22",
+      "precio": 209.93
+    }
+  ],
+  "https://www.nike.com.pe/nike-air-force-1-zapatillas-para-ninos-grandes/CT3839-018.html": [
+    {
+      "fecha": "2026-12-22",
+      "precio": 300.93
+    }
+  ],
+  "https://www.nike.com.pe/nike-air-force-1-zapatillas-para-nino-grande/CT3839-100.html": [
+    {
+      "fecha": "2026-12-22",
+      "precio": 300.93
+    }
+  ],
+  "https://www.nike.com.pe/nike-jr.-mercurial-vapor%C2%A016%C2%A0academy-zapatillas-de-futbol-para-terrenos-multiples-de-corte-low-para-ninos-grandes/FQ8392-446.html": [
+    {
+      "fecha": "2026-12-22",
+      "precio": 134.95
+    }
+  ],
+  "https://www.nike.com.pe/nike-jr.-mercurial-vapor-16-academy-chimpunes-de-futbol-mg-de-corte-bajo-para-ninos-grandes/FQ8392-300.html": [
+    {
+      "fecha": "2026-12-22",
+      "precio": 134.95
     }
   ]
 }
