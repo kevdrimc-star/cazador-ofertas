@@ -15101,6 +15101,10 @@
     {
       "fecha": "2026-12-21",
       "precio": 34.9
+    },
+    {
+      "fecha": "2026-12-22",
+      "precio": 34.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/153462491/zapatillas-deportivas-nino/153462493?exp=tottus": [
@@ -17894,6 +17898,10 @@
     },
     {
       "fecha": "2026-12-21",
+      "precio": 34.9
+    },
+    {
+      "fecha": "2026-12-22",
       "precio": 34.9
     }
   ],
@@ -23777,6 +23785,78 @@
     {
       "fecha": "2026-12-22",
       "precio": 34.9
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/150855759/zapatilla-lona-macrame-bebe-nina-redwood/150855691?exp=tottus": [
+    {
+      "fecha": "2026-12-22",
+      "precio": 12.9
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/151115536/zapatilla-relax-nina-redwood/151115542?exp=tottus": [
+    {
+      "fecha": "2026-12-22",
+      "precio": 19.9
+    }
+  ],
+  "https://inkafarma.pe/producto/antitranspirante-secret-clinical-strength-clean/095460": [
+    {
+      "fecha": "2026-12-22",
+      "precio": 18.4
+    }
+  ],
+  "https://www.nike.com.pe/jordan-brooklyn-polera-con-capucha-sin-cierre-de-tejido-fleece-para-hombre/IM8993-010.html": [
+    {
+      "fecha": "2026-12-22",
+      "precio": 209.93
+    }
+  ],
+  "https://www.nike.com.pe/jordan-brooklyn-camiseta-realtree-para-hombre/IM9869-100.html": [
+    {
+      "fecha": "2026-12-22",
+      "precio": 269.91
+    }
+  ],
+  "https://www.nike.com.pe/nike-united-jr-mercurial-superfly-10-academy-zapatillas-de-futbol-para-terrenos-multiples-high-para-ninos-grandes/IO8468-661.html": [
+    {
+      "fecha": "2026-12-22",
+      "precio": 166.45
+    }
+  ],
+  "https://www.nike.com.pe/nike-free-ride-zapatillas-de-correr-para-ninos-grandes/IO1642-008.html": [
+    {
+      "fecha": "2026-12-22",
+      "precio": 296.91
+    }
+  ],
+  "https://www.nike.com.pe/nike-free-ride-zapatillas-de-correr-para-ninos-grandes/IO1642-300.html": [
+    {
+      "fecha": "2026-12-22",
+      "precio": 296.91
+    }
+  ],
+  "https://www.nike.com.pe/nike-phantom6-low-club-chimpunes-de-futbol-para-terrenos-multiples/IQ2161-900.html": [
+    {
+      "fecha": "2026-12-22",
+      "precio": 130.45
+    }
+  ],
+  "https://www.nike.com.pe/nike-tennis-essential-zapatillas-para-ninos-grandes/IQ3213-100.html": [
+    {
+      "fecha": "2026-12-22",
+      "precio": 103.45
+    }
+  ],
+  "https://www.nike.com.pe/nike-tennis-essential-zapatillas-para-ninos-grandes/IQ3213-001.html": [
+    {
+      "fecha": "2026-12-22",
+      "precio": 103.45
+    }
+  ],
+  "https://www.nike.com.pe/nike-team-hustle-d-12-zapatillas-para-bebe-e-infantil/IO0284-001.html": [
+    {
+      "fecha": "2026-12-22",
+      "precio": 269.91
     }
   ]
 }
