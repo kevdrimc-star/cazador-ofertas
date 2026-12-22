@@ -15049,6 +15049,10 @@
     {
       "fecha": "2026-12-21",
       "precio": 34.9
+    },
+    {
+      "fecha": "2026-12-22",
+      "precio": 34.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/153462287/zapatillas-deportivas-nino/153462289?exp=tottus": [
@@ -21611,6 +21615,10 @@
     {
       "fecha": "2026-12-21",
       "precio": 26.9
+    },
+    {
+      "fecha": "2026-12-22",
+      "precio": 23.9
     }
   ],
   "https://inkafarma.pe/producto/desodorante-spray-aclarado-natural-nivea/004587": [
@@ -21675,6 +21683,10 @@
     {
       "fecha": "2026-12-22",
       "precio": 25.9
+    },
+    {
+      "fecha": "2026-12-22",
+      "precio": 25.5
     }
   ],
   "https://inkafarma.pe/producto/drysol-locion-antitranspirante/132102": [
@@ -23605,6 +23617,48 @@
     {
       "fecha": "2026-12-22",
       "precio": 24.9
+    }
+  ],
+  "https://knasta.pe/detail/metro/32364/protector-solar-banana-boat-dry-balance-sport-fps50-180ml?q=protector+solar": [
+    {
+      "fecha": "2026-12-22",
+      "precio": 13.98
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/151115469/zapatilla-deportiva-hombre-redwood/151115668?exp=tottus": [
+    {
+      "fecha": "2026-12-22",
+      "precio": 34.9
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/153462458/zapatillas-deportivas-hombre/153462535?exp=tottus": [
+    {
+      "fecha": "2026-12-22",
+      "precio": 39.9
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/150855759/zapatilla-lona-macrame-bebe-nina-redwood/150855794?exp=tottus": [
+    {
+      "fecha": "2026-12-22",
+      "precio": 12.9
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/151141108/zapatilla-casual-bebe-nino-redwood/151140787?exp=tottus": [
+    {
+      "fecha": "2026-12-22",
+      "precio": 34.9
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/153462634/zapatillas-deportivas-nina/153462279?exp=tottus": [
+    {
+      "fecha": "2026-12-22",
+      "precio": 34.9
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/151140908/zapatilla-sport-hombre-redwood/151141282?exp=tottus": [
+    {
+      "fecha": "2026-12-22",
+      "precio": 54.9
     }
   ]
 }
