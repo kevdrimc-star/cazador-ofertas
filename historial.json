@@ -4051,6 +4051,10 @@
     {
       "fecha": "2026-12-21",
       "precio": 41.1
+    },
+    {
+      "fecha": "2026-12-22",
+      "precio": 41.1
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/135833012/crema-corporal-portugal-quinua-avena-envase-450-g/135833013?exp=tottus": [
@@ -4101,6 +4105,10 @@
     {
       "fecha": "2026-12-21",
       "precio": 23.2
+    },
+    {
+      "fecha": "2026-12-22",
+      "precio": 23.2
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/117780226/locion-corporal-nivea-cerezaella-ml/117780227?exp=tottus": [
@@ -4121,6 +4129,10 @@
     {
       "fecha": "2026-12-21",
       "precio": 44.2
+    },
+    {
+      "fecha": "2026-12-22",
+      "precio": 44.2
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/113715303/crema-facial-teatrical-antiarrugas-celulas-madre-envase-100-g/113715304?exp=tottus": [
@@ -4130,6 +4142,10 @@
     },
     {
       "fecha": "2026-12-21",
+      "precio": 21.5
+    },
+    {
+      "fecha": "2026-12-22",
       "precio": 21.5
     }
   ],
@@ -4141,6 +4157,10 @@
     {
       "fecha": "2026-12-21",
       "precio": 32.6
+    },
+    {
+      "fecha": "2026-12-22",
+      "precio": 32.6
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/136002670/fluido-solar-nivea-sun-envase-40-ml/136002671?exp=tottus": [
@@ -4150,6 +4170,10 @@
     },
     {
       "fecha": "2026-12-21",
+      "precio": 47.94
+    },
+    {
+      "fecha": "2026-12-22",
       "precio": 47.94
     }
   ],
@@ -4171,6 +4195,10 @@
     {
       "fecha": "2026-12-21",
       "precio": 36.7
+    },
+    {
+      "fecha": "2026-12-22",
+      "precio": 36.7
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/115366353/crema-nivea-manos-envase-30-ml/115366355?exp=tottus": [
@@ -4190,6 +4218,10 @@
     },
     {
       "fecha": "2026-12-21",
+      "precio": 14.29
+    },
+    {
+      "fecha": "2026-12-22",
       "precio": 14.29
     }
   ],
@@ -14847,6 +14879,10 @@
     {
       "fecha": "2026-12-20",
       "precio": 34.9
+    },
+    {
+      "fecha": "2026-12-22",
+      "precio": 34.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/153461439/zapatillas-deportivas-nino/153461441?exp=tottus": [
@@ -17613,6 +17649,10 @@
     {
       "fecha": "2026-12-20",
       "precio": 34.9
+    },
+    {
+      "fecha": "2026-12-22",
+      "precio": 34.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/153462458/zapatillas-deportivas-hombre/153462633?exp=tottus": [
@@ -17700,6 +17740,10 @@
     },
     {
       "fecha": "2026-12-21",
+      "precio": 19.9
+    },
+    {
+      "fecha": "2026-12-22",
       "precio": 19.9
     }
   ],
@@ -20197,6 +20241,10 @@
     {
       "fecha": "2026-12-21",
       "precio": 34.9
+    },
+    {
+      "fecha": "2026-12-22",
+      "precio": 34.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151141335/zapatillas-sport-nina-redwood/151141332?exp=tottus": [
@@ -20569,11 +20617,19 @@
     {
       "fecha": "2026-12-21",
       "precio": 219.0
+    },
+    {
+      "fecha": "2026-12-22",
+      "precio": 219.0
     }
   ],
   "https://pe.puma.com/pd/zapatillas-caven-iii-plus-gamuza-unisex/404491.html?color=05": [
     {
       "fecha": "2026-12-21",
+      "precio": 279.0
+    },
+    {
+      "fecha": "2026-12-22",
       "precio": 279.0
     }
   ],
@@ -20599,11 +20655,19 @@
     {
       "fecha": "2026-12-21",
       "precio": 229.0
+    },
+    {
+      "fecha": "2026-12-22",
+      "precio": 229.0
     }
   ],
   "https://pe.puma.com/pd/zapatillas-para-ninos-puma-rickie/391327.html?color=01": [
     {
       "fecha": "2026-12-21",
+      "precio": 139.0
+    },
+    {
+      "fecha": "2026-12-22",
       "precio": 139.0
     }
   ],
@@ -20611,17 +20675,29 @@
     {
       "fecha": "2026-12-21",
       "precio": 229.0
+    },
+    {
+      "fecha": "2026-12-22",
+      "precio": 229.0
     }
   ],
   "https://pe.puma.com/pd/zapatillas-para-bebes-puma-rickie/391328.html?color=01": [
     {
       "fecha": "2026-12-21",
       "precio": 119.0
+    },
+    {
+      "fecha": "2026-12-22",
+      "precio": 119.0
     }
   ],
   "https://pe.puma.com/pd/zapatillas-para-juniors-rickie/384311.html?color=01": [
     {
       "fecha": "2026-12-21",
+      "precio": 159.0
+    },
+    {
+      "fecha": "2026-12-22",
       "precio": 159.0
     }
   ],
@@ -22115,6 +22191,10 @@
     {
       "fecha": "2026-12-21",
       "precio": 24.9
+    },
+    {
+      "fecha": "2026-12-22",
+      "precio": 24.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151115536/zapatilla-relax-nina-redwood/151115555?exp=tottus": [
@@ -22833,6 +22913,24 @@
     {
       "fecha": "2026-12-22",
       "precio": 12.5
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/150855759/zapatilla-lona-macrame-bebe-nina-redwood/150855964?exp=tottus": [
+    {
+      "fecha": "2026-12-22",
+      "precio": 12.9
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/151115536/zapatilla-relax-nina-redwood/151115623?exp=tottus": [
+    {
+      "fecha": "2026-12-22",
+      "precio": 19.9
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/151141108/zapatilla-casual-bebe-nino-redwood/151140801?exp=tottus": [
+    {
+      "fecha": "2026-12-22",
+      "precio": 34.9
     }
   ]
 }
