@@ -20959,6 +20959,10 @@
     {
       "fecha": "2026-12-21",
       "precio": 12.9
+    },
+    {
+      "fecha": "2026-12-22",
+      "precio": 12.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151141335/zapatillas-sport-nina-redwood/151141066?exp=tottus": [
@@ -21087,6 +21091,10 @@
     {
       "fecha": "2026-12-21",
       "precio": 92.3
+    },
+    {
+      "fecha": "2026-12-22",
+      "precio": 93.9
     }
   ],
   "https://inkafarma.pe/producto/protector-solar-bioderma-photoderm-xdefense-ultra-fluido-spf50/079630": [
@@ -22345,6 +22353,10 @@
     {
       "fecha": "2026-12-21",
       "precio": 147.0
+    },
+    {
+      "fecha": "2026-12-22",
+      "precio": 147.0
     }
   ],
   "https://inkafarma.pe/producto/crema-antitranspirante-secret-clinical-strength-powder-protect/071301": [
@@ -23170,6 +23182,10 @@
   "https://inkafarma.pe/producto/antitranspirante-spray-dove-tono-uniforme-150-ml/065170": [
     {
       "fecha": "2026-12-21",
+      "precio": 14.5
+    },
+    {
+      "fecha": "2026-12-22",
       "precio": 14.5
     }
   ],
@@ -24051,6 +24067,42 @@
     {
       "fecha": "2026-12-22",
       "precio": 75.8
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/151141335/zapatillas-sport-nina-redwood/151141083?exp=tottus": [
+    {
+      "fecha": "2026-12-22",
+      "precio": 24.9
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/151115536/zapatilla-relax-nina-redwood/151115661?exp=tottus": [
+    {
+      "fecha": "2026-12-22",
+      "precio": 19.9
+    }
+  ],
+  "https://inkafarma.pe/producto/protector-solar-la-roche-posay-anthelios-uv-air-50/079401": [
+    {
+      "fecha": "2026-12-22",
+      "precio": 78.6
+    }
+  ],
+  "https://inkafarma.pe/producto/protector-solar-facial-loreal-paris-skin-care-uv/036731": [
+    {
+      "fecha": "2026-12-22",
+      "precio": 55.0
+    }
+  ],
+  "https://inkafarma.pe/producto/desodorante-antitranspirante-roll-on-nivea-para-ho/003408": [
+    {
+      "fecha": "2026-12-22",
+      "precio": 11.9
+    }
+  ],
+  "https://inkafarma.pe/producto/desodorante-body-spray-old-spice-wolfthorn/009465": [
+    {
+      "fecha": "2026-12-22",
+      "precio": 13.9
     }
   ]
 }
