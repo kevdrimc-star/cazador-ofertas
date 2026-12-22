@@ -16773,6 +16773,10 @@
     {
       "fecha": "2026-12-21",
       "precio": 24.9
+    },
+    {
+      "fecha": "2026-12-22",
+      "precio": 24.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/126533040/SETX4-MUGS-CERAMICA-BASIC/126533041?exp=tottus": [
@@ -18141,6 +18145,10 @@
     {
       "fecha": "2026-12-21",
       "precio": 44.9
+    },
+    {
+      "fecha": "2026-12-22",
+      "precio": 44.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151141076/zapatilla-urbana-hombre-redwood/151140784?exp=tottus": [
@@ -18252,6 +18260,10 @@
     },
     {
       "fecha": "2026-12-21",
+      "precio": 54.9
+    },
+    {
+      "fecha": "2026-12-22",
       "precio": 54.9
     }
   ],
@@ -18748,6 +18760,10 @@
     },
     {
       "fecha": "2026-12-21",
+      "precio": 34.9
+    },
+    {
+      "fecha": "2026-12-22",
       "precio": 34.9
     }
   ],
@@ -21231,6 +21247,10 @@
     {
       "fecha": "2026-12-22",
       "precio": 83.9
+    },
+    {
+      "fecha": "2026-12-22",
+      "precio": 83.3
     }
   ],
   "https://inkafarma.pe/producto/bloqueador-solar-sport-fps-100-non-sun/093433": [
@@ -22357,6 +22377,10 @@
     {
       "fecha": "2026-12-21",
       "precio": 24.9
+    },
+    {
+      "fecha": "2026-12-22",
+      "precio": 24.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151115536/zapatilla-relax-nina-redwood/151115655?exp=tottus": [
@@ -22450,6 +22474,10 @@
   "https://tottus.falabella.com.pe/tottus-pe/product/151140399/zapatilla-urbana-nina-redwood/151140352?exp=tottus": [
     {
       "fecha": "2026-12-21",
+      "precio": 24.9
+    },
+    {
+      "fecha": "2026-12-22",
       "precio": 24.9
     }
   ],
@@ -22966,6 +22994,10 @@
   "https://tottus.falabella.com.pe/tottus-pe/product/151141108/zapatilla-casual-bebe-nino-redwood/151141115?exp=tottus": [
     {
       "fecha": "2026-12-21",
+      "precio": 34.9
+    },
+    {
+      "fecha": "2026-12-22",
       "precio": 34.9
     }
   ],
@@ -23959,6 +23991,66 @@
     {
       "fecha": "2026-12-22",
       "precio": 134.95
+    }
+  ],
+  "https://knasta.pe/detail/platanitos/2026031106401879815/adidas-zapatillas-de-futbol-unisex-predator-club-tf?q=zapatillas": [
+    {
+      "fecha": "2026-12-22",
+      "precio": 51.8
+    }
+  ],
+  "https://knasta.pe/detail/platanitos/2026082020072415280/adidas-zapatillas-urbanas-hombre-courtwave?q=zapatillas": [
+    {
+      "fecha": "2026-12-22",
+      "precio": 91.6
+    }
+  ],
+  "https://knasta.pe/detail/platanitos/2026031106424898765/adidas-zapatillas-urbanas-hombre-lightblaze?q=zapatillas": [
+    {
+      "fecha": "2026-12-22",
+      "precio": 37.9
+    }
+  ],
+  "https://knasta.pe/detail/platanitos/2026082020072415280/adidas-zapatillas-urbanas-hombre-courtwave?q=zapatillas+urbanas": [
+    {
+      "fecha": "2026-12-22",
+      "precio": 91.6
+    }
+  ],
+  "https://knasta.pe/detail/platanitos/2026031106424898765/adidas-zapatillas-urbanas-hombre-lightblaze?q=zapatillas+urbanas": [
+    {
+      "fecha": "2026-12-22",
+      "precio": 37.9
+    }
+  ],
+  "https://knasta.pe/detail/platanitos/2024121923045044629/adidas-zapatillas-urbanas-unisex-hoops-40?q=zapatillas+urbanas": [
+    {
+      "fecha": "2026-12-22",
+      "precio": 49.8
+    }
+  ],
+  "https://knasta.pe/detail/platanitos/2026082020071412505/adidas-zapatillas-urbanas-hombre-x-plrpath?q=zapatillas+urbanas": [
+    {
+      "fecha": "2026-12-22",
+      "precio": 22.9
+    }
+  ],
+  "https://knasta.pe/detail/platanitos/2026082020072415217/adidas-zapatillas-urbanas-hombre-courtwave?q=zapatillas+urbanas": [
+    {
+      "fecha": "2026-12-22",
+      "precio": 68.7
+    }
+  ],
+  "https://knasta.pe/detail/platanitos/2026091616530238325/adidas-zapatillas-urbanas-hombre-streettalk?q=zapatillas+urbanas": [
+    {
+      "fecha": "2026-12-22",
+      "precio": 62.7
+    }
+  ],
+  "https://knasta.pe/detail/platanitos/2026031106424898804/adidas-zapatillas-urbanas-hombre-lightblaze?q=zapatillas+urbanas": [
+    {
+      "fecha": "2026-12-22",
+      "precio": 75.8
     }
   ]
 }
