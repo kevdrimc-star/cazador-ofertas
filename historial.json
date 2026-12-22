@@ -15033,6 +15033,10 @@
     {
       "fecha": "2026-12-21",
       "precio": 34.9
+    },
+    {
+      "fecha": "2026-12-22",
+      "precio": 34.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/153461411/zapatillas-deportivas-nino/153461412?exp=tottus": [
@@ -18746,6 +18750,10 @@
     },
     {
       "fecha": "2026-12-21",
+      "precio": 39.9
+    },
+    {
+      "fecha": "2026-12-22",
       "precio": 39.9
     }
   ],
@@ -23757,6 +23765,18 @@
     {
       "fecha": "2026-12-22",
       "precio": 54.9
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/151141335/zapatillas-sport-nina-redwood/151141117?exp=tottus": [
+    {
+      "fecha": "2026-12-22",
+      "precio": 24.9
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/153462634/zapatillas-deportivas-nina/153462638?exp=tottus": [
+    {
+      "fecha": "2026-12-22",
+      "precio": 34.9
     }
   ]
 }
