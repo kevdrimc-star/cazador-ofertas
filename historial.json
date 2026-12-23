@@ -15003,6 +15003,10 @@
     {
       "fecha": "2026-12-22",
       "precio": 12.9
+    },
+    {
+      "fecha": "2026-12-23",
+      "precio": 12.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151115541/zapatilla-relax-pasador-mujer-redwood/151115571?exp=tottus": [
@@ -15032,6 +15036,10 @@
     },
     {
       "fecha": "2026-12-21",
+      "precio": 19.9
+    },
+    {
+      "fecha": "2026-12-23",
       "precio": 19.9
     }
   ],
@@ -15299,6 +15307,10 @@
     {
       "fecha": "2026-12-22",
       "precio": 34.9
+    },
+    {
+      "fecha": "2026-12-23",
+      "precio": 34.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/153462574/zapatillas-deportivas-nino/153462575?exp=tottus": [
@@ -15394,6 +15406,10 @@
     },
     {
       "fecha": "2026-12-21",
+      "precio": 34.9
+    },
+    {
+      "fecha": "2026-12-23",
       "precio": 34.9
     }
   ],
@@ -18430,6 +18446,10 @@
     },
     {
       "fecha": "2026-12-21",
+      "precio": 34.9
+    },
+    {
+      "fecha": "2026-12-23",
       "precio": 34.9
     }
   ],
@@ -24451,6 +24471,10 @@
     {
       "fecha": "2026-12-22",
       "precio": 34.9
+    },
+    {
+      "fecha": "2026-12-23",
+      "precio": 34.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151141335/zapatillas-sport-nina-redwood/151141450?exp=tottus": [
@@ -25899,6 +25923,30 @@
     {
       "fecha": "2026-12-23",
       "precio": 54.9
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/151141108/zapatilla-casual-bebe-nino-redwood/151141323?exp=tottus": [
+    {
+      "fecha": "2026-12-23",
+      "precio": 34.9
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/153462634/zapatillas-deportivas-nina/153462563?exp=tottus": [
+    {
+      "fecha": "2026-12-23",
+      "precio": 34.9
+    }
+  ],
+  "https://inkafarma.pe/producto/protector-solar-facial-ponds-uv-miracle-50-fps/080032": [
+    {
+      "fecha": "2026-12-23",
+      "precio": 35.0
+    }
+  ],
+  "https://inkafarma.pe/producto/antitranspirante-dermoaclarant-en-spray-dove-48-ho/011640": [
+    {
+      "fecha": "2026-12-23",
+      "precio": 14.5
     }
   ]
 }
