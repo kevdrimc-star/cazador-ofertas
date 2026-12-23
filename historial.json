@@ -18739,6 +18739,10 @@
     {
       "fecha": "2026-12-22",
       "precio": 54.9
+    },
+    {
+      "fecha": "2026-12-23",
+      "precio": 54.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/150854071/zapatilla-sport-hombre-redwood/150854317?exp=tottus": [
@@ -23845,6 +23849,10 @@
     {
       "fecha": "2026-12-22",
       "precio": 54.9
+    },
+    {
+      "fecha": "2026-12-23",
+      "precio": 54.9
     }
   ],
   "https://inkafarma.pe/producto/gel-antitranspirante-gillette-cool-wave-clear/431738": [
@@ -26027,6 +26035,24 @@
     {
       "fecha": "2026-12-23",
       "precio": 41.8
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/151140968/zapatilla-chunky-hombre-redwood/151140768?exp=tottus": [
+    {
+      "fecha": "2026-12-23",
+      "precio": 54.9
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/151141230/zapatilla-casual-hombre-redwood/151141241?exp=tottus": [
+    {
+      "fecha": "2026-12-23",
+      "precio": 49.9
+    }
+  ],
+  "https://pe.puma.com/pd/zapatillas-rs-surge-hairy-suede-unisex/404327.html?color=08": [
+    {
+      "fecha": "2026-12-23",
+      "precio": 299.4
     }
   ]
 }
