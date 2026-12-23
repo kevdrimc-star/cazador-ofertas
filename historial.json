@@ -17201,6 +17201,10 @@
     {
       "fecha": "2026-12-22",
       "precio": 24.9
+    },
+    {
+      "fecha": "2026-12-23",
+      "precio": 24.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/126533040/SETX4-MUGS-CERAMICA-BASIC/126533041?exp=tottus": [
@@ -19644,6 +19648,10 @@
     },
     {
       "fecha": "2026-12-22",
+      "precio": 54.9
+    },
+    {
+      "fecha": "2026-12-23",
       "precio": 54.9
     }
   ],
@@ -23863,6 +23871,10 @@
     {
       "fecha": "2026-12-22",
       "precio": 20.9
+    },
+    {
+      "fecha": "2026-12-23",
+      "precio": 20.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/152979922/zapatillas-relax-slip-in-hombre/152979806?exp=tottus": [
@@ -24610,6 +24622,10 @@
   "https://tottus.falabella.com.pe/tottus-pe/product/151141230/zapatilla-casual-hombre-redwood/151140697?exp=tottus": [
     {
       "fecha": "2026-12-22",
+      "precio": 49.9
+    },
+    {
+      "fecha": "2026-12-23",
       "precio": 49.9
     }
   ],
@@ -26053,6 +26069,12 @@
     {
       "fecha": "2026-12-23",
       "precio": 299.4
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/151140399/zapatilla-urbana-nina-redwood/151140410?exp=tottus": [
+    {
+      "fecha": "2026-12-23",
+      "precio": 24.9
     }
   ]
 }
