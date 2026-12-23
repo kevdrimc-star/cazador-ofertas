@@ -5451,6 +5451,10 @@
     {
       "fecha": "2026-12-21",
       "precio": 21.5
+    },
+    {
+      "fecha": "2026-12-23",
+      "precio": 21.3
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/113709610/antitranspirante-en-spray-rexona-active-emotion-envase-250-ml/113709611?exp=tottus": [
@@ -17109,6 +17113,10 @@
     {
       "fecha": "2026-12-22",
       "precio": 49.9
+    },
+    {
+      "fecha": "2026-12-23",
+      "precio": 49.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151124456/zapatilla-sport-mujer-redwood/151124170?exp=tottus": [
@@ -18850,6 +18858,10 @@
     },
     {
       "fecha": "2026-12-21",
+      "precio": 24.9
+    },
+    {
+      "fecha": "2026-12-23",
       "precio": 24.9
     }
   ],
@@ -21687,6 +21699,10 @@
     {
       "fecha": "2026-12-22",
       "precio": 44.9
+    },
+    {
+      "fecha": "2026-12-23",
+      "precio": 44.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151141508/zapatilla-urbana-hombre-redwood/151140800?exp=tottus": [
@@ -21718,6 +21734,10 @@
   "https://tottus.falabella.com.pe/tottus-pe/product/151140968/zapatilla-chunky-hombre-redwood/151141424?exp=tottus": [
     {
       "fecha": "2026-12-21",
+      "precio": 54.9
+    },
+    {
+      "fecha": "2026-12-23",
       "precio": 54.9
     }
   ],
@@ -25973,6 +25993,24 @@
     {
       "fecha": "2026-12-23",
       "precio": 111.9
+    }
+  ],
+  "https://knasta.pe/detail/platanitos/2025091715104113873/skechers-zapatillas-urbanas-hombre-hotshot?q=zapatillas+urbanas": [
+    {
+      "fecha": "2026-12-23",
+      "precio": 51.8
+    }
+  ],
+  "https://knasta.pe/detail/platanitos/2025120420511097716/adidas-zapatillas-urbanas-hombre-runvista?q=zapatillas+urbanas": [
+    {
+      "fecha": "2026-12-23",
+      "precio": 73.8
+    }
+  ],
+  "https://knasta.pe/detail/platanitos/2025102021175803835/skechers-zapatillas-urbanas-hombre-hotshot?q=zapatillas+urbanas": [
+    {
+      "fecha": "2026-12-23",
+      "precio": 41.8
     }
   ]
 }
