@@ -21835,6 +21835,10 @@
     {
       "fecha": "2026-12-22",
       "precio": 93.9
+    },
+    {
+      "fecha": "2026-12-23",
+      "precio": 93.9
     }
   ],
   "https://inkafarma.pe/producto/protector-solar-bioderma-photoderm-xdefense-ultra-fluido-spf50/079630": [
@@ -22195,6 +22199,10 @@
     {
       "fecha": "2026-12-21",
       "precio": 104.9
+    },
+    {
+      "fecha": "2026-12-23",
+      "precio": 104.9
     }
   ],
   "https://inkafarma.pe/producto/desodorante-gel-invisible-secret-powder-cotton/071389": [
@@ -22546,6 +22554,10 @@
     },
     {
       "fecha": "2026-12-22",
+      "precio": 23.9
+    },
+    {
+      "fecha": "2026-12-23",
       "precio": 23.9
     }
   ],
@@ -23364,6 +23376,10 @@
     },
     {
       "fecha": "2026-12-22",
+      "precio": 147.0
+    },
+    {
+      "fecha": "2026-12-23",
       "precio": 147.0
     }
   ],
@@ -24423,11 +24439,19 @@
     {
       "fecha": "2026-12-21",
       "precio": 148.7
+    },
+    {
+      "fecha": "2026-12-23",
+      "precio": 148.7
     }
   ],
   "https://inkafarma.pe/producto/protector-solar-frezyderm-color-velvet-spf50-frasco-50-ml/017417": [
     {
       "fecha": "2026-12-21",
+      "precio": 124.3
+    },
+    {
+      "fecha": "2026-12-23",
       "precio": 124.3
     }
   ],
@@ -24438,6 +24462,10 @@
     },
     {
       "fecha": "2026-12-22",
+      "precio": 14.5
+    },
+    {
+      "fecha": "2026-12-23",
       "precio": 14.5
     }
   ],
@@ -26183,6 +26211,30 @@
     {
       "fecha": "2026-12-23",
       "precio": 99.0
+    }
+  ],
+  "https://knasta.pe/detail/platanitos/2025032419203119179/skechers-zapatillas-urbanas-nina-selectors?q=zapatillas": [
+    {
+      "fecha": "2026-12-23",
+      "precio": 12.9
+    }
+  ],
+  "https://knasta.pe/detail/platanitos/2026031813521108661/skechers-zapatillas-urbanas-nina-bounder?q=zapatillas": [
+    {
+      "fecha": "2026-12-23",
+      "precio": 6.5
+    }
+  ],
+  "https://knasta.pe/detail/platanitos/2025032419203119179/skechers-zapatillas-urbanas-nina-selectors?q=zapatillas+urbanas": [
+    {
+      "fecha": "2026-12-23",
+      "precio": 12.9
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/151140714/zapatilla-sport-hombre-redwood/151140717?exp=tottus": [
+    {
+      "fecha": "2026-12-23",
+      "precio": 54.9
     }
   ]
 }
