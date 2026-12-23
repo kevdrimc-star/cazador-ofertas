@@ -15349,6 +15349,10 @@
     {
       "fecha": "2026-12-22",
       "precio": 34.9
+    },
+    {
+      "fecha": "2026-12-23",
+      "precio": 34.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/153461411/zapatillas-deportivas-nino/153461412?exp=tottus": [
@@ -18338,6 +18342,10 @@
     },
     {
       "fecha": "2026-12-21",
+      "precio": 12.9
+    },
+    {
+      "fecha": "2026-12-23",
       "precio": 12.9
     }
   ],
@@ -21655,6 +21663,10 @@
     {
       "fecha": "2026-12-21",
       "precio": 34.9
+    },
+    {
+      "fecha": "2026-12-23",
+      "precio": 34.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/153462634/zapatillas-deportivas-nina/153462517?exp=tottus": [
@@ -23397,6 +23409,10 @@
     {
       "fecha": "2026-12-21",
       "precio": 19.9
+    },
+    {
+      "fecha": "2026-12-23",
+      "precio": 19.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151140399/zapatilla-urbana-nina-redwood/151140352?exp=tottus": [
@@ -24675,6 +24691,10 @@
     {
       "fecha": "2026-12-22",
       "precio": 34.9
+    },
+    {
+      "fecha": "2026-12-23",
+      "precio": 34.9
     }
   ],
   "https://knasta.pe/detail/platanitos/2026020915495814934/michelin-zapatillas-urbanas-hombre-palermo-ps20?q=zapatillas+urbanas": [
@@ -25947,6 +25967,12 @@
     {
       "fecha": "2026-12-23",
       "precio": 14.5
+    }
+  ],
+  "https://inkafarma.pe/producto/protector-solar-anthelios-uvmune-400-fluido/037009": [
+    {
+      "fecha": "2026-12-23",
+      "precio": 111.9
     }
   ]
 }
