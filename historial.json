@@ -5437,6 +5437,10 @@
     {
       "fecha": "2026-12-21",
       "precio": 13.6
+    },
+    {
+      "fecha": "2026-12-23",
+      "precio": 13.6
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/113930840/antitranspirante-en-spray-rexona-men-v8-envase-250-ml/113930843?exp=tottus": [
@@ -15229,6 +15233,10 @@
     {
       "fecha": "2026-12-21",
       "precio": 34.9
+    },
+    {
+      "fecha": "2026-12-23",
+      "precio": 34.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/153461352/zapatillas-deportivas-nino/153461353?exp=tottus": [
@@ -15258,6 +15266,10 @@
     },
     {
       "fecha": "2026-12-21",
+      "precio": 34.9
+    },
+    {
+      "fecha": "2026-12-23",
       "precio": 34.9
     }
   ],
@@ -17029,6 +17041,10 @@
     {
       "fecha": "2026-12-22",
       "precio": 54.9
+    },
+    {
+      "fecha": "2026-12-23",
+      "precio": 54.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/150854153/zapatilla-chunky-mujer-redwood/150853924?exp=tottus": [
@@ -18155,6 +18171,10 @@
     {
       "fecha": "2026-12-22",
       "precio": 24.9
+    },
+    {
+      "fecha": "2026-12-23",
+      "precio": 24.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151115469/zapatilla-deportiva-hombre-redwood/151115629?exp=tottus": [
@@ -18204,6 +18224,10 @@
     },
     {
       "fecha": "2026-12-22",
+      "precio": 54.9
+    },
+    {
+      "fecha": "2026-12-23",
       "precio": 54.9
     }
   ],
@@ -18632,6 +18656,10 @@
     },
     {
       "fecha": "2026-12-22",
+      "precio": 44.9
+    },
+    {
+      "fecha": "2026-12-23",
       "precio": 44.9
     }
   ],
@@ -21009,6 +21037,10 @@
     {
       "fecha": "2026-12-22",
       "precio": 34.9
+    },
+    {
+      "fecha": "2026-12-23",
+      "precio": 34.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151141335/zapatillas-sport-nina-redwood/151141332?exp=tottus": [
@@ -21024,6 +21056,10 @@
   "https://tottus.falabella.com.pe/tottus-pe/product/151115536/zapatilla-relax-nina-redwood/151115651?exp=tottus": [
     {
       "fecha": "2026-12-21",
+      "precio": 19.9
+    },
+    {
+      "fecha": "2026-12-23",
       "precio": 19.9
     }
   ],
@@ -21569,6 +21605,10 @@
     {
       "fecha": "2026-12-21",
       "precio": 19.9
+    },
+    {
+      "fecha": "2026-12-23",
+      "precio": 19.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/150855759/zapatilla-lona-macrame-bebe-nina-redwood/150855760?exp=tottus": [
@@ -21600,6 +21640,10 @@
   "https://tottus.falabella.com.pe/tottus-pe/product/153462634/zapatillas-deportivas-nina/153462517?exp=tottus": [
     {
       "fecha": "2026-12-21",
+      "precio": 34.9
+    },
+    {
+      "fecha": "2026-12-23",
       "precio": 34.9
     }
   ],
@@ -23343,6 +23387,10 @@
     {
       "fecha": "2026-12-22",
       "precio": 24.9
+    },
+    {
+      "fecha": "2026-12-23",
+      "precio": 24.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151140428/zapatilla-urbana-teen-nina-redwood/151140382?exp=tottus": [
@@ -24081,6 +24129,10 @@
     {
       "fecha": "2026-12-22",
       "precio": 54.9
+    },
+    {
+      "fecha": "2026-12-23",
+      "precio": 54.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151116740/zapatilla-relax-nino-redwood/151116769?exp=tottus": [
@@ -24726,6 +24778,10 @@
   "https://tottus.falabella.com.pe/tottus-pe/product/151140714/zapatilla-sport-hombre-redwood/151140897?exp=tottus": [
     {
       "fecha": "2026-12-22",
+      "precio": 54.9
+    },
+    {
+      "fecha": "2026-12-23",
       "precio": 54.9
     }
   ],
@@ -25831,6 +25887,18 @@
     {
       "fecha": "2026-12-23",
       "precio": 224.92
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/151141108/zapatilla-casual-bebe-nino-redwood/151141180?exp=tottus": [
+    {
+      "fecha": "2026-12-23",
+      "precio": 34.9
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/151140968/zapatilla-chunky-hombre-redwood/151140698?exp=tottus": [
+    {
+      "fecha": "2026-12-23",
+      "precio": 54.9
     }
   ]
 }
