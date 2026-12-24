@@ -10559,6 +10559,10 @@
     {
       "fecha": "2026-12-21",
       "precio": 2.0
+    },
+    {
+      "fecha": "2026-12-24",
+      "precio": 2.0
     }
   ],
   "https://knasta.pe/visit?retail=metro&id=5557&url=https%3A%2F%2Fwww.metro.pe%2Fdesodorante-bodyspray-axe-apollo-150ml-2%2Fp&pos=0": [
@@ -13980,6 +13984,10 @@
     },
     {
       "fecha": "2026-12-22",
+      "precio": 2.0
+    },
+    {
+      "fecha": "2026-12-24",
       "precio": 2.0
     }
   ],
@@ -17465,6 +17473,10 @@
     {
       "fecha": "2026-12-24",
       "precio": 54.9
+    },
+    {
+      "fecha": "2026-12-24",
+      "precio": 49.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/150854153/zapatilla-chunky-mujer-redwood/150853924?exp=tottus": [
@@ -22407,6 +22419,10 @@
     {
       "fecha": "2026-12-23",
       "precio": 54.9
+    },
+    {
+      "fecha": "2026-12-24",
+      "precio": 49.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151140908/zapatilla-sport-hombre-redwood/151140910?exp=tottus": [
@@ -25873,6 +25889,10 @@
     {
       "fecha": "2026-12-22",
       "precio": 2.0
+    },
+    {
+      "fecha": "2026-12-24",
+      "precio": 2.0
     }
   ],
   "https://knasta.pe/detail/metro/5600/antitranspirante-en-aerosol-rexona-men-xtracool-150ml?q=antitranspirante": [
@@ -27911,6 +27931,30 @@
     {
       "fecha": "2026-12-24",
       "precio": 44.9
+    }
+  ],
+  "https://knasta.pe/detail/wong/1104373/antitranspirante-en-aerosol-rexona-clinical-refresh-150ml?q=antitranspirante": [
+    {
+      "fecha": "2026-12-24",
+      "precio": 2.0
+    }
+  ],
+  "https://knasta.pe/detail/metro/1096081/antitranspirante-en-crema-rexona-clinical-clean-scent-48g?q=antitranspirante": [
+    {
+      "fecha": "2026-12-24",
+      "precio": 2.0
+    }
+  ],
+  "https://knasta.pe/detail/metro/1096087/antitranspirante-en-aerosol-rexona-men-clinical-sport-150ml?q=antitranspirante": [
+    {
+      "fecha": "2026-12-24",
+      "precio": 2.0
+    }
+  ],
+  "https://knasta.pe/detail/metro/1096091/antitranspirante-en-crema-rexona-men-clinical-sport-48g?q=antitranspirante": [
+    {
+      "fecha": "2026-12-24",
+      "precio": 2.0
     }
   ]
 }
