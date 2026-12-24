@@ -5623,6 +5623,10 @@
     {
       "fecha": "2026-12-21",
       "precio": 15.1
+    },
+    {
+      "fecha": "2026-12-24",
+      "precio": 14.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/113706528/antitranspirante-en-crema-rexona-men-clinical-envase-48-g/113706529?exp=tottus": [
@@ -15049,6 +15053,10 @@
     {
       "fecha": "2026-12-23",
       "precio": 39.9
+    },
+    {
+      "fecha": "2026-12-24",
+      "precio": 39.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/150854061/zapatilla-chunky-mujer-redwood/150854229?exp=tottus": [
@@ -15218,6 +15226,10 @@
     },
     {
       "fecha": "2026-12-23",
+      "precio": 12.9
+    },
+    {
+      "fecha": "2026-12-24",
       "precio": 12.9
     }
   ],
@@ -18577,6 +18589,10 @@
     {
       "fecha": "2026-12-23",
       "precio": 34.9
+    },
+    {
+      "fecha": "2026-12-24",
+      "precio": 34.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/153462458/zapatillas-deportivas-hombre/153462633?exp=tottus": [
@@ -18778,6 +18794,10 @@
     },
     {
       "fecha": "2026-12-23",
+      "precio": 34.9
+    },
+    {
+      "fecha": "2026-12-24",
       "precio": 34.9
     }
   ],
@@ -24923,6 +24943,10 @@
     {
       "fecha": "2026-12-23",
       "precio": 19.9
+    },
+    {
+      "fecha": "2026-12-24",
+      "precio": 19.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151141335/zapatillas-sport-nina-redwood/151141050?exp=tottus": [
@@ -25016,6 +25040,10 @@
     },
     {
       "fecha": "2026-12-23",
+      "precio": 9.99
+    },
+    {
+      "fecha": "2026-12-24",
       "precio": 9.99
     }
   ],
@@ -25567,12 +25595,20 @@
     {
       "fecha": "2026-12-22",
       "precio": 1.8
+    },
+    {
+      "fecha": "2026-12-24",
+      "precio": 25.2
     }
   ],
   "https://knasta.pe/detail/metro/947723/twopack-antitranspirante-en-aerosol-rexona-men-v8-150ml?q=antitranspirante": [
     {
       "fecha": "2026-12-22",
       "precio": 1.8
+    },
+    {
+      "fecha": "2026-12-24",
+      "precio": 25.2
     }
   ],
   "https://knasta.pe/detail/metro/24793/twopack-antitranspirante-en-aerosol-rexona-antibacterial-invisible-150ml?q=antitranspirante": [
@@ -25838,6 +25874,10 @@
     },
     {
       "fecha": "2026-12-23",
+      "precio": 8.8
+    },
+    {
+      "fecha": "2026-12-24",
       "precio": 8.8
     }
   ],
@@ -27365,6 +27405,12 @@
     {
       "fecha": "2026-12-24",
       "precio": 34.9
+    }
+  ],
+  "https://knasta.pe/detail/shopstar/833109/desodorante-en-aerosol-rexona-men-v8-frasco-250ml?q=desodorante": [
+    {
+      "fecha": "2026-12-24",
+      "precio": 21.5
     }
   ]
 }
