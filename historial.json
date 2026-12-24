@@ -3163,6 +3163,10 @@
     {
       "fecha": "2026-12-23",
       "precio": 59.2
+    },
+    {
+      "fecha": "2026-12-24",
+      "precio": 59.2
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151532682/protector-solar-murana-bifasico-fps-50-envase-200-ml/151532684?exp=tottus": [
@@ -5523,6 +5527,10 @@
     {
       "fecha": "2026-12-21",
       "precio": 17.3
+    },
+    {
+      "fecha": "2026-12-24",
+      "precio": 17.1
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/113710033/antitranspirante-en-spray-dove-men-care-envase-150-ml/113710035?exp=tottus": [
@@ -15707,6 +15715,10 @@
     {
       "fecha": "2026-12-21",
       "precio": 34.9
+    },
+    {
+      "fecha": "2026-12-24",
+      "precio": 34.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/153461374/zapatillas-deportivas-nino/153461376?exp=tottus": [
@@ -18653,6 +18665,10 @@
     {
       "fecha": "2026-12-24",
       "precio": 34.9
+    },
+    {
+      "fecha": "2026-12-24",
+      "precio": 29.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/153462458/zapatillas-deportivas-hombre/153462633?exp=tottus": [
@@ -18916,6 +18932,10 @@
     },
     {
       "fecha": "2026-12-23",
+      "precio": 34.9
+    },
+    {
+      "fecha": "2026-12-24",
       "precio": 34.9
     }
   ],
@@ -19875,6 +19895,10 @@
     {
       "fecha": "2026-12-20",
       "precio": 19.9
+    },
+    {
+      "fecha": "2026-12-24",
+      "precio": 14.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151141108/zapatilla-casual-bebe-nino-redwood/151141175?exp=tottus": [
@@ -21653,6 +21677,10 @@
     {
       "fecha": "2026-12-24",
       "precio": 34.9
+    },
+    {
+      "fecha": "2026-12-24",
+      "precio": 29.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151141335/zapatillas-sport-nina-redwood/151141332?exp=tottus": [
@@ -22317,6 +22345,10 @@
     {
       "fecha": "2026-12-23",
       "precio": 34.9
+    },
+    {
+      "fecha": "2026-12-24",
+      "precio": 34.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/150853933/zapatilla-urbana-hombre-redwood/150854275?exp=tottus": [
@@ -22509,6 +22541,10 @@
     {
       "fecha": "2026-12-22",
       "precio": 94.4
+    },
+    {
+      "fecha": "2026-12-24",
+      "precio": 94.2
     }
   ],
   "https://inkafarma.pe/producto/protector-solar-facial-eucerin-control-pigmento-fl/027434": [
@@ -24917,6 +24953,10 @@
     {
       "fecha": "2026-12-24",
       "precio": 54.9
+    },
+    {
+      "fecha": "2026-12-24",
+      "precio": 49.9
     }
   ],
   "https://inkafarma.pe/producto/gel-antitranspirante-gillette-cool-wave-clear/431738": [
@@ -25354,6 +25394,10 @@
     },
     {
       "fecha": "2026-12-23",
+      "precio": 19.9
+    },
+    {
+      "fecha": "2026-12-24",
       "precio": 19.9
     }
   ],
@@ -26045,6 +26089,10 @@
     {
       "fecha": "2026-12-23",
       "precio": 94.4
+    },
+    {
+      "fecha": "2026-12-24",
+      "precio": 94.4
     }
   ],
   "https://knasta.pe/detail/plazavea/100594484/desodorante-para-calzado-desinfectante-santiago-frasco-80ml?q=desodorante": [
@@ -26494,6 +26542,10 @@
     },
     {
       "fecha": "2026-12-23",
+      "precio": 39.9
+    },
+    {
+      "fecha": "2026-12-24",
       "precio": 39.9
     }
   ],
@@ -27819,6 +27871,18 @@
     {
       "fecha": "2026-12-24",
       "precio": 6.0
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/151141108/zapatilla-casual-bebe-nino-redwood/151141518?exp=tottus": [
+    {
+      "fecha": "2026-12-24",
+      "precio": 29.9
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/150853933/zapatilla-urbana-hombre-redwood/150854114?exp=tottus": [
+    {
+      "fecha": "2026-12-24",
+      "precio": 44.9
     }
   ]
 }
