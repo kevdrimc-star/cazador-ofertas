@@ -22529,6 +22529,10 @@
     {
       "fecha": "2026-12-21",
       "precio": 80.6
+    },
+    {
+      "fecha": "2026-12-24",
+      "precio": 83.9
     }
   ],
   "https://inkafarma.pe/producto/fotoprotector-isdin-fusion-water-magic-spf50/069106": [
@@ -24225,6 +24229,10 @@
     {
       "fecha": "2026-12-23",
       "precio": 46.3
+    },
+    {
+      "fecha": "2026-12-24",
+      "precio": 46.3
     }
   ],
   "https://inkafarma.pe/producto/protector-solar-la-roche-posay-anthelios-uvmune/068502": [
@@ -24246,6 +24254,10 @@
     },
     {
       "fecha": "2026-12-23",
+      "precio": 94.4
+    },
+    {
+      "fecha": "2026-12-24",
       "precio": 94.4
     }
   ],
@@ -25791,6 +25803,10 @@
     {
       "fecha": "2026-12-23",
       "precio": 107.0
+    },
+    {
+      "fecha": "2026-12-24",
+      "precio": 107.0
     }
   ],
   "https://inkafarma.pe/producto/rexona-men-72h-antibacterial-invisible-150ml/034435": [
@@ -27077,6 +27093,10 @@
     {
       "fecha": "2026-12-22",
       "precio": 78.6
+    },
+    {
+      "fecha": "2026-12-24",
+      "precio": 78.6
     }
   ],
   "https://inkafarma.pe/producto/protector-solar-facial-loreal-paris-skin-care-uv/036731": [
@@ -27086,6 +27106,10 @@
     },
     {
       "fecha": "2026-12-23",
+      "precio": 55.0
+    },
+    {
+      "fecha": "2026-12-24",
       "precio": 55.0
     }
   ],
@@ -28131,6 +28155,12 @@
     {
       "fecha": "2026-12-24",
       "precio": 21.9
+    }
+  ],
+  "https://inkafarma.pe/producto/desodorante-barra-rexona-antibacterial-invisible/079413": [
+    {
+      "fecha": "2026-12-24",
+      "precio": 7.5
     }
   ]
 }
