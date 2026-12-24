@@ -15585,6 +15585,10 @@
     {
       "fecha": "2026-12-23",
       "precio": 34.9
+    },
+    {
+      "fecha": "2026-12-24",
+      "precio": 34.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/153461352/zapatillas-deportivas-nino/153461353?exp=tottus": [
@@ -15700,6 +15704,10 @@
     },
     {
       "fecha": "2026-12-23",
+      "precio": 34.9
+    },
+    {
+      "fecha": "2026-12-24",
       "precio": 34.9
     }
   ],
@@ -15818,6 +15826,10 @@
     },
     {
       "fecha": "2026-12-21",
+      "precio": 34.9
+    },
+    {
+      "fecha": "2026-12-24",
       "precio": 34.9
     }
   ],
@@ -25083,6 +25095,10 @@
     {
       "fecha": "2026-12-23",
       "precio": 34.9
+    },
+    {
+      "fecha": "2026-12-24",
+      "precio": 29.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151116740/zapatilla-relax-nino-redwood/151116787?exp=tottus": [
@@ -25163,6 +25179,10 @@
     {
       "fecha": "2026-12-24",
       "precio": 54.9
+    },
+    {
+      "fecha": "2026-12-24",
+      "precio": 49.9
     }
   ],
   "https://inkafarma.pe/producto/protector-anti-manchas-la-roche-posay-anthelios/078916": [
@@ -28161,6 +28181,48 @@
     {
       "fecha": "2026-12-24",
       "precio": 7.5
+    }
+  ],
+  "https://knasta.pe/detail/promart/1001232051/respaldar-antitranspirante-bambu-acolchada-negro?q=antitranspirante": [
+    {
+      "fecha": "2026-12-24",
+      "precio": 35.1
+    }
+  ],
+  "https://knasta.pe/detail/promart/1001232092/respaldar-antitranspirante-bambu-acolchada-plomo?q=antitranspirante": [
+    {
+      "fecha": "2026-12-24",
+      "precio": 35.1
+    }
+  ],
+  "https://knasta.pe/detail/promart/1001232068/respaldar-antitranspirante-bolita-acolchada-plomo?q=antitranspirante": [
+    {
+      "fecha": "2026-12-24",
+      "precio": 25.1
+    }
+  ],
+  "https://knasta.pe/detail/promart/1001232060/respaldar-antitranspirante-bolita-acolchada-negro?q=antitranspirante": [
+    {
+      "fecha": "2026-12-24",
+      "precio": 15.1
+    }
+  ],
+  "https://knasta.pe/detail/promart/1001232062/respaldar-antitranspirante-bolita-hilo-reforzada-negro?q=antitranspirante": [
+    {
+      "fecha": "2026-12-24",
+      "precio": 35.1
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/152979922/zapatillas-relax-slip-in-hombre/152979808?exp=tottus": [
+    {
+      "fecha": "2026-12-24",
+      "precio": 24.9
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/153462634/zapatillas-deportivas-nina/153462639?exp=tottus": [
+    {
+      "fecha": "2026-12-24",
+      "precio": 34.9
     }
   ]
 }
