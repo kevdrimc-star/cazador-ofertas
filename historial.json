@@ -15373,6 +15373,10 @@
     {
       "fecha": "2026-12-23",
       "precio": 39.9
+    },
+    {
+      "fecha": "2026-12-24",
+      "precio": 39.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/153461413/zapatillas-deportivas/153461415?exp=tottus": [
@@ -19868,6 +19872,10 @@
     },
     {
       "fecha": "2026-12-23",
+      "precio": 19.9
+    },
+    {
+      "fecha": "2026-12-24",
       "precio": 19.9
     }
   ],
@@ -25167,6 +25175,10 @@
     {
       "fecha": "2026-12-22",
       "precio": 34.9
+    },
+    {
+      "fecha": "2026-12-24",
+      "precio": 29.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151141230/zapatilla-casual-hombre-redwood/151140873?exp=tottus": [
@@ -25381,6 +25393,10 @@
     {
       "fecha": "2026-12-23",
       "precio": 34.9
+    },
+    {
+      "fecha": "2026-12-24",
+      "precio": 29.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/150854071/zapatilla-sport-hombre-redwood/150854251?exp=tottus": [
@@ -25445,6 +25461,10 @@
     {
       "fecha": "2026-12-22",
       "precio": 19.9
+    },
+    {
+      "fecha": "2026-12-24",
+      "precio": 14.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151140714/zapatilla-sport-hombre-redwood/151140874?exp=tottus": [
@@ -26066,6 +26086,10 @@
     },
     {
       "fecha": "2026-12-23",
+      "precio": 34.9
+    },
+    {
+      "fecha": "2026-12-24",
       "precio": 34.9
     }
   ],
@@ -27955,6 +27979,12 @@
     {
       "fecha": "2026-12-24",
       "precio": 2.0
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/153462458/zapatillas-deportivas-hombre/153462285?exp=tottus": [
+    {
+      "fecha": "2026-12-24",
+      "precio": 39.9
     }
   ]
 }
