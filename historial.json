@@ -13265,6 +13265,10 @@
     {
       "fecha": "2026-12-22",
       "precio": 25.0
+    },
+    {
+      "fecha": "2026-12-24",
+      "precio": 25.0
     }
   ],
   "https://knasta.pe/visit?retail=shopstar&id=16670779&url=https%3A%2F%2Fwww.shopstar.pe%2Fisdin-fotoprotector-hydrooil-spf50-200ml---bloqueador-solar-corporal-bifasico-16670779%2Fp&pos=12": [
@@ -14613,6 +14617,10 @@
     {
       "fecha": "2026-12-22",
       "precio": 236.2
+    },
+    {
+      "fecha": "2026-12-24",
+      "precio": 29.9
     }
   ],
   "https://knasta.pe/visit?retail=platanitos&id=2026082020071413959&url=https%3A%2F%2Fplatanitos.com%2Fpe%2Fproducto%2Fadidas-zapatillas-urbanas-hombre-technochaos-2000-plomo-fe5m4ulqz007&pos=11": [
@@ -16897,6 +16905,10 @@
     {
       "fecha": "2026-12-22",
       "precio": 236.2
+    },
+    {
+      "fecha": "2026-12-24",
+      "precio": 29.9
     }
   ],
   "https://knasta.pe/visit?retail=platanitos&id=2026082020071413959&url=https%3A%2F%2Fplatanitos.com%2Fpe%2Fproducto%2Fadidas-zapatillas-urbanas-hombre-technochaos-2000-plomo-fe5m4ulqz007&pos=9": [
@@ -21691,6 +21703,10 @@
     {
       "fecha": "2026-12-23",
       "precio": 39.9
+    },
+    {
+      "fecha": "2026-12-24",
+      "precio": 39.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151115653/zapatilla-deportiva-urban-hombre-redwood/151115492?exp=tottus": [
@@ -24399,6 +24415,10 @@
     {
       "fecha": "2026-12-23",
       "precio": 19.9
+    },
+    {
+      "fecha": "2026-12-24",
+      "precio": 14.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151141108/zapatilla-casual-bebe-nino-redwood/151141351?exp=tottus": [
@@ -25193,6 +25213,10 @@
     {
       "fecha": "2026-12-21",
       "precio": 49.9
+    },
+    {
+      "fecha": "2026-12-24",
+      "precio": 49.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151140968/zapatilla-chunky-hombre-redwood/151141278?exp=tottus": [
@@ -25228,6 +25252,10 @@
   "https://tottus.falabella.com.pe/tottus-pe/product/151140399/zapatilla-urbana-nina-redwood/151140349?exp=tottus": [
     {
       "fecha": "2026-12-21",
+      "precio": 24.9
+    },
+    {
+      "fecha": "2026-12-24",
       "precio": 24.9
     }
   ],
@@ -25517,6 +25545,10 @@
     {
       "fecha": "2026-12-22",
       "precio": 54.9
+    },
+    {
+      "fecha": "2026-12-24",
+      "precio": 49.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151141230/zapatilla-casual-hombre-redwood/151141232?exp=tottus": [
@@ -27549,6 +27581,10 @@
     {
       "fecha": "2026-12-23",
       "precio": 34.9
+    },
+    {
+      "fecha": "2026-12-24",
+      "precio": 29.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151140968/zapatilla-chunky-hombre-redwood/151140698?exp=tottus": [
@@ -28065,6 +28101,36 @@
     {
       "fecha": "2026-12-24",
       "precio": 35.1
+    }
+  ],
+  "https://knasta.pe/detail/shopstar/16853928/bloqueador-solar-para-bebe-banana-boat-fps-50-botella-180ml?q=bloqueador+solar": [
+    {
+      "fecha": "2026-12-24",
+      "precio": 13.4
+    }
+  ],
+  "https://knasta.pe/detail/shopstar/16548310/eucerin-sun-protector-solar-pigment-control-spf50-50ml?q=protector+solar": [
+    {
+      "fecha": "2026-12-24",
+      "precio": 7.62
+    }
+  ],
+  "https://knasta.pe/detail/shopstar/16818040/cerave-protector-solar-locion-invisible-hidratante-spf50-177ml?q=protector+solar": [
+    {
+      "fecha": "2026-12-24",
+      "precio": 5.0
+    }
+  ],
+  "https://knasta.pe/detail/platanitos/2026032517324029785/reebok-zapatillas-urbanas-hombre-belwave?q=zapatillas": [
+    {
+      "fecha": "2026-12-24",
+      "precio": 21.9
+    }
+  ],
+  "https://knasta.pe/detail/platanitos/2026032517324029785/reebok-zapatillas-urbanas-hombre-belwave?q=zapatillas+urbanas": [
+    {
+      "fecha": "2026-12-24",
+      "precio": 21.9
     }
   ]
 }
