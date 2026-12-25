@@ -10,5 +10,23 @@
     "texto": "CUPÓN GRATI35 DESDE S/199",
     "codigo": "GRATI35",
     "url": "https://inkafarma.pe/"
+  },
+  {
+    "tienda": "Inkafarma",
+    "texto": "CUPÓN INKA30 DESDE S/199",
+    "codigo": "INKA30",
+    "url": "https://inkafarma.pe/producto/protector-solar-facial-ponds-uv-miracle-oil/080031"
+  },
+  {
+    "tienda": "Puma",
+    "texto": "CUPÓN PUMAXMAS",
+    "codigo": "PUMAXMAS",
+    "url": "https://pe.puma.com/promotions-pe"
+  },
+  {
+    "tienda": "Puma",
+    "texto": "CUPÓN BIENVENIDO20",
+    "codigo": "BIENVENIDO20",
+    "url": "https://pe.puma.com/pd/zapatillas-puma-x-stranger-things-lafrance-rnr-unisex/313928.html?color=01"
   }
 ]

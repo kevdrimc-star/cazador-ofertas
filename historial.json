@@ -20451,6 +20451,10 @@
     {
       "fecha": "2026-12-24",
       "precio": 14.9
+    },
+    {
+      "fecha": "2026-12-25",
+      "precio": 14.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151141108/zapatilla-casual-bebe-nino-redwood/151141175?exp=tottus": [
@@ -27465,6 +27469,10 @@
     {
       "fecha": "2026-12-23",
       "precio": 34.9
+    },
+    {
+      "fecha": "2026-12-25",
+      "precio": 34.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/150853933/zapatilla-urbana-hombre-redwood/150853970?exp=tottus": [
@@ -29889,6 +29897,12 @@
     {
       "fecha": "2026-12-25",
       "precio": 199.0
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/153462458/zapatillas-deportivas-hombre/153462507?exp=tottus": [
+    {
+      "fecha": "2026-12-25",
+      "precio": 39.9
     }
   ]
 }
