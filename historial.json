@@ -23455,6 +23455,10 @@
     {
       "fecha": "2026-12-25",
       "precio": 83.3
+    },
+    {
+      "fecha": "2026-12-25",
+      "precio": 83.9
     }
   ],
   "https://inkafarma.pe/producto/bloqueador-solar-sport-fps-100-non-sun/093433": [
@@ -25433,6 +25437,10 @@
     {
       "fecha": "2026-12-24",
       "precio": 24.9
+    },
+    {
+      "fecha": "2026-12-25",
+      "precio": 24.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151141335/zapatillas-sport-nina-redwood/151141101?exp=tottus": [
@@ -25478,6 +25486,10 @@
     },
     {
       "fecha": "2026-12-24",
+      "precio": 24.9
+    },
+    {
+      "fecha": "2026-12-25",
       "precio": 24.9
     }
   ],
@@ -26775,11 +26787,19 @@
     {
       "fecha": "2026-12-23",
       "precio": 14.5
+    },
+    {
+      "fecha": "2026-12-25",
+      "precio": 14.5
     }
   ],
   "https://inkafarma.pe/producto/desodorante-en-aerosol-dove-tono-uniforme-orquidea/072307": [
     {
       "fecha": "2026-12-21",
+      "precio": 14.5
+    },
+    {
+      "fecha": "2026-12-25",
       "precio": 14.5
     }
   ],
@@ -29857,6 +29877,18 @@
     {
       "fecha": "2026-12-25",
       "precio": 149.4
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/151141230/zapatilla-casual-hombre-redwood/151140846?exp=tottus": [
+    {
+      "fecha": "2026-12-25",
+      "precio": 49.9
+    }
+  ],
+  "https://pe.puma.com/pd/zapatillas-para-juniors-carina-3.0/401476.html?color=11": [
+    {
+      "fecha": "2026-12-25",
+      "precio": 199.0
     }
   ]
 }
