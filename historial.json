@@ -1229,6 +1229,10 @@
     {
       "fecha": "2026-12-21",
       "precio": 11.55
+    },
+    {
+      "fecha": "2026-12-25",
+      "precio": 11.55
     }
   ],
   "https://knasta.pe/detail/shopstar/16786189/desodorante-antitranspirante-en-aerosol-effective-aclarante?q=antitranspirante": [
@@ -13589,6 +13593,10 @@
     {
       "fecha": "2026-12-25",
       "precio": 12.9
+    },
+    {
+      "fecha": "2026-12-25",
+      "precio": 17.0
     }
   ],
   "https://knasta.pe/visit?retail=shopstar&id=16376417&url=https%3A%2F%2Fwww.shopstar.pe%2Fprotector-solar-leblon-antioxidante-fps50-frasco-190g-16376417%2Fp&pos=17": [
@@ -20777,6 +20785,10 @@
     {
       "fecha": "2026-12-25",
       "precio": 21.0
+    },
+    {
+      "fecha": "2026-12-25",
+      "precio": 44.9
     }
   ],
   "https://knasta.pe/visit?retail=plazavea&id=26217&url=https%3A%2F%2Fwww.plazavea.com.pe%2Fbloqueador-solar-banana-boat-balance-sport-spf-50-frasco-180ml%2Fp&pos=31": [
@@ -28867,6 +28879,30 @@
     {
       "fecha": "2026-12-25",
       "precio": 141.7
+    }
+  ],
+  "https://knasta.pe/detail/shopstar/16376435/protector-solar-leblon-baby-and-kids-fps50-frasco-90g?q=protector+solar": [
+    {
+      "fecha": "2026-12-25",
+      "precio": 11.0
+    }
+  ],
+  "https://knasta.pe/detail/plazavea/102148602/zapatilla-joma-hombre-poww2401fg?q=zapatillas": [
+    {
+      "fecha": "2026-12-25",
+      "precio": 89.0
+    }
+  ],
+  "https://knasta.pe/detail/plazavea/102148561/zapatilla-joma-hombre-scow2302fg?q=zapatillas": [
+    {
+      "fecha": "2026-12-25",
+      "precio": 89.0
+    }
+  ],
+  "https://knasta.pe/detail/platanitos/2026072412211526800/skechers-zapatillas-urbanas-nina-bounder?q=zapatillas+urbanas": [
+    {
+      "fecha": "2026-12-25",
+      "precio": 96.7
     }
   ]
 }
