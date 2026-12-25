@@ -95,6 +95,8 @@ EXCLUSIONES_GENERALES = [
     "arena para gatos",
     "arenero",
     "pipi",
+    "deo pies",
+    "deopies",
 ]
 
 # Marcas/líneas de catálogo femenino excluidas siempre
@@ -229,6 +231,9 @@ EXCLUSIONES_DESODORANTE = [
     "pets",
     "arenero",
     "pipi",
+    "deo pies",
+    "deopies",
+    "pies",
 ]
 
 # Alias de compatibilidad
@@ -497,8 +502,28 @@ def deduplicar_cupones(cupones):
 
 
 def limpiar_texto_promos(texto):
-    """Elimina frases de cupones, delivery gratis y compras mínimas antes de extraer precios."""
+    """Elimina frases de cupones, delivery gratis, ahorros y 'bajo su precio habitual' antes de extraer precios."""
     t = str(texto or "")
+    # Knasta: "S/3 bajo su precio habitual", "S/21.90 bajo su precio", "S/7 de descuento/menos/ahorro"
+    t = re.sub(
+        r"S/\s*\d+(?:[.,]\d+)?\s*bajo\s+su\s+precio(?:\s+habitual)?",
+        " ",
+        t,
+        flags=re.IGNORECASE,
+    )
+    t = re.sub(
+        r"S/\s*\d+(?:[.,]\d+)?\s*(?:de\s+descuento|menos|ahorro)\b",
+        " ",
+        t,
+        flags=re.IGNORECASE,
+    )
+    # Knasta aumentos: "Subió S/3..."
+    t = re.sub(
+        r"\b(?:subi[oó]|aument[oó])\s*S/\s*\d+(?:[.,]\d+)?",
+        " ",
+        t,
+        flags=re.IGNORECASE,
+    )
     # Cupones, delivery, envío, gratis con "DESDE S/ ..."
     t = re.sub(
         r"(?:cup[oó]n|delivery|env[ií]o|despacho|gratis)[^.,;]{0,40}?\bdesde\s*S/?\s*[\d,]+\.?\d*",
@@ -536,18 +561,47 @@ def limpiar_texto_promos(texto):
 
 def extraer_precios_y_descuento(texto, precio_tachado=None):
     """
-    Extrae (precio_actual, precio_lista, descuento) evitando falsos descuentos por cupones o delivery.
-    Exige precio tachado real / etiqueta 'Precio regular' O un badge explícito de porcentaje.
+    Extrae (precio_actual, precio_lista, descuento) evitando falsos descuentos por cupones,
+    delivery o montos 'bajo su precio habitual'.
     """
     texto_limpio = limpiar_texto_promos(texto)
-    precios = [limpiar_precio(m) for m in re.findall(r"S/\s*[\d,]+\.?\d*", texto_limpio)]
-    precios = [p for p in precios if p and p > 1.0]
-    if not precios:
-        return None, None, 0
 
-    precio_actual = min(precios)
+    # Detectar formato Knasta con "Antes S/ X"
+    m_antes = re.search(r"\bantes\s+S/\s*(\d+(?:[.,]\d+)?)", texto_limpio, flags=re.IGNORECASE)
+    precio_anterior_antes = limpiar_precio(m_antes.group(1)) if m_antes else None
 
-    # 1. Badges explícitos de porcentaje (-34%, -37%, 30% dscto, 30% off)
+    if m_antes and precio_anterior_antes:
+        texto_antes = texto_limpio[:m_antes.start()]
+        precios_antes = [limpiar_precio(m) for m in re.findall(r"S/\s*[\d,]+\.?\d*", texto_antes)]
+        precios_antes = [p for p in precios_antes if p and p > 1.0]
+        if not precios_antes:
+            return None, None, 0
+        precio_actual = precios_antes[0]
+        # Si "Antes S/ X" es menor o igual que el precio actual, fue un aumento de precio, no descuento
+        if precio_anterior_antes <= precio_actual:
+            return precio_actual, None, 0
+        precio_lista = precio_anterior_antes
+    else:
+        precios = [limpiar_precio(m) for m in re.findall(r"S/\s*[\d,]+\.?\d*", texto_limpio)]
+        precios = [p for p in precios if p and p > 1.0]
+        if not precios:
+            return None, None, 0
+        precio_actual = min(precios)
+        precio_lista = None
+        if precio_tachado and precio_tachado > precio_actual:
+            precio_lista = float(precio_tachado)
+        else:
+            m_reg = re.search(
+                r"precio\s+(?:regular|normal|lista)\s*:?\s*S/\s*([\d,]+\.?\d*)",
+                texto_limpio,
+                flags=re.IGNORECASE,
+            )
+            if m_reg:
+                p_reg = limpiar_precio(m_reg.group(1))
+                if p_reg and p_reg > precio_actual:
+                    precio_lista = p_reg
+
+    # Badges explícitos de porcentaje (-34%, -37%, 30% dscto, 30% off)
     descuentos_explicitos = [
         int(m) for m in re.findall(r"-\s*(\d{1,2})\s*%", texto_limpio)
     ] + [
@@ -555,21 +609,6 @@ def extraer_precios_y_descuento(texto, precio_tachado=None):
     ]
     descuentos_explicitos = [d for d in descuentos_explicitos if 0 < d <= 90]
     descuento_badge = max(descuentos_explicitos) if descuentos_explicitos else 0
-
-    # 2. Precio de referencia real: tachado del DOM (<del>, <s>, line-through) o etiqueta "Precio regular/lista/antes"
-    precio_lista = None
-    if precio_tachado and precio_tachado > precio_actual:
-        precio_lista = float(precio_tachado)
-    else:
-        m_reg = re.search(
-            r"(?:precio\s+(?:regular|normal|lista)|antes)\s*:?\s*S/\s*([\d,]+\.?\d*)",
-            texto_limpio,
-            flags=re.IGNORECASE,
-        )
-        if m_reg:
-            p_reg = limpiar_precio(m_reg.group(1))
-            if p_reg and p_reg > precio_actual:
-                precio_lista = p_reg
 
     descuento_tachado = 0
     if precio_lista and precio_lista > precio_actual:
@@ -654,11 +693,17 @@ def normalizar_imagen_url(img_url, base_url=""):
 
 
 def clave_titulo_precio(titulo, precio):
-    """Clave normalizada (título limpio en minúsculas + precio redondeado) para deduplicar."""
+    """Clave normalizada (título limpio sin prefijo de tienda + precio redondeado) para deduplicar."""
     t = normalizar_texto(titulo or "")
+    t = re.sub(
+        r"^(?:wong|metro|plazavea|plaza\s+vea|platanitos|shopstar|oechsle|falabella|saga\s+falabella|ripley|tottus|promart|inkafarma|mifarma|bata|adidas|puma|nike|marathon|triathlon|knasta|compy)\b\s*",
+        "",
+        t,
+    )
+    t = re.sub(r"^su\s+mejor\s+precio\s+", "", t)
     t = re.sub(r"s/\s*[\d,]+\.?\d*", " ", t)
     t = re.sub(r"-?\s*\d{1,2}\s*%", " ", t)
-    t = re.sub(r"\b(patrocinado|retira\s+manana|retira\s+mañana|agregar\s+al\s+carrito|regalo\s+por\s+compra|ver\s+producto)\b", " ", t)
+    t = re.sub(r"\b(patrocinado|retira\s+manana|retira\s+mañana|agregar\s+al\s+carrito|regalo\s+por\s+compra|ver\s+producto|de\s+descuento|antes|bajo\s+su\s+precio(?:\s+habitual)?)\b", " ", t)
     t = re.sub(r"\bpor\s+[a-z0-9 ]+$", " ", t)
     t = re.sub(r"[^a-z0-9ñ ]+", " ", t)
     t = re.sub(r"\s+", " ", t).strip()[:80]
@@ -1017,7 +1062,7 @@ def es_oferta_valida(o, descuento_minimo=20, tope_global=PRECIO_MAX_GLOBAL):
         return False
     if es_producto_mujer(titulo, url):
         return False
-    if "desodorante" in normalizar_texto(categoria) or "desodorante" in normalizar_texto(titulo):
+    if "desodorante" in normalizar_texto(categoria) or "desodorante" in normalizar_texto(titulo) or "antitranspirante" in normalizar_texto(titulo):
         if es_excluido_categoria("Desodorante", titulo, url):
             return False
     if "zapatilla" in normalizar_texto(categoria):
@@ -1025,6 +1070,13 @@ def es_oferta_valida(o, descuento_minimo=20, tope_global=PRECIO_MAX_GLOBAL):
             return False
     if "bloqueador" in normalizar_texto(categoria) or "solar" in normalizar_texto(categoria):
         if es_excluido_categoria("Bloqueador solar", titulo, url):
+            return False
+    titulo_norm = normalizar_texto(titulo)
+    if "de aumento" in titulo_norm or "subio s/" in titulo_norm:
+        return False
+    if "bajo su prec" in titulo_norm or re.search(r"\bantes\s+s/", titulo_norm):
+        p_re, _, d_re = extraer_precios_y_descuento(titulo)
+        if not p_re or abs(p_re - precio) > 0.5 or d_re < descuento_minimo:
             return False
     if precio <= 1.0 or precio > tope_global:
         return False
