@@ -5775,6 +5775,10 @@
     {
       "fecha": "2026-12-24",
       "precio": 14.9
+    },
+    {
+      "fecha": "2026-12-25",
+      "precio": 14.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/113706528/antitranspirante-en-crema-rexona-men-clinical-envase-48-g/113706529?exp=tottus": [
@@ -15405,6 +15409,10 @@
     {
       "fecha": "2026-12-22",
       "precio": 34.9
+    },
+    {
+      "fecha": "2026-12-25",
+      "precio": 29.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151124131/zapatilla-plataforma-mujer-redwood/151124114?exp=tottus": [
@@ -15478,6 +15486,10 @@
     },
     {
       "fecha": "2026-12-24",
+      "precio": 44.9
+    },
+    {
+      "fecha": "2026-12-25",
       "precio": 44.9
     }
   ],
@@ -19289,6 +19301,10 @@
     {
       "fecha": "2026-12-24",
       "precio": 19.9
+    },
+    {
+      "fecha": "2026-12-25",
+      "precio": 19.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/150855759/zapatilla-lona-macrame-bebe-nina-redwood/150855908?exp=tottus": [
@@ -19648,6 +19664,10 @@
     },
     {
       "fecha": "2026-12-23",
+      "precio": 44.9
+    },
+    {
+      "fecha": "2026-12-25",
       "precio": 44.9
     }
   ],
@@ -21743,6 +21763,10 @@
     {
       "fecha": "2026-12-24",
       "precio": 4.47
+    },
+    {
+      "fecha": "2026-12-25",
+      "precio": 4.47
     }
   ],
   "https://knasta.pe/visit?retail=metro&id=1025777&url=https%3A%2F%2Fwww.metro.pe%2Fdesodorante-rexona-rol-forest-12x50ml-1003746%2Fp&pos=26": [
@@ -22293,6 +22317,10 @@
     {
       "fecha": "2026-12-23",
       "precio": 19.9
+    },
+    {
+      "fecha": "2026-12-25",
+      "precio": 14.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151141108/zapatilla-casual-bebe-nino-redwood/151141201?exp=tottus": [
@@ -25103,6 +25131,10 @@
     {
       "fecha": "2026-12-24",
       "precio": 94.4
+    },
+    {
+      "fecha": "2026-12-25",
+      "precio": 94.4
     }
   ],
   "https://inkafarma.pe/producto/protector-solar-facial-neutrogena-sun-fresh-claro/961833": [
@@ -26490,6 +26522,10 @@
     },
     {
       "fecha": "2026-12-24",
+      "precio": 49.9
+    },
+    {
+      "fecha": "2026-12-25",
       "precio": 49.9
     }
   ],
@@ -29791,6 +29827,36 @@
     {
       "fecha": "2026-12-25",
       "precio": 35.1
+    }
+  ],
+  "https://knasta.pe/detail/platanitos/2023100914410378118/adidas-zapatillas-urbanas-hombre-courtblock?q=zapatillas": [
+    {
+      "fecha": "2026-12-25",
+      "precio": 20.9
+    }
+  ],
+  "https://knasta.pe/detail/platanitos/2025012119014432004/puma-zapatillas-urbanas-hombre-club-ii-era?q=zapatillas": [
+    {
+      "fecha": "2026-12-25",
+      "precio": 149.4
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/153462634/zapatillas-deportivas-nina/153462490?exp=tottus": [
+    {
+      "fecha": "2026-12-25",
+      "precio": 34.9
+    }
+  ],
+  "https://knasta.pe/detail/platanitos/2023100914410378118/adidas-zapatillas-urbanas-hombre-courtblock?q=zapatillas+urbanas": [
+    {
+      "fecha": "2026-12-25",
+      "precio": 20.9
+    }
+  ],
+  "https://knasta.pe/detail/platanitos/2025012119014432004/puma-zapatillas-urbanas-hombre-club-ii-era?q=zapatillas+urbanas": [
+    {
+      "fecha": "2026-12-25",
+      "precio": 149.4
     }
   ]
 }
