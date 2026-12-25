@@ -19,6 +19,7 @@ ARCHIVO_CONFIG = "config.json"
 ARCHIVO_VISTOS = "vistos.json"
 ARCHIVO_OFERTAS = "ofertas.json"
 ARCHIVO_HISTORIAL = "historial.json"
+ARCHIVO_CUPONES = "cupones.json"
 ARCHIVO_OFFSET = "telegram_offset.txt"
 
 HEADERS = {
@@ -381,6 +382,120 @@ def es_banner_o_tc(texto, url=""):
     return any(pat.search(t) for pat in BANNERS_O_TC_PATTERNS)
 
 
+CODIGOS_CUPON_IGNORADOS = {
+    "DEL", "CON", "POR", "DESDE", "WEB", "APP", "PARA", "EXCLUSIVO", "ONLINE",
+    "GRATIS", "AQUI", "EN", "DE", "EL", "LA", "LOS", "LAS", "UN", "UNA", "MAS",
+    "TUS", "VER", "SOLO", "ESTE", "ESTA", "VALIDO", "PROMOCIONAL", "CUPON",
+    "CODIGO", "COMPRAS", "COMPRA", "SIN", "MINIMO", "HASTA",
+}
+
+PATRONES_CUPON_TEXTO = [
+    re.compile(r"cup[oó]n\s+[A-Z0-9][A-Z0-9_-]{2,20}(?:\s+desde\s*S/?\s*[\d,]+\.?\d*)?", re.IGNORECASE),
+    re.compile(r"obt[eé]n\s*S/?\s*[\d,]+\.?\d*\s+por\s+compras?\s+desde\s*S/?\s*[\d,]+\.?\d*(?:\s+usando\s+[A-Za-z0-9_-]{3,20})?", re.IGNORECASE),
+    re.compile(r"c[oó]digo\s+promocional[^.\n]{0,60}", re.IGNORECASE),
+    re.compile(r"\busando\s+(?:el\s+cup[oó]n\s+|el\s+c[oó]digo\s+)?[A-Z][A-Z0-9_-]{2,20}\b"),
+]
+
+
+def es_texto_cupon(texto):
+    t = str(texto or "").strip()
+    if len(t) < 8 or len(t) > 260:
+        return False
+    return any(pat.search(t) for pat in PATRONES_CUPON_TEXTO) or es_banner_o_tc(t)
+
+
+def extraer_codigo_cupon(texto):
+    t = str(texto or "")
+    for pat in (
+        re.compile(r"\bcup[oó]n\s+([A-Z0-9][A-Z0-9_-]{2,20})\b", re.IGNORECASE),
+        re.compile(r"\bc[oó]digo(?:\s+promocional)?\s*:?\s*([A-Z0-9][A-Z0-9_-]{2,20})\b", re.IGNORECASE),
+        re.compile(r"\busando\s+(?:el\s+cup[oó]n\s+|el\s+c[oó]digo\s+)?([A-Z][A-Z0-9_-]{2,20})\b"),
+    ):
+        for m in pat.finditer(t):
+            cand = m.group(1).upper().strip(".,;:()")
+            if cand in CODIGOS_CUPON_IGNORADOS:
+                continue
+            # Evitar falsos positivos como palabras comunes en minúsculas
+            if re.search(r"\d", cand) or m.group(1).isupper():
+                return cand
+    return ""
+
+
+def limpiar_resumen_cupon(texto):
+    t = re.sub(r"\s+", " ", str(texto or "")).strip()
+    t = re.sub(r"\s*(?:ver\s+t&c|t[eé]rminos\s+y\s+condiciones|compra\s+aqu[ií])\.?", "", t, flags=re.IGNORECASE)
+    return re.sub(r"\s+", " ", t).strip(" .-")[:180]
+
+
+def extraer_cupones_de_texto(texto, tienda, url=""):
+    """Extrae cupones/promociones tanto de banners completos como embebidos en tarjetas de producto."""
+    resultados = []
+    t = re.sub(r"\s+", " ", str(texto or "")).strip()
+    if not t:
+        return resultados
+
+    url_limpia = url if es_url_imagen_valida(url) else ""
+
+    # 1. Frases explícitas de cupón embebidas (ej. Inkafarma "CUPÓN GRATI35 DESDE S/199 ...")
+    for pat in (
+        re.compile(r"cup[oó]n\s+[A-Z0-9][A-Z0-9_-]{2,20}(?:\s+desde\s*S/?\s*[\d,]+\.?\d*)?", re.IGNORECASE),
+        re.compile(r"obt[eé]n\s*S/?\s*[\d,]+\.?\d*\s+por\s+compras?\s+desde\s*S/?\s*[\d,]+\.?\d*(?:\s+usando\s+[A-Z0-9][A-Z0-9_-]{2,20})?", re.IGNORECASE),
+    ):
+        for m in pat.finditer(t):
+            resumen = limpiar_resumen_cupon(m.group(0))
+            codigo = extraer_codigo_cupon(resumen)
+            if resumen and (codigo or "compras desde" in normalizar_texto(resumen) or "desde s/" in normalizar_texto(resumen)):
+                resultados.append({
+                    "tienda": tienda,
+                    "texto": resumen,
+                    "codigo": codigo,
+                    "url": url_limpia,
+                })
+
+    # 2. Si todo el texto es un banner/T&C independiente y no se extrajo ya en (1)
+    if not resultados and len(t) <= 220 and es_texto_cupon(t):
+        resumen = limpiar_resumen_cupon(t)
+        codigo = extraer_codigo_cupon(resumen)
+        if resumen and (codigo or re.search(r"c[oó]digo\s+promocional|por\s+compras?\s+desde", resumen, flags=re.IGNORECASE)):
+            resultados.append({
+                "tienda": tienda,
+                "texto": resumen,
+                "codigo": codigo,
+                "url": url_limpia,
+            })
+
+    return resultados
+
+
+def deduplicar_cupones(cupones):
+    unicos = {}
+    for c in cupones:
+        if not isinstance(c, dict):
+            continue
+        tienda = str(c.get("tienda") or "").strip()
+        texto = limpiar_resumen_cupon(c.get("texto", ""))
+        codigo = str(c.get("codigo") or "").strip().upper()
+        url = str(c.get("url") or "").strip()
+        if url and not url.startswith(("http://", "https://")):
+            url = ""
+        if not tienda or not texto:
+            continue
+        clave = (normalizar_texto(tienda), codigo if codigo else normalizar_texto(texto)[:80])
+        prev = unicos.get(clave)
+        if prev is None:
+            unicos[clave] = {"tienda": tienda, "texto": texto, "codigo": codigo, "url": url}
+        else:
+            # Preferir registro con URL válida o texto más completo
+            if (not prev["url"] and url) or (len(texto) > len(prev["texto"]) and len(texto) <= 180):
+                unicos[clave] = {
+                    "tienda": tienda,
+                    "texto": texto if len(texto) >= len(prev["texto"]) else prev["texto"],
+                    "codigo": codigo or prev["codigo"],
+                    "url": url or prev["url"],
+                }
+    return list(unicos.values())
+
+
 def limpiar_texto_promos(texto):
     """Elimina frases de cupones, delivery gratis y compras mínimas antes de extraer precios."""
     t = str(texto or "")
@@ -692,7 +807,7 @@ def buscar_vtex(tienda, dominio, keyword):
     return items
 
 
-def extraer_tarjetas(page, fuente, base_url):
+def extraer_tarjetas(page, fuente, base_url, cupones_out=None):
     # Scroll corto (máximo 3 pasos hasta 2400px) para activar imágenes lazy-loaded sin demorar
     page.evaluate(
         """async () => {
@@ -706,6 +821,29 @@ def extraer_tarjetas(page, fuente, base_url):
         }"""
     )
     page.wait_for_timeout(500)
+
+    # Capturar banners superiores de cupones/promociones (ej. Nike NIKE100) sin mezclarlos con productos
+    if cupones_out is not None:
+        try:
+            banners = page.eval_on_selector_all(
+                "header a, nav a, [role='banner'] a, [role='banner'] div, .top-banner, .promo-banner, a",
+                r"""els => els.map(e => {
+                    const txt = (e.innerText || '').replace(/\s+/g, ' ').trim();
+                    const href = e.tagName === 'A'
+                        ? (e.getAttribute('href') || '')
+                        : ((e.querySelector('a[href]') || {}).getAttribute ? e.querySelector('a[href]').getAttribute('href') || '' : '');
+                    return { text: txt, href };
+                }).filter(x => x.text.length >= 10 && x.text.length <= 220 && /cup[oó]n|usando\s+[A-Z0-9]|obt[eé]n\s*S\/|c[oó]digo\s+promocional|ver\s+t&c/i.test(x.text)).slice(0, 20)""",
+            )
+            for b in banners:
+                b_href = b.get("href") or ""
+                if b_href and not b_href.startswith("http"):
+                    b_href = base_url.rstrip("/") + "/" + b_href.lstrip("/")
+                b_href = normalizar_url_canonica(b_href) if b_href else base_url
+                cupones_out.extend(extraer_cupones_de_texto(b["text"], fuente, b_href))
+        except Exception:
+            pass
+
     tarjetas = page.eval_on_selector_all(
         "article, div, li",
         r"""els => {
@@ -770,6 +908,9 @@ def extraer_tarjetas(page, fuente, base_url):
         if not href.startswith("http"):
             href = base_url.rstrip("/") + "/" + href.lstrip("/")
         href = normalizar_url_canonica(href)
+
+        if cupones_out is not None:
+            cupones_out.extend(extraer_cupones_de_texto(texto, fuente, href))
 
         if es_banner_o_tc(texto, href):
             continue
@@ -952,6 +1093,9 @@ def main():
     todas_kw = todas_kw[:6]
 
     ofertas = []
+    cupones_detectados = cargar_json(ARCHIVO_CUPONES, [])
+    if not isinstance(cupones_detectados, list):
+        cupones_detectados = []
     # 1. Tienda directa rápida VTEX (sin navegador): Bata
     kw_bata = [kw for kw in todas_kw if "zapatilla" in normalizar_texto(kw)] or todas_kw
     for kw in kw_bata:
@@ -972,14 +1116,15 @@ def main():
             try:
                 page.goto(url, wait_until="domcontentloaded", timeout=15000)
                 page.wait_for_timeout(1800)
-                encontrados = extraer_tarjetas(page, fuente, base)
+                encontrados = extraer_tarjetas(page, fuente, base, cupones_out=cupones_detectados)
                 print(f"{fuente} ({kw_label}): {len(encontrados)} tarjetas", flush=True)
                 ofertas.extend(encontrados)
             except Exception as e:
                 print(f"Error {fuente} ({kw_label}):", e, flush=True)
         browser.close()
 
-    print(f"Total de ofertas leídas: {len(ofertas)}", flush=True)
+    cupones_finales = deduplicar_cupones(cupones_detectados)
+    print(f"Total de ofertas leídas: {len(ofertas)} | Cupones detectados: {len(cupones_finales)}", flush=True)
     ofertas_guardadas = cargar_json(ARCHIVO_OFERTAS, [])
     alertas_nuevas = []
     hoy = datetime.now().strftime("%Y-%m-%d")
@@ -1120,10 +1265,14 @@ def main():
         html_top += "</ul>"
         enviar_gmail(f"🔥 Top {len(top5)} Ofertas Reales - Cazador Perú", html_top)
 
-    print(f"Alertas nuevas enviadas: {len(alertas_nuevas)} | Ofertas guardadas: {len(ofertas_finales)}", flush=True)
+    print(
+        f"Alertas nuevas enviadas: {len(alertas_nuevas)} | Ofertas guardadas: {len(ofertas_finales)} | Cupones guardados: {len(cupones_finales)}",
+        flush=True,
+    )
     guardar_json(ARCHIVO_VISTOS, vistos)
     guardar_json(ARCHIVO_OFERTAS, ofertas_finales)
     guardar_json(ARCHIVO_HISTORIAL, historial)
+    guardar_json(ARCHIVO_CUPONES, cupones_finales)
 
 
 if __name__ == "__main__":

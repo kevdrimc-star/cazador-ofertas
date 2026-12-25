@@ -47,6 +47,16 @@
     a.btn:hover { background: #1d4ed8; }
     .btn-sec { background: #334155; font-size: 13px; padding: 8px 10px; border-radius: 8px; border: none; color: #fff; }
     .vacio { grid-column: 1 / -1; text-align: center; color: #94a3b8; padding: 40px 20px; background: #1e293b; border: 1px dashed #334155; border-radius: 12px; }
+    #cuponesBanner { display: none; background: linear-gradient(135deg, #1e293b 0%, #172554 100%); border: 1px solid #3b82f655; border-radius: 12px; padding: 12px 14px; margin-bottom: 16px; }
+    .cupones-titulo { font-size: 13px; font-weight: 700; color: #93c5fd; margin: 0 0 10px; display: flex; align-items: center; gap: 6px; }
+    .cupones-lista { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cupon-chip { background: #0f172a; border: 1px dashed #60a5fa88; border-radius: 10px; padding: 8px 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; }
+    .cupon-tienda { background: #2563eb33; color: #93c5fd; font-weight: 700; padding: 2px 7px; border-radius: 99px; font-size: 11px; }
+    .cupon-texto { color: #e2e8f0; }
+    .cupon-codigo { background: #f59e0b22; color: #fbbf24; border: 1px solid #f59e0b66; font-family: ui-monospace, monospace; font-weight: 700; padding: 2px 7px; border-radius: 6px; letter-spacing: 0.03em; }
+    .cupon-acciones { display: inline-flex; gap: 6px; align-items: center; }
+    .cupon-btn, a.cupon-link { padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 600; text-decoration: none; border: 1px solid #475569; background: #1e293b; color: #f8fafc; cursor: pointer; }
+    .cupon-btn:hover, a.cupon-link:hover { background: #334155; }
     #modal { display: none; position: fixed; inset: 0; background: #000a; align-items: center; justify-content: center; padding: 20px; z-index: 50; }
     #modalBox { background: #1e293b; padding: 20px; border-radius: 14px; max-width: 600px; width: 100%; border: 1px solid #475569; }
   </style>
@@ -106,6 +116,11 @@
       </div>
     </div>
 
+    <div id="cuponesBanner" aria-label="Cupones y promociones activas">
+      <div class="cupones-titulo">🎟️ Cupones y promociones activas</div>
+      <div class="cupones-lista" id="cuponesLista"></div>
+    </div>
+
     <div class="grid" id="grid"></div>
   </div>
 
@@ -117,7 +132,7 @@
   </div>
 
   <script>
-    let todas = [], historial = {}, soloFavs = false, soloCombos = false, soloGangas = false, descRapido = 0, chartObj = null;
+    let todas = [], historial = {}, cupones = [], soloFavs = false, soloCombos = false, soloGangas = false, descRapido = 0, chartObj = null;
     const getFavs = () => JSON.parse(localStorage.getItem('favoritos_ofertas') || '[]');
     const esc = (v) => String(v ?? '').replace(/[&<>"']/g, ch => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -128,6 +143,62 @@
       return o.solo_tarjeta ? 'tarjeta' : 'normal';
     };
 
+    function copiarCodigoCupon(codigo, btn) {
+      const done = () => {
+        const orig = btn.textContent;
+        btn.textContent = '✓ Copiado';
+        setTimeout(() => { btn.textContent = orig; }, 1500);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(codigo).then(done).catch(() => fallbackCopy(codigo, done));
+      } else {
+        fallbackCopy(codigo, done);
+      }
+    }
+
+    function fallbackCopy(texto, cb) {
+      const ta = document.createElement('textarea');
+      ta.value = texto;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (_) {}
+      document.body.removeChild(ta);
+      if (cb) cb();
+    }
+
+    function renderCupones() {
+      const banner = document.getElementById('cuponesBanner');
+      const lista = document.getElementById('cuponesLista');
+      if (!Array.isArray(cupones) || cupones.length === 0) {
+        banner.style.display = 'none';
+        return;
+      }
+      lista.innerHTML = cupones.map((c, i) => {
+        const cod = (c.codigo || '').trim();
+        const urlOk = c.url && /^https?:\/\//i.test(c.url) ? esc(c.url) : '';
+        return `
+          <div class="cupon-chip">
+            <span class="cupon-tienda">${esc(c.tienda || 'Tienda')}</span>
+            <span class="cupon-texto">${esc(c.texto || '')}</span>
+            ${cod ? `<span class="cupon-codigo">${esc(cod)}</span>` : ''}
+            <span class="cupon-acciones">
+              ${cod ? `<button type="button" class="cupon-btn" data-cup-idx="${i}">Copiar código</button>` : ''}
+              ${urlOk ? `<a class="cupon-link" href="${urlOk}" target="_blank" rel="noopener">Ver</a>` : ''}
+            </span>
+          </div>
+        `;
+      }).join('');
+      lista.querySelectorAll('.cupon-btn[data-cup-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = cupones[Number(btn.dataset.cupIdx)];
+          if (item && item.codigo) copiarCodigoCupon(item.codigo, btn);
+        });
+      });
+      banner.style.display = 'block';
+    }
+
     let toggleFav = (url) => {
       let f = getFavs();
       f = f.includes(url) ? f.filter(x => x !== url) : [...f, url];
@@ -137,13 +208,16 @@
 
     async function cargar() {
       try {
-        const [rO, rH] = await Promise.all([
+        const [rO, rH, rC] = await Promise.all([
           fetch('ofertas.json?t=' + Date.now()),
-          fetch('historial.json?t=' + Date.now()).catch(() => ({ ok: false }))
+          fetch('historial.json?t=' + Date.now()).catch(() => ({ ok: false })),
+          fetch('cupones.json?t=' + Date.now()).catch(() => ({ ok: false }))
         ]);
         if (!rO.ok) throw new Error('No se encontró ofertas.json');
         todas = await rO.json();
         historial = rH.ok ? await rH.json() : {};
+        cupones = rC.ok ? await rC.json().catch(() => []) : [];
+        renderCupones();
 
         const cats = [...new Set(todas.map(o => o.categoria).filter(Boolean))]
           .filter(c => c !== 'Combos 2x1 / Packs');

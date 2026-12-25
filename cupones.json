@@ -1,0 +1,14 @@
+[
+  {
+    "tienda": "Nike",
+    "texto": "Obtén S/100 por compras desde S/500 usando NIKE100",
+    "codigo": "NIKE100",
+    "url": "https://www.nike.com.pe/ayuda/tyc-nike100.html"
+  },
+  {
+    "tienda": "Inkafarma",
+    "texto": "CUPÓN GRATI35 DESDE S/199",
+    "codigo": "GRATI35",
+    "url": "https://inkafarma.pe/"
+  }
+]
