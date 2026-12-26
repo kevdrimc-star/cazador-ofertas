@@ -15739,6 +15739,10 @@
     {
       "fecha": "2026-12-25",
       "precio": 34.9
+    },
+    {
+      "fecha": "2026-12-26",
+      "precio": 34.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/153462287/zapatillas-deportivas-nino/153462289?exp=tottus": [
@@ -20294,6 +20298,10 @@
     },
     {
       "fecha": "2026-12-25",
+      "precio": 14.9
+    },
+    {
+      "fecha": "2026-12-26",
       "precio": 14.9
     }
   ],
@@ -27367,6 +27375,10 @@
     {
       "fecha": "2026-12-25",
       "precio": 34.9
+    },
+    {
+      "fecha": "2026-12-26",
+      "precio": 34.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/150853933/zapatilla-urbana-hombre-redwood/150853970?exp=tottus": [
@@ -29865,6 +29877,10 @@
     {
       "fecha": "2026-12-25",
       "precio": 39.9
+    },
+    {
+      "fecha": "2026-12-26",
+      "precio": 39.9
     }
   ],
   "https://knasta.pe/detail/shopstar/16818040/cerave-protector-solar-locion-invisible-hidratante-spf50-177ml?q=protector+solar": [
@@ -30015,6 +30031,12 @@
     {
       "fecha": "2026-12-26",
       "precio": 89.0
+    }
+  ],
+  "https://inkafarma.pe/producto/protector-solar-umbrella-intelligent-emulsion-spf5/027816": [
+    {
+      "fecha": "2026-12-26",
+      "precio": 97.9
     }
   ]
 }
