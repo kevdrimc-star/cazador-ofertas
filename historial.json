@@ -24659,6 +24659,10 @@
     {
       "fecha": "2026-12-26",
       "precio": 305.91
+    },
+    {
+      "fecha": "2026-12-26",
+      "precio": 288.91
     }
   ],
   "https://www.nike.com.pe/nike-flex-train-zapatillas-de-training-para-hombre/HV9972-003.html": [
@@ -24685,6 +24689,10 @@
     {
       "fecha": "2026-12-26",
       "precio": 305.91
+    },
+    {
+      "fecha": "2026-12-26",
+      "precio": 288.91
     }
   ],
   "https://www.nike.com.pe/nike-air-max-alpha-trainer-6-zapatillas-de-entrenamiento-para-hombre/FQ1833-114.html": [
@@ -24711,6 +24719,10 @@
     {
       "fecha": "2026-12-26",
       "precio": 257.94
+    },
+    {
+      "fecha": "2026-12-26",
+      "precio": 236.44
     }
   ],
   "https://www.nike.com.pe/nike-court-vision-se-zapatillas-para-hombre/IV5722-900.html": [
@@ -24823,6 +24835,10 @@
     {
       "fecha": "2026-12-26",
       "precio": 119.94
+    },
+    {
+      "fecha": "2026-12-26",
+      "precio": 99.95
     }
   ],
   "https://www.nike.com.pe/alianza-lima-tercera-equipacion-2026-stadium-camiseta-de-futbol-nike-dri-fit-para-mujer/IQ9931-566.html": [
@@ -24855,6 +24871,10 @@
     {
       "fecha": "2026-12-26",
       "precio": 227.94
+    },
+    {
+      "fecha": "2026-12-26",
+      "precio": 208.94
     }
   ],
   "https://www.nike.com.pe/nike-quest-7-zapatillas-de-correr-en-pavimento-para-hombre/IM6368-004.html": [
@@ -24881,6 +24901,10 @@
     {
       "fecha": "2026-12-26",
       "precio": 227.94
+    },
+    {
+      "fecha": "2026-12-26",
+      "precio": 208.94
     }
   ],
   "https://www.nike.com.pe/nike-pro-training-shorts-dri-fit-de15-cm-para-hombre/HV0411-011.html": [
@@ -25011,6 +25035,10 @@
     {
       "fecha": "2026-12-26",
       "precio": 134.92
+    },
+    {
+      "fecha": "2026-12-26",
+      "precio": 125.93
     }
   ],
   "https://www.nike.com.pe/polo-para-hombre-nike-sportswear-premium-essentials/IH1121-010.html": [
@@ -25037,6 +25065,10 @@
     {
       "fecha": "2026-12-26",
       "precio": 134.92
+    },
+    {
+      "fecha": "2026-12-26",
+      "precio": 125.93
     }
   ],
   "https://www.nike.com.pe/fc-barcelona-tercera-equipacion-202627-stadium-camiseta-de-futbol-nike-dri-fit-para-hombre/II6652-301.html": [
@@ -25063,6 +25095,10 @@
     {
       "fecha": "2026-12-26",
       "precio": 314.41
+    },
+    {
+      "fecha": "2026-12-26",
+      "precio": 295.92
     }
   ],
   "https://www.nike.com.pe/psg-nike-academy-t90-pelota-de-fubtol/IB9381-100.html": [
@@ -28329,12 +28365,20 @@
     {
       "fecha": "2026-12-22",
       "precio": 103.45
+    },
+    {
+      "fecha": "2026-12-26",
+      "precio": 91.96
     }
   ],
   "https://www.nike.com.pe/nike-tennis-essential-zapatillas-para-ninos-grandes/IQ3213-001.html": [
     {
       "fecha": "2026-12-22",
       "precio": 103.45
+    },
+    {
+      "fecha": "2026-12-26",
+      "precio": 91.96
     }
   ],
   "https://www.nike.com.pe/nike-team-hustle-d-12-zapatillas-para-bebe-e-infantil/IO0284-001.html": [
@@ -31411,6 +31455,60 @@
     {
       "fecha": "2026-12-26",
       "precio": 173.9
+    }
+  ],
+  "https://www.nike.com.pe/nike-air-max-alpha-trainer-6-zapatillas-de-entrenamiento-para-hombre/FQ1833-003.html": [
+    {
+      "fecha": "2026-12-26",
+      "precio": 300.93
+    }
+  ],
+  "https://www.nike.com.pe/nike-air-max-alpha-trainer-6-zapatillas-de-entrenamiento-para-hombre/FQ1833-001.html": [
+    {
+      "fecha": "2026-12-26",
+      "precio": 300.93
+    }
+  ],
+  "https://www.nike.com.pe/nike-air-max-invigor-zapatillas-para-hombre/749680-013.html": [
+    {
+      "fecha": "2026-12-26",
+      "precio": 339.91
+    }
+  ],
+  "https://www.nike.com.pe/nike-air-max-invigor-zapatillas-para-hombre/749680-010.html": [
+    {
+      "fecha": "2026-12-26",
+      "precio": 339.91
+    }
+  ],
+  "https://www.nike.com.pe/nike-flex-runner-4-zapatillas-de-running-para-ninos-grandes/IF2893-002.html": [
+    {
+      "fecha": "2026-12-26",
+      "precio": 131.94
+    }
+  ],
+  "https://www.nike.com.pe/nike-jr-mercurial-superfly-11-academy-kylian-mbappe-zapatillas-de-futbol-para-pasto-sintetico-turf-de-corte-high-para-ninos-grandes/IV5817-701.html": [
+    {
+      "fecha": "2026-12-26",
+      "precio": 203.44
+    }
+  ],
+  "https://www.nike.com.pe/polo-de-futbol-de-manga-larga-dri-fit-para-hombre-nike-energy/IF1532-677.html": [
+    {
+      "fecha": "2026-12-26",
+      "precio": 107.96
+    }
+  ],
+  "https://www.nike.com.pe/polera-con-gorro-sin-cierre-de-french-terry-para-hombre-nike-sportswear-club/IF0691-133.html": [
+    {
+      "fecha": "2026-12-26",
+      "precio": 111.96
+    }
+  ],
+  "https://www.nike.com.pe/polera-con-gorro-sin-cierre-de-french-terry-para-hombre-nike-sportswear-club/IF0691-063.html": [
+    {
+      "fecha": "2026-12-26",
+      "precio": 111.96
     }
   ]
 }
