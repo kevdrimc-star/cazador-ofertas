@@ -4,6 +4,7 @@ import re
 import smtplib
 import unicodedata
 import urllib.parse
+from collections import Counter
 from datetime import datetime
 from email.mime.text import MIMEText
 import requests
@@ -907,15 +908,17 @@ def buscar_vtex(tienda, dominio, keyword):
 
 
 def extraer_tarjetas(page, fuente, base_url, cupones_out=None):
-    # Scroll de 5 pasos en tiendas grandes para cubrir más productos sin volver lento el workflow
-    tiendas_scroll_largo = {"Knasta", "Compy", "Marathon", "Adidas", "Puma"}
-    max_pasos = 5 if fuente in tiendas_scroll_largo else 3
-    max_scroll_px = 4000 if fuente in tiendas_scroll_largo else 2400
-    wait_step_ms = 220 if fuente in tiendas_scroll_largo else 200
+    # Scroll de 6 pasos de 900px en tiendas grandes para cargar más productos sin volver lento el workflow
+    tiendas_scroll_largo = {"Knasta", "Compy", "Marathon", "Adidas", "Puma", "Inkafarma"}
+    es_largo = fuente in tiendas_scroll_largo
+    step_px = 900 if es_largo else 800
+    max_pasos = 6 if es_largo else 3
+    max_scroll_px = 5400 if es_largo else 2400
+    wait_step_ms = 180 if es_largo else 200
     page.evaluate(
         f"""async () => {{
-            const step = 800;
-            const maxScroll = Math.min(Math.max((document.body && document.body.scrollHeight) || 0, 800), {max_scroll_px});
+            const step = {step_px};
+            const maxScroll = Math.min(Math.max((document.body && document.body.scrollHeight) || 0, {step_px}), {max_scroll_px});
             let pasos = 0;
             for (let y = step; y <= maxScroll && pasos < {max_pasos}; y += step, pasos++) {{
                 window.scrollTo(0, y);
@@ -923,7 +926,7 @@ def extraer_tarjetas(page, fuente, base_url, cupones_out=None):
             }}
         }}"""
     )
-    page.wait_for_timeout(400 if fuente in tiendas_scroll_largo else 500)
+    page.wait_for_timeout(400 if es_largo else 500)
 
     # Capturar banners superiores de cupones/promociones (ej. Nike NIKE100) sin mezclarlos con productos
     if cupones_out is not None:
@@ -1096,6 +1099,19 @@ def construir_tareas_playwright(todas_kw):
         tareas.append(("Knasta", kw, f"https://knasta.pe/results?q={q}", "https://knasta.pe"))
         tareas.append(("Compy", kw, f"https://compy.pe/galeria?search={q}&pagesize=24&page=1&sort=search&view=list", "https://compy.pe"))
         tareas.append(("Tottus", kw, f"https://tottus.falabella.com.pe/tottus-pe/search?Ntt={q}", "https://tottus.falabella.com.pe"))
+
+    # Paginación (página 2) y búsquedas específicas de alto valor en Knasta y Compy
+    kw_pag2 = [kw for kw in ("bloqueador solar", "desodorante", "zapatillas") if kw in todas_kw] or todas_kw[:3]
+    for kw in kw_pag2:
+        q = urllib.parse.quote(kw)
+        tareas.append(("Knasta", f"{kw} pág 2", f"https://knasta.pe/results?q={q}&page=2", "https://knasta.pe"))
+        tareas.append(("Compy", f"{kw} pág 2", f"https://compy.pe/galeria?search={q}&pagesize=24&page=2&sort=search&view=list", "https://compy.pe"))
+
+    for kw_extra in ("zapatillas running hombre", "zapatillas urbanas hombre", "protector solar facial", "desodorante pack"):
+        if kw_extra not in todas_kw:
+            q = urllib.parse.quote(kw_extra)
+            tareas.append(("Knasta", kw_extra, f"https://knasta.pe/results?q={q}", "https://knasta.pe"))
+            tareas.append(("Compy", kw_extra, f"https://compy.pe/galeria?search={q}&pagesize=24&page=1&sort=search&view=list", "https://compy.pe"))
 
     # Inkafarma: bloqueador solar, desodorante y packs/combos
     for kw in kw_farmacia:
@@ -1274,9 +1290,13 @@ def main():
     print(f"Total de ofertas leídas: {len(ofertas)} | Cupones detectados: {len(cupones_finales)}", flush=True)
     ofertas_guardadas = cargar_json(ARCHIVO_OFERTAS, [])
     alertas_nuevas = []
+    crudas_por_tienda = Counter()
+    sobrevivientes_por_tienda = Counter()
     hoy = datetime.now().strftime("%Y-%m-%d")
 
     for item in ofertas:
+        fuente_item = item.get("fuente", "Desconocida")
+        crudas_por_tienda[fuente_item] += 1
         precio = float(item.get("precio") or 0)
         url_item = normalizar_url_canonica(item.get("url", ""))
         item["url"] = url_item
@@ -1332,6 +1352,9 @@ def main():
             if "zapatilla" in titulo_norm and es_excluido_categoria("Zapatillas", titulo_item, url_item):
                 continue
             item_ganga = {**item, "categoria": "🔥 Super Ganga (70%+)"}
+            if not es_oferta_valida(item_ganga, descuento_minimo=descuento_minimo, tope_global=tope_global):
+                continue
+            sobrevivientes_por_tienda[fuente_item] += 1
             ultimo = vistos.get(url_item)
             baja_real_ganga = (
                 ultimo is None
@@ -1382,8 +1405,9 @@ def main():
                 or precio <= ultimo_precio_alertado * 0.95
             )
 
-            if descuento >= descuento_minimo:
+            if descuento >= descuento_minimo and es_oferta_valida(item_registro, descuento_minimo=descuento_minimo, tope_global=tope_global):
                 ofertas_guardadas.insert(0, item_registro)
+                sobrevivientes_por_tienda[fuente_item] += 1
 
             if baja_real and cumple_regla_oferta(precio, descuento, item["es_combo"], tope_global):
                 linea_tipo = formatear_etiquetas_telegram(item_registro)
@@ -1414,6 +1438,10 @@ def main():
             html_top += f"<li><b>-{t['descuento']}%</b> | {t['fuente']} | S/ {t['precio']:.2f} - <a href='{t['url']}'>{t['titulo'][:70]}</a></li>"
         html_top += "</ul>"
         enviar_gmail(f"🔥 Top {len(top5)} Ofertas Reales - Cazador Perú", html_top)
+
+    print("=== Resumen por tienda (crudas -> sobrevivieron filtros) ===", flush=True)
+    for t in sorted(set(crudas_por_tienda) | set(sobrevivientes_por_tienda)):
+        print(f"  - {t}: {crudas_por_tienda[t]} crudas -> {sobrevivientes_por_tienda[t]} válidas", flush=True)
 
     print(
         f"Alertas nuevas enviadas: {len(alertas_nuevas)} | Ofertas guardadas: {len(ofertas_finales)} | Cupones guardados: {len(cupones_finales)}",
