@@ -5487,6 +5487,10 @@
     {
       "fecha": "2026-12-24",
       "precio": 16.3
+    },
+    {
+      "fecha": "2026-12-26",
+      "precio": 16.3
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/126976361/antitranspirante-en-spray-rexona-men-forest-envase-150-ml/126976362?exp=tottus": [
@@ -17207,6 +17211,10 @@
     {
       "fecha": "2026-12-25",
       "precio": 62.9
+    },
+    {
+      "fecha": "2026-12-26",
+      "precio": 62.9
     }
   ],
   "https://knasta.pe/detail/platanitos/2025082616420874710/reebok-zapatillas-urbanas-hombre-glide?q=zapatillas+urbanas": [
@@ -22764,6 +22772,10 @@
   "https://tottus.falabella.com.pe/tottus-pe/product/153462458/zapatillas-deportivas-hombre/153462573?exp=tottus": [
     {
       "fecha": "2026-12-21",
+      "precio": 39.9
+    },
+    {
+      "fecha": "2026-12-26",
       "precio": 39.9
     }
   ],
@@ -31361,6 +31373,36 @@
     {
       "fecha": "2026-12-26",
       "precio": 24.5
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/153462634/zapatillas-deportivas-nina/153462280?exp=tottus": [
+    {
+      "fecha": "2026-12-26",
+      "precio": 34.9
+    }
+  ],
+  "https://knasta.pe/detail/platanitos/2024082621400857182/fila-zapatillas-urbanas-hombre-a-low?q=zapatillas+urbanas": [
+    {
+      "fecha": "2026-12-26",
+      "precio": 173.9
+    }
+  ],
+  "https://knasta.pe/detail/platanitos/2023012617414530337/fila-zapatillas-urbanas-hombre-a-low?q=zapatillas+urbanas": [
+    {
+      "fecha": "2026-12-26",
+      "precio": 173.9
+    }
+  ],
+  "https://knasta.pe/detail/platanitos/2024082621400857182/fila-zapatillas-urbanas-hombre-a-low?q=zapatillas+urbanas+hombre": [
+    {
+      "fecha": "2026-12-26",
+      "precio": 173.9
+    }
+  ],
+  "https://knasta.pe/detail/platanitos/2023012617414530337/fila-zapatillas-urbanas-hombre-a-low?q=zapatillas+urbanas+hombre": [
+    {
+      "fecha": "2026-12-26",
+      "precio": 173.9
     }
   ]
 }
