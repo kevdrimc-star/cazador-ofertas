@@ -23101,6 +23101,10 @@
     {
       "fecha": "2026-12-23",
       "precio": 93.9
+    },
+    {
+      "fecha": "2026-12-26",
+      "precio": 99.9
     }
   ],
   "https://inkafarma.pe/producto/protector-solar-bioderma-photoderm-xdefense-ultra-fluido-spf50/079630": [
@@ -27141,6 +27145,10 @@
     {
       "fecha": "2026-12-23",
       "precio": 124.3
+    },
+    {
+      "fecha": "2026-12-26",
+      "precio": 124.3
     }
   ],
   "https://inkafarma.pe/producto/antitranspirante-spray-dove-tono-uniforme-150-ml/065170": [
@@ -28731,6 +28739,10 @@
     {
       "fecha": "2026-12-23",
       "precio": 13.9
+    },
+    {
+      "fecha": "2026-12-26",
+      "precio": 13.9
     }
   ],
   "https://inkafarma.pe/producto/protector-solar-locion-invisible-hidratante-fps-50/095201": [
@@ -30080,6 +30092,10 @@
     },
     {
       "fecha": "2026-12-25",
+      "precio": 7.5
+    },
+    {
+      "fecha": "2026-12-26",
       "precio": 7.5
     }
   ],
@@ -31547,6 +31563,12 @@
     {
       "fecha": "2026-12-26",
       "precio": 124.5
+    }
+  ],
+  "https://inkafarma.pe/producto/pack-eucerin-anti-pigment-dual-serum-protector-solar-pigment-control/PACKDB704": [
+    {
+      "fecha": "2026-12-26",
+      "precio": 246.8
     }
   ]
 }
