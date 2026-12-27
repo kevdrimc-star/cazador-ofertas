@@ -27253,6 +27253,10 @@
     {
       "fecha": "2026-12-26",
       "precio": 49.9
+    },
+    {
+      "fecha": "2026-12-27",
+      "precio": 49.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151141281/zapatilla-chunky-hombre-redwood/151141285?exp=tottus": [
@@ -30267,6 +30271,10 @@
     {
       "fecha": "2026-12-26",
       "precio": 49.9
+    },
+    {
+      "fecha": "2026-12-27",
+      "precio": 49.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151141108/zapatilla-casual-bebe-nino-redwood/151141323?exp=tottus": [
@@ -31076,6 +31084,10 @@
     },
     {
       "fecha": "2026-12-26",
+      "precio": 24.9
+    },
+    {
+      "fecha": "2026-12-27",
       "precio": 24.9
     }
   ],
@@ -33093,6 +33105,30 @@
     {
       "fecha": "2026-12-27",
       "precio": 246.8
+    }
+  ],
+  "https://knasta.pe/detail/metro/548967/protector-solar-facial-nivea-sun-control-de-brillo-fps50-50ml?q=protector+solar": [
+    {
+      "fecha": "2026-12-27",
+      "precio": 46.9
+    }
+  ],
+  "https://knasta.pe/detail/metro/28637/protector-solar-hawaiian-tropic-silk-hydration-fps50-180ml?q=protector+solar": [
+    {
+      "fecha": "2026-12-27",
+      "precio": 58.32
+    }
+  ],
+  "https://knasta.pe/detail/shopstar/789014/protectores-diarios-nosotras-desodorante-paquete-120un?q=desodorante": [
+    {
+      "fecha": "2026-12-27",
+      "precio": 14.9
+    }
+  ],
+  "https://knasta.pe/detail/wong/16222/protector-solar-facial-hawaiian-tropic-sensitive-skin-fps50-60ml?q=protector+solar+facial": [
+    {
+      "fecha": "2026-12-27",
+      "precio": 44.72
     }
   ]
 }
