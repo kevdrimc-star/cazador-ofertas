@@ -13885,6 +13885,10 @@
     {
       "fecha": "2026-12-25",
       "precio": 10.0
+    },
+    {
+      "fecha": "2026-12-27",
+      "precio": 10.0
     }
   ],
   "https://knasta.pe/visit?retail=shopstar&id=16376452&url=https%3A%2F%2Fwww.shopstar.pe%2Fprotector-solar-leblon-antioxidante-fps50-frasco-90g-16376452%2Fp&pos=16": [
@@ -14370,6 +14374,10 @@
     },
     {
       "fecha": "2026-12-21",
+      "precio": 10.43
+    },
+    {
+      "fecha": "2026-12-27",
       "precio": 10.43
     }
   ],
@@ -15875,6 +15883,10 @@
     {
       "fecha": "2026-12-26",
       "precio": 34.9
+    },
+    {
+      "fecha": "2026-12-27",
+      "precio": 34.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/153461360/zapatillas-deportivas-nino/153461365?exp=tottus": [
@@ -15992,6 +16004,10 @@
     },
     {
       "fecha": "2026-12-26",
+      "precio": 34.9
+    },
+    {
+      "fecha": "2026-12-27",
       "precio": 34.9
     }
   ],
@@ -16214,6 +16230,10 @@
     },
     {
       "fecha": "2026-12-26",
+      "precio": 34.9
+    },
+    {
+      "fecha": "2026-12-27",
       "precio": 34.9
     }
   ],
@@ -19383,6 +19403,10 @@
     {
       "fecha": "2026-12-26",
       "precio": 24.9
+    },
+    {
+      "fecha": "2026-12-27",
+      "precio": 24.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151115469/zapatilla-deportiva-hombre-redwood/151115629?exp=tottus": [
@@ -19641,6 +19665,10 @@
     {
       "fecha": "2026-12-26",
       "precio": 14.9
+    },
+    {
+      "fecha": "2026-12-27",
+      "precio": 14.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151141108/zapatilla-casual-bebe-nino-redwood/151141381?exp=tottus": [
@@ -19744,6 +19772,10 @@
     },
     {
       "fecha": "2026-12-26",
+      "precio": 34.9
+    },
+    {
+      "fecha": "2026-12-27",
       "precio": 34.9
     }
   ],
@@ -22228,6 +22260,10 @@
   "https://knasta.pe/detail/wong/1114142/antitranspirante-en-gel-secret-clinical-completely-clean-45g?q=antitranspirante": [
     {
       "fecha": "2026-12-21",
+      "precio": 19.7
+    },
+    {
+      "fecha": "2026-12-27",
       "precio": 19.7
     }
   ],
@@ -27771,6 +27807,10 @@
     {
       "fecha": "2026-12-26",
       "precio": 97.9
+    },
+    {
+      "fecha": "2026-12-27",
+      "precio": 97.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151140968/zapatilla-chunky-hombre-redwood/151141001?exp=tottus": [
@@ -31517,6 +31557,10 @@
     {
       "fecha": "2026-12-26",
       "precio": 11.0
+    },
+    {
+      "fecha": "2026-12-27",
+      "precio": 11.0
     }
   ],
   "https://knasta.pe/detail/plazavea/102148602/zapatilla-joma-hombre-poww2401fg?q=zapatillas": [
@@ -31801,11 +31845,19 @@
     {
       "fecha": "2026-12-26",
       "precio": 265.3
+    },
+    {
+      "fecha": "2026-12-27",
+      "precio": 265.3
     }
   ],
   "https://knasta.pe/detail/platanitos/2026031813521108682/skechers-zapatillas-urbanas-nina-bounder?q=zapatillas+urbanas": [
     {
       "fecha": "2026-12-26",
+      "precio": 96.7
+    },
+    {
+      "fecha": "2026-12-27",
       "precio": 96.7
     }
   ],
@@ -33129,6 +33181,18 @@
     {
       "fecha": "2026-12-27",
       "precio": 44.72
+    }
+  ],
+  "https://knasta.pe/detail/plazavea/100918549/pack-desodorante-en-aerosol-axe-dark-temptation-epic-fresh-frasco-300ml?q=desodorante+pack": [
+    {
+      "fecha": "2026-12-27",
+      "precio": 25.5
+    }
+  ],
+  "https://knasta.pe/detail/shopstar/16881266/desodorante-almay-sensitive-skin-gel-sin-fragancia-225-oz-pack-6?q=desodorante+pack": [
+    {
+      "fecha": "2026-12-27",
+      "precio": 195.0
     }
   ]
 }
