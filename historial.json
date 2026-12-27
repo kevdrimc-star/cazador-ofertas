@@ -24943,6 +24943,10 @@
     {
       "fecha": "2026-12-25",
       "precio": 11.9
+    },
+    {
+      "fecha": "2026-12-27",
+      "precio": 11.9
     }
   ],
   "https://inkafarma.pe/producto/desodorantes-spray-dove-dermo-aclarant-2-un/026171": [
@@ -33733,6 +33737,24 @@
     {
       "fecha": "2026-12-27",
       "precio": 223.3
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/135315438/jabon-liquido-antibacterial-aval-fresco-eucalipto-doypack-800-ml/135315439?exp=tottus": [
+    {
+      "fecha": "2026-12-27",
+      "precio": 10.5
+    }
+  ],
+  "https://inkafarma.pe/producto/bloqueador-solar-bahia-faces-fps-90/427419": [
+    {
+      "fecha": "2026-12-27",
+      "precio": 45.2
+    }
+  ],
+  "https://inkafarma.pe/producto/desodorante-rexona-men-72h-v8-150ml/034409": [
+    {
+      "fecha": "2026-12-27",
+      "precio": 12.5
     }
   ]
 }
