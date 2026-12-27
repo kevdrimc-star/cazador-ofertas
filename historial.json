@@ -5715,6 +5715,10 @@
     {
       "fecha": "2026-12-26",
       "precio": 21.3
+    },
+    {
+      "fecha": "2026-12-27",
+      "precio": 21.3
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/113709610/antitranspirante-en-spray-rexona-active-emotion-envase-250-ml/113709611?exp=tottus": [
@@ -15833,6 +15837,10 @@
     {
       "fecha": "2026-12-22",
       "precio": 34.9
+    },
+    {
+      "fecha": "2026-12-27",
+      "precio": 34.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/153461439/zapatillas-deportivas-nino/153461441?exp=tottus": [
@@ -23349,6 +23357,10 @@
     {
       "fecha": "2026-12-25",
       "precio": 49.9
+    },
+    {
+      "fecha": "2026-12-27",
+      "precio": 49.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151210202/zapatilla-chunky-mujer-redwood/151210198?exp=tottus": [
@@ -26053,6 +26065,10 @@
     {
       "fecha": "2026-12-25",
       "precio": 94.4
+    },
+    {
+      "fecha": "2026-12-27",
+      "precio": 94.4
     }
   ],
   "https://inkafarma.pe/producto/protector-solar-facial-neutrogena-sun-fresh-claro/961833": [
@@ -26450,6 +26466,10 @@
     },
     {
       "fecha": "2026-12-25",
+      "precio": 14.9
+    },
+    {
+      "fecha": "2026-12-27",
       "precio": 14.9
     }
   ],
@@ -28688,6 +28708,10 @@
     },
     {
       "fecha": "2026-12-24",
+      "precio": 44.9
+    },
+    {
+      "fecha": "2026-12-27",
       "precio": 44.9
     }
   ],
@@ -33613,6 +33637,12 @@
     {
       "fecha": "2026-12-27",
       "precio": 159.2
+    }
+  ],
+  "https://inkafarma.pe/producto/protector-solar-la-roche-posay-anthelios-uvmune-400-dermopediatrico-fps-50/073409": [
+    {
+      "fecha": "2026-12-27",
+      "precio": 86.1
     }
   ]
 }
