@@ -29303,6 +29303,10 @@
     {
       "fecha": "2026-12-25",
       "precio": 14.5
+    },
+    {
+      "fecha": "2026-12-28",
+      "precio": 14.5
     }
   ],
   "https://inkafarma.pe/producto/desodorante-en-aerosol-dove-tono-uniforme-orquidea/072307": [
@@ -36477,6 +36481,18 @@
     {
       "fecha": "2026-12-28",
       "precio": 179.4
+    }
+  ],
+  "https://www.falabella.com.pe/falabella-pe/product/158906624/skin1004-madagascar-centella-hyalu-cica-water-fit-sun-serum-50ml/158906632": [
+    {
+      "fecha": "2026-12-28",
+      "precio": 69.5
+    }
+  ],
+  "https://www.falabella.com.pe/falabella-pe/product/19993368/Set-Hawaiian-Tropic-Protector-Solar-Silk-Hydration-Fps50-180ml-+-Locion-Refrescante-Silk-Hydration-180ml/19993368": [
+    {
+      "fecha": "2026-12-28",
+      "precio": 74.9
     }
   ]
 }
