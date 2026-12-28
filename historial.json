@@ -21537,6 +21537,10 @@
     {
       "fecha": "2026-12-27",
       "precio": 49.9
+    },
+    {
+      "fecha": "2026-12-28",
+      "precio": 49.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151141230/zapatilla-casual-hombre-redwood/151140678?exp=tottus": [
@@ -21566,6 +21570,10 @@
     },
     {
       "fecha": "2026-12-27",
+      "precio": 49.9
+    },
+    {
+      "fecha": "2026-12-28",
       "precio": 49.9
     }
   ],
@@ -29947,6 +29955,10 @@
     {
       "fecha": "2026-12-27",
       "precio": 244.3
+    },
+    {
+      "fecha": "2026-12-28",
+      "precio": 244.3
     }
   ],
   "https://knasta.pe/detail/shopstar/16865691/zapatillas-filmore?q=zapatillas": [
@@ -32967,6 +32979,10 @@
     {
       "fecha": "2026-12-27",
       "precio": 103.2
+    },
+    {
+      "fecha": "2026-12-28",
+      "precio": 103.2
     }
   ],
   "https://knasta.pe/detail/platanitos/2026062217244373340/adidas-zapatillas-urbanas-hombre-lightblaze?q=zapatillas+urbanas": [
@@ -35357,6 +35373,12 @@
     {
       "fecha": "2026-12-28",
       "precio": 334.95
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/152979922/zapatillas-relax-slip-in-hombre/152979834?exp=tottus": [
+    {
+      "fecha": "2026-12-28",
+      "precio": 24.9
     }
   ]
 }
