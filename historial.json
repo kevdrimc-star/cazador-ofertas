@@ -32223,6 +32223,10 @@
     {
       "fecha": "2026-12-26",
       "precio": 39.9
+    },
+    {
+      "fecha": "2026-12-28",
+      "precio": 39.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151141108/zapatilla-casual-bebe-nino-redwood/151141525?exp=tottus": [
@@ -36493,6 +36497,12 @@
     {
       "fecha": "2026-12-28",
       "precio": 74.9
+    }
+  ],
+  "https://inkafarma.pe/producto/spray-anthelios-invisible-spf-50-200ml/033345": [
+    {
+      "fecha": "2026-12-28",
+      "precio": 109.0
     }
   ]
 }
