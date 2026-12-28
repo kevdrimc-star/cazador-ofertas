@@ -24645,6 +24645,10 @@
     {
       "fecha": "2026-12-28",
       "precio": 83.9
+    },
+    {
+      "fecha": "2026-12-28",
+      "precio": 83.3
     }
   ],
   "https://inkafarma.pe/producto/bloqueador-solar-sport-fps-100-non-sun/093433": [
@@ -26483,6 +26487,10 @@
     {
       "fecha": "2026-12-26",
       "precio": 119.94
+    },
+    {
+      "fecha": "2026-12-28",
+      "precio": 109.94
     }
   ],
   "https://www.nike.com.pe/nike-pro-training-short-dri-fit-de-6%22-para-hombre/HV0411-010.html": [
@@ -26509,6 +26517,10 @@
     {
       "fecha": "2026-12-26",
       "precio": 119.94
+    },
+    {
+      "fecha": "2026-12-28",
+      "precio": 109.94
     }
   ],
   "https://www.nike.com.pe/jordan-rise-gorra-con-estructura/IM9072-010.html": [
@@ -28770,6 +28782,10 @@
     },
     {
       "fecha": "2026-12-25",
+      "precio": 96.1
+    },
+    {
+      "fecha": "2026-12-28",
       "precio": 96.1
     }
   ],
@@ -35911,6 +35927,10 @@
     {
       "fecha": "2026-12-28",
       "precio": 236.44
+    },
+    {
+      "fecha": "2026-12-28",
+      "precio": 219.94
     }
   ],
   "https://www.nike.com.pe/nike-run-defy-zapatillas-de-correr-en-pavimento-para-hombre/HM9594-104.html": [
@@ -36127,6 +36147,36 @@
     {
       "fecha": "2026-12-28",
       "precio": 11.55
+    }
+  ],
+  "https://www.nike.com.pe/nike-total-90-soccer-zapatillas/IQ7631-001.html": [
+    {
+      "fecha": "2026-12-28",
+      "precio": 309.95
+    }
+  ],
+  "https://www.nike.com.pe/nike-mercurial-vapor-17-pro-zapatilla-de-futbol-para-pasto-sintetico-turf-de-corte-low/IM5811-001.html": [
+    {
+      "fecha": "2026-12-28",
+      "precio": 329.94
+    }
+  ],
+  "https://www.nike.com.pe/nike-tech-helios-shorts-dri-fit-para-hombre/IF1304-303.html": [
+    {
+      "fecha": "2026-12-28",
+      "precio": 279.43
+    }
+  ],
+  "https://www.nike.com.pe/nike-club-shorts-tejidos-para-hombre/FQ4359-323.html": [
+    {
+      "fecha": "2026-12-28",
+      "precio": 111.92
+    }
+  ],
+  "https://www.nike.com.pe/nike-club-short-tejidos-para-hombre/FQ4359-010.html": [
+    {
+      "fecha": "2026-12-28",
+      "precio": 111.92
     }
   ]
 }
