@@ -15799,6 +15799,10 @@
     {
       "fecha": "2026-12-24",
       "precio": 39.9
+    },
+    {
+      "fecha": "2026-12-29",
+      "precio": 29.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/150854061/zapatilla-chunky-mujer-redwood/150854229?exp=tottus": [
@@ -20495,6 +20499,10 @@
     {
       "fecha": "2026-12-29",
       "precio": 24.9
+    },
+    {
+      "fecha": "2026-12-29",
+      "precio": 14.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151115469/zapatilla-deportiva-hombre-redwood/151115629?exp=tottus": [
@@ -38689,6 +38697,18 @@
     {
       "fecha": "2026-12-29",
       "precio": 169.0
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/153462634/zapatillas-deportivas-nina/153462283?exp=tottus": [
+    {
+      "fecha": "2026-12-29",
+      "precio": 29.9
+    }
+  ],
+  "https://knasta.pe/detail/platanitos/2026031914370021943/benetton-set-perfume-hombre-tribe-eau-de-toilette-90-ml-desodorante-150-ml?q=desodorante": [
+    {
+      "fecha": "2026-12-29",
+      "precio": 143.1
     }
   ]
 }
