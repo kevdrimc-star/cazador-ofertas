@@ -15835,6 +15835,10 @@
     {
       "fecha": "2026-12-24",
       "precio": 49.9
+    },
+    {
+      "fecha": "2026-12-29",
+      "precio": 39.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151141281/zapatilla-chunky-hombre-redwood/151141000?exp=tottus": [
@@ -19261,6 +19265,10 @@
     {
       "fecha": "2026-12-26",
       "precio": 24.9
+    },
+    {
+      "fecha": "2026-12-29",
+      "precio": 14.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/126533040/SETX4-MUGS-CERAMICA-BASIC/126533041?exp=tottus": [
@@ -29491,6 +29499,10 @@
     {
       "fecha": "2026-12-28",
       "precio": 20.9
+    },
+    {
+      "fecha": "2026-12-29",
+      "precio": 20.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/152979922/zapatillas-relax-slip-in-hombre/152979806?exp=tottus": [
@@ -33507,6 +33519,10 @@
     {
       "fecha": "2026-12-23",
       "precio": 24.9
+    },
+    {
+      "fecha": "2026-12-29",
+      "precio": 14.9
     }
   ],
   "https://knasta.pe/detail/wong/24793/twopack-antitranspirante-en-aerosol-rexona-antibacterial-invisible-150ml?q=antitranspirante": [
@@ -33768,6 +33784,10 @@
     },
     {
       "fecha": "2026-12-28",
+      "precio": 16.9
+    },
+    {
+      "fecha": "2026-12-29",
       "precio": 16.9
     }
   ],
@@ -38913,6 +38933,36 @@
     {
       "fecha": "2026-12-29",
       "precio": 179.96
+    }
+  ],
+  "https://knasta.pe/detail/wong/974346/antitranspirante-antibacterial-axe-epic-fresh-152ml?q=antitranspirante": [
+    {
+      "fecha": "2026-12-29",
+      "precio": 11.55
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/153462634/zapatillas-deportivas-nina/153462564?exp=tottus": [
+    {
+      "fecha": "2026-12-29",
+      "precio": 29.9
+    }
+  ],
+  "https://knasta.pe/detail/plazavea/101241740/desodorante-antitranspirante-en-barra-axe-blue-lavender-45g?q=desodorante": [
+    {
+      "fecha": "2026-12-29",
+      "precio": 15.5
+    }
+  ],
+  "https://knasta.pe/detail/platanitos/2024030721113157131/tapout-zapatilla-training-hombre-bacig?q=zapatillas": [
+    {
+      "fecha": "2026-12-29",
+      "precio": 99.9
+    }
+  ],
+  "https://knasta.pe/detail/platanitos/2026082522201817876/nike-zapatillas-running-hombre-journey-run?q=zapatillas+running+hombre": [
+    {
+      "fecha": "2026-12-29",
+      "precio": 343.2
     }
   ]
 }
