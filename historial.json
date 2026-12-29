@@ -19101,6 +19101,10 @@
     {
       "fecha": "2026-12-27",
       "precio": 49.9
+    },
+    {
+      "fecha": "2026-12-29",
+      "precio": 39.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151140714/zapatilla-sport-hombre-redwood/151140729?exp=tottus": [
@@ -19243,6 +19247,10 @@
     {
       "fecha": "2026-12-28",
       "precio": 24.9
+    },
+    {
+      "fecha": "2026-12-29",
+      "precio": 14.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151140428/zapatilla-urbana-teen-nina-redwood/151140339?exp=tottus": [
@@ -29975,6 +29983,10 @@
     {
       "fecha": "2026-12-29",
       "precio": 24.9
+    },
+    {
+      "fecha": "2026-12-29",
+      "precio": 14.9
     }
   ],
   "https://knasta.pe/detail/metro/1101464/tripack-antitranspirante-dove-tono-uniforme-150ml?q=antitranspirante": [
@@ -30685,6 +30697,10 @@
     {
       "fecha": "2026-12-28",
       "precio": 49.9
+    },
+    {
+      "fecha": "2026-12-29",
+      "precio": 39.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151140714/zapatilla-sport-hombre-redwood/151141289?exp=tottus": [
@@ -31237,6 +31253,10 @@
     {
       "fecha": "2026-12-25",
       "precio": 94.4
+    },
+    {
+      "fecha": "2026-12-29",
+      "precio": 91.6
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/153462458/zapatillas-deportivas-hombre/153462269?exp=tottus": [
@@ -31363,6 +31383,10 @@
     {
       "fecha": "2026-12-28",
       "precio": 49.9
+    },
+    {
+      "fecha": "2026-12-29",
+      "precio": 39.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151140714/zapatilla-sport-hombre-redwood/151140897?exp=tottus": [
@@ -38975,6 +38999,12 @@
     {
       "fecha": "2026-12-29",
       "precio": 343.2
+    }
+  ],
+  "https://inkafarma.pe/producto/desodorante-antitranspirante-rexona-bamboo-roll-on/068915": [
+    {
+      "fecha": "2026-12-29",
+      "precio": 7.5
     }
   ]
 }
