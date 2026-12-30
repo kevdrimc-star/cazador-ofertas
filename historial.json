@@ -31085,6 +31085,10 @@
     {
       "fecha": "2026-12-24",
       "precio": 96.1
+    },
+    {
+      "fecha": "2026-12-30",
+      "precio": 96.1
     }
   ],
   "https://inkafarma.pe/producto/umbrella-perfect-skin-tono-claro-tubo-50-g/029999": [
@@ -41139,6 +41143,66 @@
     {
       "fecha": "2026-12-30",
       "precio": 75.9
+    }
+  ],
+  "https://www.marathon.store/pe/productos/marca/puma/puma-zapatillas-park-lifestyle/p/bt_NE_11047330": [
+    {
+      "fecha": "2026-12-30",
+      "precio": 137.94
+    }
+  ],
+  "https://www.marathon.store/pe/productos/marca/adidas/adidas-chimpunes-predator-club/p/bt_RO_11140267": [
+    {
+      "fecha": "2026-12-30",
+      "precio": 155.4
+    }
+  ],
+  "https://www.marathon.store/pe/productos/marca/puma/puma-zapatillas-park-lifestyle/p/bt_NE_11017285": [
+    {
+      "fecha": "2026-12-30",
+      "precio": 179.94
+    }
+  ],
+  "https://www.marathon.store/pe/productos/marca/puma/puma-zapatillas-ultra-7-play/p/bt_RO_11156037": [
+    {
+      "fecha": "2026-12-30",
+      "precio": 174.93
+    }
+  ],
+  "https://www.marathon.store/pe/productos/marca/lotto/lotto-zapatilla-urbano/p/bt_NE_11023951": [
+    {
+      "fecha": "2026-12-30",
+      "precio": 39.6
+    }
+  ],
+  "https://www.marathon.store/pe/productos/marca/nike/nike-zapatillas-air-max-alpha-trainer/p/bt_NE_11099229": [
+    {
+      "fecha": "2026-12-30",
+      "precio": 300.3
+    }
+  ],
+  "https://www.marathon.store/pe/productos/hombre/zapatillas/urbano/lotto-zapatillas-rel2504-nem/p/bt_NE_11023948": [
+    {
+      "fecha": "2026-12-30",
+      "precio": 39.6
+    }
+  ],
+  "https://www.marathon.store/pe/productos/marca/nike/nike-zapatillas-phantom-6-low-academy/p/bt_RO_11099297": [
+    {
+      "fecha": "2026-12-30",
+      "precio": 259.94
+    }
+  ],
+  "https://www.marathon.store/pe/productos/marca/nike/nike-phantom-6-low-club/p/bt_RO_11099348": [
+    {
+      "fecha": "2026-12-30",
+      "precio": 202.3
+    }
+  ],
+  "https://www.marathon.store/pe/productos/marca/nike/nike-tiempo-maestro-club/p/bt_NE_11099479": [
+    {
+      "fecha": "2026-12-30",
+      "precio": 159.2
     }
   ]
 }
