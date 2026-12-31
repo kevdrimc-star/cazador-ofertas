@@ -26605,6 +26605,10 @@
     {
       "fecha": "2026-12-21",
       "precio": 109.1
+    },
+    {
+      "fecha": "2026-12-31",
+      "precio": 107.0
     }
   ],
   "https://inkafarma.pe/producto/bloqueador-solar-facial-neutrogena-hydro-boost/065651": [
@@ -26673,6 +26677,10 @@
     {
       "fecha": "2026-12-21",
       "precio": 114.9
+    },
+    {
+      "fecha": "2026-12-31",
+      "precio": 87.2
     }
   ],
   "https://inkafarma.pe/producto/gel-muy-alta-proteccion-umbrella-sfp-50/009842": [
@@ -32515,6 +32523,10 @@
     {
       "fecha": "2026-12-23",
       "precio": 148.7
+    },
+    {
+      "fecha": "2026-12-31",
+      "precio": 127.3
     }
   ],
   "https://inkafarma.pe/producto/protector-solar-frezyderm-color-velvet-spf50-frasco-50-ml/017417": [
@@ -35726,6 +35738,10 @@
   "https://inkafarma.pe/producto/antitranspirante-dermoaclarant-en-spray-dove-48-ho/011640": [
     {
       "fecha": "2026-12-23",
+      "precio": 14.5
+    },
+    {
+      "fecha": "2026-12-31",
       "precio": 14.5
     }
   ],
@@ -43551,6 +43567,60 @@
     {
       "fecha": "2026-12-31",
       "precio": 114.5
+    }
+  ],
+  "https://inkafarma.pe/producto/fotoprotector-isdin-pediatrico-baby-fusion-fluido-/012236": [
+    {
+      "fecha": "2026-12-31",
+      "precio": 96.9
+    }
+  ],
+  "https://inkafarma.pe/producto/protector-solar-bioderma-photoderm-ar-spf50/421568": [
+    {
+      "fecha": "2026-12-31",
+      "precio": 112.9
+    }
+  ],
+  "https://inkafarma.pe/producto/protector-solar-dermaglos-solar-fps40-efecto-seco/011067": [
+    {
+      "fecha": "2026-12-31",
+      "precio": 75.9
+    }
+  ],
+  "https://inkafarma.pe/producto/protector-solar-eucerin-sun-fluid-anti-edad-fps50/010873": [
+    {
+      "fecha": "2026-12-31",
+      "precio": 110.2
+    }
+  ],
+  "https://inkafarma.pe/producto/protector-solar-sun-spray-transparente-eucerin-fps/009510": [
+    {
+      "fecha": "2026-12-31",
+      "precio": 116.0
+    }
+  ],
+  "https://inkafarma.pe/producto/protector-solar-facial-eucerin-sun-creme-fps-50-p/429265": [
+    {
+      "fecha": "2026-12-31",
+      "precio": 90.2
+    }
+  ],
+  "https://inkafarma.pe/producto/protector-solar-eucerin-sun-creme-tono-medio-fps50/010874": [
+    {
+      "fecha": "2026-12-31",
+      "precio": 110.2
+    }
+  ],
+  "https://inkafarma.pe/producto/desodorante-spray-antitranspirante-old-spice-v-i-p/009724": [
+    {
+      "fecha": "2026-12-31",
+      "precio": 13.9
+    }
+  ],
+  "https://inkafarma.pe/producto/desodorante-body-spray-antitranspirante-old-spice-/009716": [
+    {
+      "fecha": "2026-12-31",
+      "precio": 13.9
     }
   ]
 }
