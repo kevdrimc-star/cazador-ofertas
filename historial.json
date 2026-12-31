@@ -14021,6 +14021,10 @@
     {
       "fecha": "2026-12-31",
       "precio": 109.9
+    },
+    {
+      "fecha": "2026-12-31",
+      "precio": 104.9
     }
   ],
   "https://knasta.pe/visit?retail=shopstar&id=16670779&url=https%3A%2F%2Fwww.shopstar.pe%2Fisdin-fotoprotector-hydrooil-spf50-200ml---bloqueador-solar-corporal-bifasico-16670779%2Fp&pos=12": [
@@ -19886,6 +19890,10 @@
     },
     {
       "fecha": "2026-12-30",
+      "precio": 39.9
+    },
+    {
+      "fecha": "2026-12-31",
       "precio": 39.9
     }
   ],
@@ -32321,6 +32329,10 @@
     {
       "fecha": "2026-12-29",
       "precio": 39.9
+    },
+    {
+      "fecha": "2026-12-31",
+      "precio": 39.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151141230/zapatilla-casual-hombre-redwood/151141232?exp=tottus": [
@@ -33085,6 +33097,10 @@
     {
       "fecha": "2026-12-27",
       "precio": 24.9
+    },
+    {
+      "fecha": "2026-12-31",
+      "precio": 14.9
     }
   ],
   "https://knasta.pe/detail/wong/1057330/antitranspirante-en-barra-nivea-men-deep-darkwood-54g?q=antitranspirante": [
@@ -35459,6 +35475,10 @@
     {
       "fecha": "2026-12-28",
       "precio": 49.9
+    },
+    {
+      "fecha": "2026-12-31",
+      "precio": 39.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151140399/zapatilla-urbana-nina-redwood/151140379?exp=tottus": [
@@ -38123,6 +38143,10 @@
     {
       "fecha": "2026-12-29",
       "precio": 299.7
+    },
+    {
+      "fecha": "2026-12-31",
+      "precio": 314.7
     }
   ],
   "https://knasta.pe/detail/platanitos/2026041015461999687/beauty-of-joseon-beauty-of-joseon-bloqueador-protector-solar-en-crema-sunscreen-relief-sun-rice-probiotics-50ml?q=bloqueador+solar": [
@@ -43479,6 +43503,54 @@
     {
       "fecha": "2026-12-31",
       "precio": 24.72
+    }
+  ],
+  "https://knasta.pe/detail/shopstar/16548310/eucerin-sun-protector-solar-pigment-control-spf50-50ml?q=protector+solar": [
+    {
+      "fecha": "2026-12-31",
+      "precio": 107.03
+    }
+  ],
+  "https://knasta.pe/detail/platanitos/2026021215385315781/adidas-zapatillas-urbanas-hombre-x-plrpath?q=zapatillas+urbanas": [
+    {
+      "fecha": "2026-12-31",
+      "precio": 114.5
+    }
+  ],
+  "https://knasta.pe/detail/shopstar/1897838/isdin-fotoprotector-fusion-fluid-spf50-50ml-bloqueador-solar-facial-hidratante?q=bloqueador+solar": [
+    {
+      "fecha": "2026-12-31",
+      "precio": 91.92
+    }
+  ],
+  "https://knasta.pe/detail/shopstar/1885781/isdin-fotoprotector-fusion-fluid-mineral-spf50-50ml-bloqueador-solar-facial-para-pieles-muy-sensib?q=bloqueador+solar": [
+    {
+      "fecha": "2026-12-31",
+      "precio": 103.92
+    }
+  ],
+  "https://knasta.pe/detail/shopstar/839954/protector-solar-anthelios-uvmune-400-fluido-invisible-fps-50-50ml-bloqueador?q=bloqueador+solar": [
+    {
+      "fecha": "2026-12-31",
+      "precio": 103.92
+    }
+  ],
+  "https://knasta.pe/detail/shopstar/743594/protector-solar-anthelios-uvmune-400-oil-control-toque-seco-con-color-fps-50-50ml-bloqueador?q=bloqueador+solar": [
+    {
+      "fecha": "2026-12-31",
+      "precio": 97.43
+    }
+  ],
+  "https://knasta.pe/detail/platanitos/2026021215385315781/adidas-zapatillas-urbanas-hombre-x-plrpath?q=zapatillas": [
+    {
+      "fecha": "2026-12-31",
+      "precio": 114.5
+    }
+  ],
+  "https://knasta.pe/detail/platanitos/2026021215385315781/adidas-zapatillas-urbanas-hombre-x-plrpath?q=zapatillas+urbanas+hombre": [
+    {
+      "fecha": "2026-12-31",
+      "precio": 114.5
     }
   ]
 }
