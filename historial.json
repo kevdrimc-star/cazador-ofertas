@@ -16235,6 +16235,10 @@
     {
       "fecha": "2026-12-30",
       "precio": 29.9
+    },
+    {
+      "fecha": "2026-12-31",
+      "precio": 29.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/150854061/zapatilla-chunky-mujer-redwood/150854229?exp=tottus": [
@@ -23365,6 +23369,10 @@
     {
       "fecha": "2026-12-30",
       "precio": 39.9
+    },
+    {
+      "fecha": "2026-12-31",
+      "precio": 39.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/152979922/zapatillas-relax-slip-in-hombre/152979913?exp=tottus": [
@@ -23680,6 +23688,10 @@
     },
     {
       "fecha": "2026-12-30",
+      "precio": 14.9
+    },
+    {
+      "fecha": "2026-12-31",
       "precio": 14.9
     }
   ],
@@ -26346,6 +26358,10 @@
     },
     {
       "fecha": "2026-12-29",
+      "precio": 39.9
+    },
+    {
+      "fecha": "2026-12-31",
       "precio": 39.9
     }
   ],
@@ -32739,6 +32755,10 @@
     {
       "fecha": "2026-12-29",
       "precio": 39.9
+    },
+    {
+      "fecha": "2026-12-31",
+      "precio": 39.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151140399/zapatilla-urbana-nina-redwood/151140325?exp=tottus": [
@@ -35627,6 +35647,10 @@
     {
       "fecha": "2026-12-26",
       "precio": 34.9
+    },
+    {
+      "fecha": "2026-12-31",
+      "precio": 29.9
     }
   ],
   "https://inkafarma.pe/producto/protector-solar-facial-ponds-uv-miracle-50-fps/080032": [
@@ -43421,6 +43445,12 @@
     {
       "fecha": "2026-12-31",
       "precio": 159.2
+    }
+  ],
+  "https://tottus.falabella.com.pe/tottus-pe/product/147392068/ponds-bright-miracle-loca-duala-200ml/147392070?exp=tottus": [
+    {
+      "fecha": "2026-12-31",
+      "precio": 24.72
     }
   ]
 }
