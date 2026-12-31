@@ -6419,6 +6419,10 @@
     {
       "fecha": "2026-12-29",
       "precio": 13.6
+    },
+    {
+      "fecha": "2026-12-31",
+      "precio": 13.6
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/149160699/antitranspirante-en-spray-dove-clinical-tono-envase-150-ml/149160701?exp=tottus": [
@@ -34007,6 +34011,10 @@
     {
       "fecha": "2026-12-30",
       "precio": 59.9
+    },
+    {
+      "fecha": "2026-12-31",
+      "precio": 59.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/153462458/zapatillas-deportivas-hombre/153462467?exp=tottus": [
@@ -34190,6 +34198,10 @@
     },
     {
       "fecha": "2026-12-27",
+      "precio": 18.4
+    },
+    {
+      "fecha": "2026-12-31",
       "precio": 18.4
     }
   ],
@@ -36775,6 +36787,10 @@
     {
       "fecha": "2026-12-28",
       "precio": 109.6
+    },
+    {
+      "fecha": "2026-12-31",
+      "precio": 109.6
     }
   ],
   "https://knasta.pe/detail/plazavea/101234436/agua-solar-protectora-vichy-fps-50-capital-soleil?q=protector+solar": [
@@ -37126,6 +37142,10 @@
     },
     {
       "fecha": "2026-12-28",
+      "precio": 111.7
+    },
+    {
+      "fecha": "2026-12-31",
       "precio": 111.7
     }
   ],
@@ -37700,6 +37720,10 @@
     },
     {
       "fecha": "2026-12-27",
+      "precio": 265.3
+    },
+    {
+      "fecha": "2026-12-31",
       "precio": 265.3
     }
   ],
@@ -40931,6 +40955,10 @@
     {
       "fecha": "2026-12-30",
       "precio": 220.1
+    },
+    {
+      "fecha": "2026-12-31",
+      "precio": 220.1
     }
   ],
   "https://knasta.pe/detail/platanitos/2024082717244104767/reebok-zapatilla-urbana-hombre-glide?q=zapatillas+urbanas+hombre": [
@@ -41371,6 +41399,10 @@
     {
       "fecha": "2026-12-30",
       "precio": 54.6
+    },
+    {
+      "fecha": "2026-12-31",
+      "precio": 54.6
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/115221195/jabon-intimo-nosotras-agua-de-rosas-envase-200-ml/115221197?exp=tottus": [
@@ -41420,6 +41452,10 @@
   "https://knasta.pe/detail/platanitos/2024030721113156823/tapout-zapatilla-training-hombre-zumak?q=zapatillas": [
     {
       "fecha": "2026-12-28",
+      "precio": 99.9
+    },
+    {
+      "fecha": "2026-12-31",
       "precio": 99.9
     }
   ],
@@ -41496,6 +41532,10 @@
     },
     {
       "fecha": "2026-12-30",
+      "precio": 151.9
+    },
+    {
+      "fecha": "2026-12-31",
       "precio": 151.9
     }
   ],
@@ -41790,6 +41830,10 @@
     },
     {
       "fecha": "2026-12-29",
+      "precio": 99.9
+    },
+    {
+      "fecha": "2026-12-31",
       "precio": 99.9
     }
   ],
@@ -42247,6 +42291,10 @@
     {
       "fecha": "2026-12-30",
       "precio": 206.1
+    },
+    {
+      "fecha": "2026-12-31",
+      "precio": 206.1
     }
   ],
   "https://knasta.pe/detail/platanitos/2024082819085373861/skechers-zapatillas-urbanas-hombre-cavell?q=zapatillas+urbanas+hombre": [
@@ -42372,6 +42420,10 @@
     },
     {
       "fecha": "2026-12-30",
+      "precio": 8.7
+    },
+    {
+      "fecha": "2026-12-31",
       "precio": 8.7
     }
   ],
@@ -43327,6 +43379,24 @@
     {
       "fecha": "2026-12-31",
       "precio": 265.3
+    }
+  ],
+  "https://knasta.pe/detail/platanitos/2024030721113157047/tapout-zapatilla-training-hombre-bullet?q=zapatillas": [
+    {
+      "fecha": "2026-12-31",
+      "precio": 99.9
+    }
+  ],
+  "https://knasta.pe/detail/platanitos/2024030721113157117/tapout-zapatilla-training-hombre-balbi?q=zapatillas": [
+    {
+      "fecha": "2026-12-31",
+      "precio": 99.9
+    }
+  ],
+  "https://knasta.pe/detail/platanitos/2026092321150139567/reebok-zapatillas-urbanas-hombre-r125?q=zapatillas+urbanas+hombre": [
+    {
+      "fecha": "2026-12-31",
+      "precio": 159.2
     }
   ]
 }
