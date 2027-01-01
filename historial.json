@@ -42573,6 +42573,10 @@
     {
       "fecha": "2026-12-28",
       "precio": 137.4
+    },
+    {
+      "fecha": "2027-01-01",
+      "precio": 137.4
     }
   ],
   "https://knasta.pe/detail/platanitos/2024041822180057809/skechers-zapatillas-urbanas-hombre-verloma?q=zapatillas+urbanas+hombre": [
@@ -42730,6 +42734,10 @@
     },
     {
       "fecha": "2026-12-30",
+      "precio": 269.1
+    },
+    {
+      "fecha": "2027-01-01",
       "precio": 269.1
     }
   ],
@@ -45807,6 +45815,24 @@
     {
       "fecha": "2027-01-01",
       "precio": 54.9
+    }
+  ],
+  "https://knasta.pe/detail/platanitos/2026020523215419520/new-balance-zapatillas-running-hombre-411?q=zapatillas+running+hombre": [
+    {
+      "fecha": "2027-01-01",
+      "precio": 126.4
+    }
+  ],
+  "https://knasta.pe/detail/platanitos/2026020523215419625/new-balance-zapatillas-running-hombre-430?q=zapatillas+running+hombre": [
+    {
+      "fecha": "2027-01-01",
+      "precio": 109.9
+    }
+  ],
+  "https://knasta.pe/detail/platanitos/2026052617422595343/skechers-zapatillas-urbanas-hombre-uno-lite?q=zapatillas+urbanas+hombre": [
+    {
+      "fecha": "2027-01-01",
+      "precio": 194.2
     }
   ]
 }
