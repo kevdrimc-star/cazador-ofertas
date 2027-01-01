@@ -22829,6 +22829,10 @@
     {
       "fecha": "2026-12-31",
       "precio": 39.9
+    },
+    {
+      "fecha": "2027-01-01",
+      "precio": 39.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151124456/zapatilla-sport-mujer-redwood/151124111?exp=tottus": [
@@ -22988,6 +22992,10 @@
     },
     {
       "fecha": "2026-12-30",
+      "precio": 14.9
+    },
+    {
+      "fecha": "2027-01-01",
       "precio": 14.9
     }
   ],
@@ -23864,6 +23872,10 @@
     },
     {
       "fecha": "2026-12-31",
+      "precio": 39.9
+    },
+    {
+      "fecha": "2027-01-01",
       "precio": 39.9
     }
   ],
@@ -34119,6 +34131,10 @@
     {
       "fecha": "2026-12-31",
       "precio": 16.9
+    },
+    {
+      "fecha": "2027-01-01",
+      "precio": 16.9
     }
   ],
   "https://knasta.pe/detail/platanitos/2026020915495814934/michelin-zapatillas-urbanas-hombre-palermo-ps20?q=zapatillas": [
@@ -35009,6 +35025,10 @@
     {
       "fecha": "2026-12-31",
       "precio": 244.3
+    },
+    {
+      "fecha": "2027-01-01",
+      "precio": 244.3
     }
   ],
   "https://knasta.pe/detail/shopstar/16866814/zapatillas-caldrone?q=zapatillas": [
@@ -35064,6 +35084,10 @@
     },
     {
       "fecha": "2026-12-31",
+      "precio": 209.3
+    },
+    {
+      "fecha": "2027-01-01",
       "precio": 209.3
     }
   ],
@@ -36280,6 +36304,10 @@
     },
     {
       "fecha": "2026-12-31",
+      "precio": 244.3
+    },
+    {
+      "fecha": "2027-01-01",
       "precio": 244.3
     }
   ],
@@ -45773,6 +45801,12 @@
     {
       "fecha": "2027-01-01",
       "precio": 233.1
+    }
+  ],
+  "https://knasta.pe/detail/wong/1028404/protector-solar-hawaiian-tropic-silk-hydration-fps50-180ml?q=protector+solar": [
+    {
+      "fecha": "2027-01-01",
+      "precio": 54.9
     }
   ]
 }
