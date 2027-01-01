@@ -16557,6 +16557,10 @@
     {
       "fecha": "2026-12-30",
       "precio": 39.9
+    },
+    {
+      "fecha": "2027-01-01",
+      "precio": 39.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151115653/zapatilla-deportiva-urban-hombre-redwood/151115601?exp=tottus": [
@@ -25241,6 +25245,10 @@
     {
       "fecha": "2026-12-29",
       "precio": 10.43
+    },
+    {
+      "fecha": "2027-01-01",
+      "precio": 10.43
     }
   ],
   "https://knasta.pe/visit?retail=shopstar&id=1721908&url=https%3A%2F%2Fwww.shopstar.pe%2Fsentiva-control-blanc-set-anti-manchas-de-yanbal-181212-1337%2Fp&pos=27": [
@@ -33615,6 +33623,10 @@
     {
       "fecha": "2026-12-29",
       "precio": 39.0
+    },
+    {
+      "fecha": "2027-01-01",
+      "precio": 39.0
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151141508/zapatilla-urbana-hombre-redwood/151141088?exp=tottus": [
@@ -33839,6 +33851,10 @@
     {
       "fecha": "2026-12-24",
       "precio": 107.0
+    },
+    {
+      "fecha": "2027-01-01",
+      "precio": 114.9
     }
   ],
   "https://inkafarma.pe/producto/rexona-men-72h-antibacterial-invisible-150ml/034435": [
@@ -34102,6 +34118,10 @@
     },
     {
       "fecha": "2026-12-31",
+      "precio": 39.9
+    },
+    {
+      "fecha": "2027-01-01",
       "precio": 39.9
     }
   ],
@@ -34853,6 +34873,10 @@
     {
       "fecha": "2026-12-31",
       "precio": 39.9
+    },
+    {
+      "fecha": "2027-01-01",
+      "precio": 39.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/151140428/zapatilla-urbana-teen-nina-redwood/151140424?exp=tottus": [
@@ -34996,6 +35020,10 @@
     },
     {
       "fecha": "2026-12-30",
+      "precio": 39.9
+    },
+    {
+      "fecha": "2027-01-01",
       "precio": 39.9
     }
   ],
@@ -36569,6 +36597,10 @@
     {
       "fecha": "2026-12-25",
       "precio": 49.9
+    },
+    {
+      "fecha": "2027-01-01",
+      "precio": 39.9
     }
   ],
   "https://tottus.falabella.com.pe/tottus-pe/product/150854071/zapatilla-sport-hombre-redwood/150854072?exp=tottus": [
@@ -39270,6 +39302,10 @@
     },
     {
       "fecha": "2026-12-30",
+      "precio": 8.7
+    },
+    {
+      "fecha": "2027-01-01",
       "precio": 8.7
     }
   ],
@@ -43667,6 +43703,10 @@
     {
       "fecha": "2026-12-29",
       "precio": 69.83
+    },
+    {
+      "fecha": "2027-01-01",
+      "precio": 69.83
     }
   ],
   "https://www.falabella.com.pe/falabella-pe/product/80122138/crv-hydra-sunscreen-sp50-177ml/80122138": [
@@ -44116,6 +44156,10 @@
     },
     {
       "fecha": "2026-12-30",
+      "precio": 96.7
+    },
+    {
+      "fecha": "2027-01-01",
       "precio": 96.7
     }
   ],
@@ -45873,6 +45917,30 @@
     {
       "fecha": "2027-01-01",
       "precio": 194.2
+    }
+  ],
+  "https://knasta.pe/detail/platanitos/2026021221040577826/calimod-zapatilla-casual-hombre-1uji00?q=zapatillas": [
+    {
+      "fecha": "2027-01-01",
+      "precio": 223.3
+    }
+  ],
+  "https://knasta.pe/detail/shopstar/16889858/protector-solar-facial-eucerin-sun-age-defense-spf-50-75-ml?q=protector+solar+facial": [
+    {
+      "fecha": "2027-01-01",
+      "precio": 135.0
+    }
+  ],
+  "https://knasta.pe/detail/plazavea/101951612/cerave-protector-solar-facial-fps-30-25-oz-75-ml?q=protector+solar+facial": [
+    {
+      "fecha": "2027-01-01",
+      "precio": 115.0
+    }
+  ],
+  "https://knasta.pe/detail/shopstar/16885110/desodorante-antitranspirante-secret-outlast-gel-transparente-26-oz-pack-4?q=desodorante+pack": [
+    {
+      "fecha": "2027-01-01",
+      "precio": 145.0
     }
   ]
 }
